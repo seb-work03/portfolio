@@ -10,7 +10,15 @@ export type Project = (typeof projects)[number];
 export const projectPath = (project: Pick<Project, 'slug'>) => `${import.meta.env.BASE_URL}progetti/${project.slug}/`;
 export const tools = portfolio.tools;
 export const steps = portfolio.steps;
-export const previews = projects.map((project) => ({ src: asset(project.image), name: project.name }));
+export const previews = [
+  { src: asset('home-previews/rush-ristorazione.jpg'), name: 'Rush AI — Ristorazione' },
+  { src: asset('home-previews/vertical-sport.jpg'), name: 'Vertical Sport' },
+  { src: asset('home-previews/henneha.jpg'), name: 'Henneha' },
+  { src: asset('home-previews/animatrail.jpg'), name: 'Animatrail' },
+  { src: asset('home-previews/panozzo-editore.jpg'), name: 'Panozzo Editore' },
+  { src: asset('home-previews/aletheia.jpg'), name: 'Aletheia Marketing' },
+  { src: asset('home-previews/vidi-creative-studios.jpg'), name: 'ViDi Creative Studios' },
+];
 export const heroText = 'Trasformo i tuoi processi in un sistema digitale personalizzato.';
 export const heroDescription = 'Sistemi digitali su misura che eliminano attività ripetitive, centralizzano i processi e rendono le aziende più efficienti e scalabili.';
 export const aboutText = "Sono Sebastian Marzola e il web è il posto in cui do forma alle idee. Mi piace capire cosa c’è dietro un progetto: le persone, il loro lavoro e quei passaggi che si potrebbero rendere più semplici. Oggi progetto e sviluppo siti, e-commerce e strumenti su misura, collegando design, codice e automazioni. Seguo il lavoro in prima persona, dall’idea iniziale ai dettagli dell’esperienza finale. Cerco un equilibrio tra ciò che funziona bene e ciò che è piacevole da usare, perché un buon progetto digitale dovrebbe fare entrambe le cose.";

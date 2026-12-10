@@ -50,7 +50,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d7e2ea; outline-offs
 }
 .marquee-window + .marquee-window { margin-top: 12px; }
 .marquee-row { will-change: transform; }
-.preview-tile { width: 420px; height: 270px; background: var(--bg-2); }
+.preview-tile { width: clamp(280px,86vw,420px); aspect-ratio: 785 / 430; background: var(--bg-2); }
 .preview-tile:focus-visible { outline-offset: -6px; }
 .section-heading { font-family: 'Kanit', sans-serif; font-size: clamp(3rem, 12vw, 160px); font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: -.04em; }
 .about-section { isolation: isolate; }

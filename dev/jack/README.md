@@ -84,7 +84,7 @@ The Vite `static-project-pages` plugin generates ten physical HTML entries
 so direct links and browser reloads work on GitHub Pages without SPA rewrites.
 All URLs remain under the preview base; no root-site routing changes are needed.
 
-Both marquee rows now show the ten real project mockups. The initial template
+Both marquee rows show the seven homepage screenshots supplied by Sebastian. The initial template
 assets and their download report are retained as source material, but the page
 does not display Jack's portrait or the fictional projects.
 

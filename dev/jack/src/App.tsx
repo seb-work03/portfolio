@@ -42,15 +42,16 @@ function HeroSection({ onContact }: { onContact: () => void }) {
 function MarqueeSection() {
   const section = useRef<HTMLElement>(null);
   const rows = useRef<(HTMLDivElement | null)[]>([]);
+  const split = Math.ceil(previews.length / 2);
   useMarquee(section, rows);
   return (
     <section ref={section} id="work" className="marquee-section overflow-clip bg-ink pb-10 pt-24 sm:pt-32 md:pt-40" aria-label="Una selezione dei miei progetti">
-      {[previews.slice(0, 5), previews.slice(5)].map((row, rowIndex) => (
+      {[previews.slice(0, split), previews.slice(split)].map((row, rowIndex) => (
         <div className="marquee-window" key={rowIndex}>
           <div className="marquee-row flex w-max gap-3" ref={(element) => { rows.current[rowIndex] = element; }}>
             {[...row, ...row, ...row].map((preview, index) => (
               <div key={index} className="preview-tile block shrink-0 overflow-hidden rounded-2xl" aria-hidden="true">
-                <img src={preview.src} alt="" width="420" height="270" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <img src={preview.src} alt="" width="785" height="430" loading="lazy" decoding="async" className="h-full w-full object-contain" />
               </div>
             ))}
           </div>
