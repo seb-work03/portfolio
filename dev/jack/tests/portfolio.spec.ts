@@ -22,7 +22,7 @@ test('renders all sections, local assets, and stays within the viewport', async 
   await expect(page.locator('.hero-signature-role')).toHaveText('Sviluppatore Web');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 8, 12)');
   await expect(page.locator('.tools-group').first().locator('li')).toHaveCount(10);
-  await expect(page.locator('.hero-photo')).toHaveAttribute('src', /sebastian-cutout-v2\.png$/);
+  await expect(page.locator('.hero-photo')).toHaveAttribute('src', /sebastian-hero-v3\.png$/);
   await expect(page.locator('html')).toHaveCSS('font-family', /Kanit/);
   const assets = await page.locator('img').evaluateAll((images) => [...new Set(images.map((image) => (image as HTMLImageElement).src))]);
   for (const src of assets) {

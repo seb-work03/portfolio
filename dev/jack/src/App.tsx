@@ -26,7 +26,7 @@ function HeroSection({ onContact }: { onContact: () => void }) {
       </div>
       <div className="hero-portrait absolute left-1/2 z-20">
         <FadeIn delay={0.6} y={30}>
-          <img src={asset('portfolio/sebastian-cutout-v2.png')} alt="Sebastian Marzola, sviluppatore web" width="1254" height="1254" fetchPriority="high" className="hero-photo block w-full" />
+          <img src={asset('portfolio/sebastian-hero-v3.png')} alt="Sebastian Marzola, sviluppatore web" width="1254" height="1254" fetchPriority="high" className="hero-photo block w-full" />
         </FadeIn>
       </div>
       <div className="hero-bottom relative z-30 mt-auto flex items-end justify-between gap-5 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
