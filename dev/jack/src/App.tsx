@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
-import { ArrowDown, ArrowUpRight, Mail, X } from 'lucide-react';
+import { ArrowUpRight, Mail, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { AnimatedText, ContactButton, FadeIn, useMarquee } from './components';
 import { aboutText, asset, contactText, previews, projects, projectPath, projectsText, services, servicesText } from './data';
@@ -21,7 +21,7 @@ function HeroSection({ onContact }: { onContact: () => void }) {
       </FadeIn>
       <div className="heading-window overflow-hidden">
         <FadeIn delay={0.15} y={40}>
-          <h1 id="hero-heading" className="hero-heading hero-title hero-statement w-full font-black uppercase leading-none tracking-tight"><span>Esperienze</span><span>digitali.</span></h1>
+          <h1 id="hero-heading" aria-label="Sebastian Marzola" className="hero-heading hero-title hero-statement w-full font-black uppercase leading-none tracking-tight"><span>Sebastian</span><span>Marzola</span></h1>
         </FadeIn>
       </div>
       <div className="hero-portrait absolute left-1/2 z-20">
@@ -31,11 +31,10 @@ function HeroSection({ onContact }: { onContact: () => void }) {
       </div>
       <div className="hero-bottom relative z-30 mt-auto flex items-end justify-between gap-5 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
         <FadeIn delay={0.35} y={20}>
-          <div className="hero-signature"><p>Sebastian <span>Marzola</span></p><span className="hero-signature-role">Sviluppatore Web</span></div>
+          <p className="hero-specialty">Sviluppatore Web <span>&amp; AI Specialist</span></p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}><ContactButton onClick={onContact} /></FadeIn>
       </div>
-      <a href="#work" className="scroll-hint" aria-label="Scopri i miei lavori"><ArrowDown size={18} strokeWidth={1.5} /></a>
     </section>
   );
 }

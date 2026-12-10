@@ -7,7 +7,7 @@ test('renders all sections, local assets, and stays within the viewport', async 
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveTitle('Sebastian Marzola | Sviluppatore Web — Anteprima');
-  for (const name of [/Esperienze\s*digitali\./, 'Chi sono', 'Servizi', 'Progetti', 'Processo', 'Strumenti']) {
+  for (const name of ['Sebastian Marzola', 'Chi sono', 'Servizi', 'Progetti', 'Processo', 'Strumenti']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
   for (const id of ['work', 'about', 'services', 'process', 'projects', 'tools', 'contact']) {
@@ -18,8 +18,8 @@ test('renders all sections, local assets, and stays within the viewport', async 
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
   await expect(page.locator('body')).not.toContainText(/Nextlevel Studio|Aura Brand Identity|Solaris Digital|Jack/);
   await expect(page.locator('.hero-statement')).toHaveJSProperty('scrollWidth', await page.locator('.hero-statement').evaluate((element) => element.clientWidth));
-  await expect(page.locator('.hero-signature')).toContainText('Sebastian Marzola');
-  await expect(page.locator('.hero-signature-role')).toHaveText('Sviluppatore Web');
+  await expect(page.locator('.hero-specialty')).toHaveText('Sviluppatore Web & AI Specialist');
+  await expect(page.locator('.scroll-hint')).toHaveCount(0);
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 8, 12)');
   await expect(page.locator('.tools-group').first().locator('li')).toHaveCount(10);
   await expect(page.locator('.hero-photo')).toHaveAttribute('src', /sebastian-hero-v3\.png$/);
@@ -114,11 +114,21 @@ test('contact hover exits without replaying the entrance, tool logos keep their 
   const button = page.getByRole('button', { name: 'Contattami', exact: true }).first();
   const letter = button.locator('.button-letter-entry').first();
   await expect(letter).toHaveCSS('opacity', '1');
+  await expect.poll(() => button.evaluate((element) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(element.parentElement!).transform).m42))).toBeLessThan(.05);
+  const phone = button.locator('.button-phone');
+  const initialPhone = (await phone.boundingBox())!;
+  const initialButton = (await button.boundingBox())!;
   await button.hover();
-  await page.waitForTimeout(150);
+  await expect.poll(async () => (await phone.boundingBox())!.width / initialPhone.width).toBeGreaterThan(1.18);
+  const enlargedPhone = (await phone.boundingBox())!;
+  const hoveredButton = (await button.boundingBox())!;
+  expect(Math.abs(enlargedPhone.x + enlargedPhone.width / 2 - initialPhone.x - initialPhone.width / 2)).toBeLessThan(.5);
+  expect(Math.abs(enlargedPhone.y + enlargedPhone.height / 2 - initialPhone.y - initialPhone.height / 2)).toBeLessThan(.5);
+  expect(Math.abs(hoveredButton.width - initialButton.width)).toBeLessThan(.5);
   await page.mouse.move(5, 5);
   await expect(letter).toHaveCSS('opacity', '1');
   await expect.poll(() => button.locator('.button-letter').first().evaluate((element) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(element).transform).m42))).toBeLessThan(.05);
+  await expect.poll(async () => Math.abs((await phone.boundingBox())!.width - initialPhone.width)).toBeLessThan(.1);
   await page.locator('#tools').scrollIntoViewIfNeeded();
   const index = await page.locator('.tool-item').evaluateAll((elements) => elements.findIndex((element) => { const r = element.getBoundingClientRect(); return r.left > 30 && r.right < innerWidth - 30; }));
   const tool = page.locator('.tool-item').nth(index);
