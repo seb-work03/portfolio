@@ -25,6 +25,17 @@ The repository's existing Pages deployment only runs on `main`; pushing this
 development branch does not publish or replace the live site. The experiment
 also sets `noindex, nofollow`.
 
+## Online preview
+
+The separate trial page is published at
+https://sebastian-marzola.it/preview/jack/.
+
+The React source remains on `dev/jack-portfolio`. Only its static build is
+published under `preview/jack/` on `main`, alongside the existing homepage.
+To prepare an updated public preview, run `npm run build -- --base=/preview/jack/`
+and copy the resulting `dist/` contents to that directory in a checkout of `main`.
+Do not replace the repository's root `index.html`.
+
 ## Content and interactions
 
 - The five sections follow the prompt: hero, two scroll-driven image rows,
