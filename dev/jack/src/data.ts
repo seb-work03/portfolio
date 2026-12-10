@@ -15,9 +15,10 @@ export const previews = [
   { src: asset('home-previews/vertical-sport.jpg'), name: 'Vertical Sport' },
   { src: asset('home-previews/henneha.jpg'), name: 'Henneha' },
   { src: asset('home-previews/animatrail.jpg'), name: 'Animatrail' },
-  { src: asset('home-previews/panozzo-editore.jpg'), name: 'Panozzo Editore' },
+  { src: asset('home-previews/panozzo-editore-v2.jpg'), name: 'Panozzo Editore' },
   { src: asset('home-previews/aletheia.jpg'), name: 'Aletheia Marketing' },
   { src: asset('home-previews/vidi-creative-studios.jpg'), name: 'ViDi Creative Studios' },
+  { src: asset('home-previews/sbam.jpg'), name: 'SBAM Studio' },
 ];
 export const heroText = 'Trasformo i tuoi processi in un sistema digitale personalizzato.';
 export const heroDescription = 'Sistemi digitali su misura che eliminano attività ripetitive, centralizzano i processi e rendono le aziende più efficienti e scalabili.';
