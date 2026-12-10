@@ -7,7 +7,7 @@ test('renders all sections, local assets, and stays within the viewport', async 
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveTitle('Sebastian Marzola | Sviluppatore Web — Anteprima');
-  for (const name of [/Web fatto\s*su misura\./, 'Chi sono', 'Servizi', 'Progetti', 'Processo', 'Strumenti']) {
+  for (const name of [/Esperienze\s*digitali\./, 'Chi sono', 'Servizi', 'Progetti', 'Processo', 'Strumenti']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
   for (const id of ['work', 'about', 'services', 'process', 'projects', 'tools', 'contact']) {
@@ -22,7 +22,7 @@ test('renders all sections, local assets, and stays within the viewport', async 
   await expect(page.locator('.hero-signature-role')).toHaveText('Sviluppatore Web');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 8, 12)');
   await expect(page.locator('.tools-group').first().locator('li')).toHaveCount(10);
-  await expect(page.locator('.hero-photo')).toHaveAttribute('src', /sebastian-portrait\.webp$/);
+  await expect(page.locator('.hero-photo')).toHaveAttribute('src', /sebastian-cutout-v2\.png$/);
   await expect(page.locator('html')).toHaveCSS('font-family', /Kanit/);
   const assets = await page.locator('img').evaluateAll((images) => [...new Set(images.map((image) => (image as HTMLImageElement).src))]);
   for (const src of assets) {
@@ -49,29 +49,100 @@ test('navigation reaches the services and the contact dialog restores keyboard f
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('all ten real projects open their complete case study and correct destination', async ({ page }) => {
+test('all ten projects have independent, directly reloadable pages', async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto('./');
-  for (const project of portfolio.projects) {
+  const links = await page.locator('.project-card .live-button').evaluateAll((elements) => elements.map((element) => (element as HTMLAnchorElement).href));
+  expect(new Set(links).size).toBe(10);
+  for (const [index, project] of portfolio.projects.entries()) {
     const name = project.name;
-    const button = page.getByRole('button', { name: `Scopri il progetto: ${name}`, exact: true });
-    // Move the card's scene into view before clicking so later sticky cards
-    // cannot cover the target during an automatic scroll.
-    await button.locator('xpath=ancestor::div[contains(@class,"project-scene")]').evaluate((element) => {
-      window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 100, behavior: 'instant' });
-    });
-    await button.click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible();
-    await expect(dialog.locator('.project-details')).not.toBeEmpty();
-    await expect(dialog.locator('img')).toHaveCount(1);
+    expect((await page.goto(links[index]))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeVisible();
+    await expect(page).toHaveTitle(`${name} | Sebastian Marzola — Anteprima`);
+    await expect(page.locator('.case-story-copy')).not.toBeEmpty();
+    await expect(page.getByRole('dialog')).not.toBeVisible();
     if (project.url) {
-      await expect(dialog.getByRole('link', { name: 'Visita il sito' })).toHaveAttribute('href', project.url);
+      await expect(page.getByRole('link', { name: 'Visita il sito' })).toHaveAttribute('href', project.url);
+      await expect(page.locator('.phone-object')).toHaveCount(1);
     } else {
-      await expect(dialog.getByRole('link', { name: 'Visita il sito' })).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'Visita il sito' })).toHaveCount(0);
+      await expect(page.locator('.phone-object')).toHaveCount(0);
     }
-    await dialog.getByRole('button', { name: 'Chiudi finestra' }).click();
-    await expect(dialog).not.toBeVisible();
+    expect((await page.reload())?.status()).toBe(200);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+test('project link navigates to a page and next-project navigation works', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Scopri il progetto: Rush AI', exact: true }).click();
+  await expect(page).toHaveURL(/\/progetti\/rush-ai\/$/);
+  await expect(page.getByRole('heading', { name: 'Rush AI', level: 1 })).toBeVisible();
+  await page.locator('.case-next').click();
+  await expect(page).toHaveURL(/\/progetti\/vertical-sport\/$/);
+  await page.getByRole('link', { name: 'Tutti i progetti', exact: true }).click();
+  await expect(page).toHaveURL(/#projects$/);
+});
+
+test('cutout is transparent, face stays in front of the heading and photo ignores the mouse', async ({ page }) => {
+  await page.goto('./');
+  const photo = page.locator('.hero-photo');
+  await photo.evaluate(async (element) => { await (element as HTMLImageElement).decode(); });
+  await expect.poll(() => photo.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return document.elementFromPoint(rect.left + rect.width * .5, rect.top + rect.height * .32) === element;
+  })).toBe(true);
+  expect(await photo.evaluate((element) => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(element as HTMLImageElement, 0, 0);
+    return ctx.getImageData(0, 0, 1, 1).data[3];
+  })).toBe(0);
+  await page.waitForTimeout(1400);
+  const initial = await photo.boundingBox();
+  await page.mouse.move(20, 20);
+  await page.mouse.move(250, 400);
+  await page.waitForTimeout(350);
+  const after = await photo.boundingBox();
+  expect(Math.abs(initial!.x - after!.x)).toBeLessThan(1);
+  expect(Math.abs(initial!.y - after!.y)).toBeLessThan(1);
+});
+
+test('contact hover exits without replaying the entrance, tool logos keep their center', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Fine-pointer hover is disabled on touch devices.');
+  await page.goto('./');
+  const button = page.getByRole('button', { name: 'Contattami', exact: true }).first();
+  const letter = button.locator('.button-letter-entry').first();
+  await expect(letter).toHaveCSS('opacity', '1');
+  await button.hover();
+  await page.waitForTimeout(150);
+  await page.mouse.move(5, 5);
+  await expect(letter).toHaveCSS('opacity', '1');
+  await expect.poll(() => button.locator('.button-letter').first().evaluate((element) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(element).transform).m42))).toBeLessThan(.05);
+  await page.locator('#tools').scrollIntoViewIfNeeded();
+  const index = await page.locator('.tool-item').evaluateAll((elements) => elements.findIndex((element) => { const r = element.getBoundingClientRect(); return r.left > 30 && r.right < innerWidth - 30; }));
+  const tool = page.locator('.tool-item').nth(index);
+  const toolRect = await tool.boundingBox();
+  await page.mouse.move(toolRect!.x + toolRect!.width / 2, toolRect!.y + 60);
+  await page.waitForTimeout(300);
+  const centerDelta = await tool.evaluate((element) => {
+    const a = element.querySelector('.tool-object')!.getBoundingClientRect();
+    const b = element.querySelector('img')!.getBoundingClientRect();
+    return Math.hypot(a.x + a.width / 2 - b.x - b.width / 2, a.y + a.height / 2 - b.y - b.height / 2);
+  });
+  expect(centerDelta).toBeLessThan(4);
+});
+
+test('3D device mockups respond to scroll, with a static reduced-motion variant', async ({ page }) => {
+  await page.goto('./progetti/rush-ai/');
+  await page.locator('.device-scene').evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
+  await page.waitForTimeout(100);
+  const start = await page.locator('.desktop-object').evaluate((element) => getComputedStyle(element).transform);
+  await page.evaluate(() => window.scrollBy({ top: innerHeight * .65, behavior: 'instant' }));
+  await expect.poll(() => page.locator('.desktop-object').evaluate((element) => getComputedStyle(element).transform)).not.toBe(start);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.desktop-object')).toHaveCSS('transform', 'none');
+  await expect(page.locator('.device-scene-sticky')).toHaveCSS('position', 'relative');
 });
 
 test('reduced motion presents readable text and static cards', async ({ page }) => {

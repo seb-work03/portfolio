@@ -28,46 +28,8 @@ export function FadeIn({ children, delay = 0, duration = 0.7, x = 0, y = 30, cla
 export function ContactButton(props: ComponentPropsWithoutRef<'button'>) {
   return <button type="button" {...props} className={`contact-button ${props.className ?? ''}`} aria-label="Contattami">
     <span className="button-outline" aria-hidden="true" />
-    <span className="button-content"><Phone className="button-phone" size={18} aria-hidden="true" /><span className="button-letters" aria-hidden="true">{[...'Contattami'].map((letter, index) => <span key={index} style={{ '--letter-index': index } as CSSProperties}>{letter}</span>)}</span></span>
+    <span className="button-content"><Phone className="button-phone" size={18} aria-hidden="true" /><span className="button-letters" aria-hidden="true">{[...'Contattami'].map((letter, index) => <span className="button-letter-entry" key={index} style={{ '--letter-index': index } as CSSProperties}><span className="button-letter">{letter}</span></span>)}</span></span>
   </button>;
-}
-
-export function Magnet({ children, padding = 150, strength = 3 }: { children: ReactNode; padding?: number; strength?: number }) {
-  const outerRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-  useEffect(() => {
-    if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let frame = 0;
-    const reset = () => {
-      if (!innerRef.current) return;
-      innerRef.current.style.transition = 'transform 0.6s ease-in-out';
-      innerRef.current.style.transform = 'translate3d(0, 0, 0)';
-    };
-    const move = (event: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const outer = outerRef.current;
-        const inner = innerRef.current;
-        if (!outer || !inner) return;
-        const rect = outer.getBoundingClientRect();
-        const x = event.clientX - rect.left - rect.width / 2;
-        const y = event.clientY - rect.top - rect.height / 2;
-        if (Math.abs(x) < rect.width / 2 + padding && Math.abs(y) < rect.height / 2 + padding) {
-          inner.style.transition = 'transform 0.3s ease-out';
-          inner.style.transform = `translate3d(${x / strength}px, ${y / strength}px, 0)`;
-        } else reset();
-      });
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    document.documentElement.addEventListener('pointerleave', reset);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('pointermove', move);
-      document.documentElement.removeEventListener('pointerleave', reset);
-    };
-  }, [padding, strength, reduceMotion]);
-  return <div ref={outerRef}><div ref={innerRef} className="magnet-inner">{children}</div></div>;
 }
 
 function Character({ character, index, total, progress }: {

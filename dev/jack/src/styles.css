@@ -37,7 +37,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d7e2ea; outline-offs
 .button-content { display: flex; align-items: center; gap: 12px; }
 .button-phone { transition: transform 200ms ease; }
 .button-letters { display: inline-flex; }
-.button-letters > span { display: inline-block; animation: button-letter-enter 600ms var(--ease-out) both; animation-delay: calc(var(--letter-index) * 30ms); }
+.button-letter-entry { display: inline-block; animation: button-letter-enter 600ms var(--ease-out) both; animation-delay: calc(var(--letter-index) * 30ms); }
+.button-letter { display: inline-block; transition: transform 250ms var(--ease-out); transition-delay: calc(var(--letter-index) * 15ms); }
 @keyframes button-spin { to { transform: rotate(360deg); } }
 @keyframes button-letter-enter { from { opacity: 0; transform: translate3d(5px,-20px,0) rotate(-35deg); } to { opacity: 1; transform: none; } }
 @keyframes button-letter-wave { 30% { transform: translateY(4px); } 60% { transform: translateY(-3px); } to { transform: translateY(0); } }
@@ -46,7 +47,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d7e2ea; outline-offs
   .contact-button:hover .button-outline { opacity: 1; }
   .contact-button:hover .button-outline::before { animation-play-state: running; }
   .contact-button:hover .button-phone { transform: rotate(-15deg) scale(1.15); }
-  .contact-button:hover .button-letters > span { animation: button-letter-wave 500ms ease both; animation-delay: calc(var(--letter-index) * 20ms); }
+  .contact-button:hover .button-letter { transform: translateY(-3px); }
 }
 .scroll-hint { position: absolute; bottom: 32px; left: 50%; z-index: 20; transform: translateX(-50%); opacity: .5; }
 .marquee-window + .marquee-window { margin-top: 12px; }
@@ -144,9 +145,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d7e2ea; outline-offs
 .tools-marquee { overflow: clip; padding: 40px 0 60px; }
 .tools-track { display: flex; width: max-content; animation: tools-drift 45s linear infinite; }
 .tools-group { display: flex; gap: 48px; padding-right: 48px; list-style: none; }
-.tool-item { width: 160px; display: flex; flex-direction: column; align-items: center; gap: 28px; perspective: 700px; }
+.tool-item { width: 160px; display: flex; flex-direction: column; align-items: center; gap: 28px; perspective: 700px; perspective-origin: 50% 65px; }
 .tool-object { position: relative; width: 130px; height: 130px; border-radius: 32px; display: grid; place-items: center; border: 1px solid rgba(155,191,255,.35); background: linear-gradient(145deg,#283b5d,#0c1220); box-shadow: 8px 10px 0 #070c18,9px 11px 0 #223454,14px 24px 24px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.3); transform: rotateX(14deg) rotateY(-16deg) rotateZ(-6deg); transform-style: preserve-3d; transition: transform 250ms var(--ease-out); }
-.tool-object img { width: 78px; height: 78px; object-fit: contain; transform: translateZ(24px); filter: drop-shadow(4px 7px 4px rgba(0,0,0,.4)); }
+.tool-object img { position: absolute; inset: 0; margin: auto; width: 78px; height: 78px; object-fit: contain; transform: none; filter: drop-shadow(2px 3px 3px rgba(0,0,0,.4)); }
 .tool-name { font-size: .875rem; color: #cfe0ff; }
 @keyframes tools-drift { to { transform: translate3d(-50%,0,0); } }
 @media (hover: hover) and (pointer: fine) { .tools-marquee:hover .tools-track { animation-play-state: paused; } .tool-item:hover .tool-object { transform: rotateX(4deg) rotateY(5deg) rotateZ(0); } }
@@ -262,4 +263,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d7e2ea; outline-offs
   .magnet-inner, .marquee-row { will-change: auto; transform: none !important; }
   .project-scene { position: relative; top: 0; height: auto; min-height: 0; margin-bottom: 40px; }
   .project-card { transform: none !important; top: 0 !important; }
+}
+
+/* Portrait sits above the type, and remains independent of pointer movement. */
+.hero .heading-window { z-index: 5; pointer-events: none; overflow: visible; }
+.hero .hero-statement { font-size: 15.2vw; line-height: .88; padding-top: 36px; }
+.hero .hero-portrait { z-index: 20; width: min(52vw,calc(100svh - 140px),760px); top: auto; bottom: 0; transform: translateX(-50%); }
+.hero .hero-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; border: 0; box-shadow: none; mask-image: linear-gradient(#000 0%,#000 85%,transparent 100%); }
+.hero-navigation { z-index: 40; }
+@media (max-width:767px) {
+  .hero .hero-statement { font-size: 14.5vw; line-height: .95; padding-top: 36px; }
+  .hero .hero-portrait { width: min(112vw,calc(100svh - 260px),520px); bottom: 140px; }
 }

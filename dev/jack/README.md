@@ -41,7 +41,7 @@ Do not replace the repository's root `index.html`.
 - The trial includes a hero with Sebastian's real portrait, scroll-driven project
   image rows, about, four services, the five-step horizontal process with
   scroll-linked progress nodes, ten stacking project cards, and a tools marquee.
-- The hero proposes “Web fatto su misura.”, with Sebastian's full name
+- The hero proposes the two-word title “Esperienze digitali.”, with Sebastian's full name
   and role at bottom left and a blue animated contact button at bottom right.
 - Typography uses only Kanit, with different sizes and weights for the name,
   surname, role, body text, and display headings.
@@ -51,9 +51,11 @@ Do not replace the repository's root `index.html`.
   case studies, and project URLs come from the existing root portfolio.
 - Contact buttons open an accessible native dialog using the contact email
   already present in the repository: `info@sebastian-marzola.it`.
-- **Scopri il progetto** opens the full original case study. Eight projects
+- **Scopri il progetto** navigates to a dedicated page at
+  `progetti/<slug>/`; projects never open in a modal. Eight projects
   have a **Visita il sito** link; internal management systems do not expose one.
-- `prefers-reduced-motion` disables magnetic movement, scroll-driven transforms,
+- The portrait is a transparent cutout above the heading and never follows the mouse.
+- `prefers-reduced-motion` disables scroll-driven transforms,
   stacking, and character opacity animation. Keyboard focus, Escape dismissal,
   dialog focus restoration, and mobile layouts are supported.
 
@@ -64,6 +66,22 @@ The current portfolio assets and tool logos are copied into
 Decorative objects use a blue color treatment.
 Tool logos retain their original artwork on CSS 3D supports, rather than
 being presented as externally sourced three-dimensional logo models.
+Logo and card occupy the same plane, keeping their centers aligned during hover.
+
+## Project page template
+
+`ProjectPage.tsx` provides the shared project hero, original full case study,
+project artwork, contact area, and next-project navigation. `DeviceShowcase.tsx`
+adds computer and phone models built with CSS geometry, staggered entrance
+reveals, and scroll-driven perspective transforms. The eight public websites
+use actual desktop/mobile viewport captures in `public/images/screens/`;
+the two internal management systems use the available project artwork and
+do not invent mobile screenshots. Replace the paths in `src/screens.json`
+to supply updated screen textures.
+
+The Vite `static-project-pages` plugin generates ten physical HTML entries
+so direct links and browser reloads work on GitHub Pages without SPA rewrites.
+All URLs remain under the preview base; no root-site routing changes are needed.
 
 Both marquee rows now show the ten real project mockups. The initial template
 assets and their download report are retained as source material, but the page
@@ -83,14 +101,19 @@ npm test
 ```
 
 Playwright checks desktop and mobile layouts, assets, navigation, contact dialog
-focus, all project previews, marquee direction, card stacking, and reduced motion.
+focus, all ten directly reloadable project pages, device motion, cutout alpha,
+face visibility, stationary portrait, hover exit, logo centering, marquee direction,
+card stacking, and reduced motion.
 
 ## Visual direction
 
 Palette follows the main portfolio: backgrounds `#07080c` and `#0b0d14`,
 text `#e9ecf3`, blue `#4f8bff` / `#6aa3ff`, and the contact gradient
 `#3a5cff` → `#1f34c4`. The button reproduces the homepage's letter entrance,
-hover wave, phone tilt, and rotating border using explicit transform/opacity
+hover letter lift, phone tilt, and rotating border using explicit transform/opacity
 animation. Touch and reduced-motion variants are supported. The process track
 uses passive scroll events and direct transforms, with a vertical static
 layout when reduced motion is requested.
+
+Letter entrance and hover use separate nested elements: leaving hover reverses
+the transition without restarting the entrance animation.

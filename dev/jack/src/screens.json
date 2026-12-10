@@ -1,0 +1,34 @@
+{
+  "rush-ai": {
+    "desktop": "screens/rush-ai-desktop.jpg",
+    "mobile": "screens/rush-ai-mobile.jpg"
+  },
+  "vertical-sport": {
+    "desktop": "screens/vertical-sport-desktop.jpg",
+    "mobile": "screens/vertical-sport-mobile.jpg"
+  },
+  "henneha": {
+    "desktop": "screens/henneha-desktop.jpg",
+    "mobile": "screens/henneha-mobile.jpg"
+  },
+  "animatrail": {
+    "desktop": "screens/animatrail-desktop.jpg",
+    "mobile": "screens/animatrail-mobile.jpg"
+  },
+  "panozzo-editore": {
+    "desktop": "screens/panozzo-editore-desktop.jpg",
+    "mobile": "screens/panozzo-editore-mobile.jpg"
+  },
+  "aletheia-marketing": {
+    "desktop": "screens/aletheia-marketing-desktop.jpg",
+    "mobile": "screens/aletheia-marketing-mobile.jpg"
+  },
+  "vidi-creative-studios": {
+    "desktop": "screens/vidi-creative-studios-desktop.jpg",
+    "mobile": "screens/vidi-creative-studios-mobile.jpg"
+  },
+  "sbam-studio": {
+    "desktop": "screens/sbam-studio-desktop.jpg",
+    "mobile": "screens/sbam-studio-mobile.jpg"
+  }
+}

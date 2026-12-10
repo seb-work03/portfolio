@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Mail, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { AnimatedText, ContactButton, FadeIn, Magnet, useMarquee } from './components';
-import { aboutText, asset, contactText, previews, projects, projectsText, services, servicesText } from './data';
+import { AnimatedText, ContactButton, FadeIn, useMarquee } from './components';
+import { aboutText, asset, contactText, previews, projects, projectPath, projectsText, services, servicesText } from './data';
+import type { Project } from './data';
 import ProcessSection from './ProcessSection';
 import ToolsSection from './ToolsSection';
+import ProjectPage from './ProjectPage';
 
-type Project = (typeof projects)[number];
-type Overlay = { type: 'contact' } | { type: 'project'; project: Project } | null;
+type Overlay = { type: 'contact' } | null;
 
 function HeroSection({ onContact }: { onContact: () => void }) {
   return (
@@ -20,15 +21,15 @@ function HeroSection({ onContact }: { onContact: () => void }) {
       </FadeIn>
       <div className="heading-window overflow-hidden">
         <FadeIn delay={0.15} y={40}>
-          <h1 id="hero-heading" className="hero-heading hero-title hero-statement w-full font-black uppercase leading-none tracking-tight"><span>Web fatto</span><span>su misura.</span></h1>
+          <h1 id="hero-heading" className="hero-heading hero-title hero-statement w-full font-black uppercase leading-none tracking-tight"><span>Esperienze</span><span>digitali.</span></h1>
         </FadeIn>
       </div>
-      <div className="hero-portrait absolute left-1/2 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]">
+      <div className="hero-portrait absolute left-1/2 z-20">
         <FadeIn delay={0.6} y={30}>
-          <Magnet><img src={asset('portfolio/sebastian-portrait.webp')} alt="Sebastian Marzola, sviluppatore web" width="1080" height="1080" fetchPriority="high" className="hero-photo block w-full" /></Magnet>
+          <img src={asset('portfolio/sebastian-cutout-v2.png')} alt="Sebastian Marzola, sviluppatore web" width="1254" height="1254" fetchPriority="high" className="hero-photo block w-full" />
         </FadeIn>
       </div>
-      <div className="hero-bottom relative z-20 mt-auto flex items-end justify-between gap-5 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
+      <div className="hero-bottom relative z-30 mt-auto flex items-end justify-between gap-5 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
         <FadeIn delay={0.35} y={20}>
           <div className="hero-signature"><p>Sebastian <span>Marzola</span></p><span className="hero-signature-role">Sviluppatore Web</span></div>
         </FadeIn>
@@ -97,11 +98,10 @@ function ServicesSection() {
   );
 }
 
-function ProjectCard({ project, index, progress, onOpen }: {
+function ProjectCard({ project, index, progress }: {
   project: Project;
   index: number;
   progress: ReturnType<typeof useScroll>['scrollYProgress'];
-  onOpen: (project: Project) => void;
 }) {
   const reduceMotion = useReducedMotion();
   const targetScale = 1 - ((projects.length - 1 - index) / Math.max(1, projects.length - 1)) * 0.09;
@@ -112,7 +112,7 @@ function ProjectCard({ project, index, progress, onOpen }: {
         <div className="project-top flex items-center">
           <span className="project-number font-black leading-none" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <div className="project-title"><p className="project-category font-light">{project.category}</p><h3 className="font-medium uppercase">{project.name}</h3></div>
-          <button type="button" className="live-button ml-auto inline-flex items-center justify-center gap-3 rounded-full border-2 border-silver font-medium uppercase tracking-widest hover:bg-silver/10" onClick={() => onOpen(project)} aria-label={`Scopri il progetto: ${project.name}`}>Scopri il progetto<ArrowUpRight size={17} aria-hidden="true" /></button>
+          <a className="live-button ml-auto inline-flex items-center justify-center gap-3 rounded-full border-2 border-silver font-medium uppercase tracking-widest hover:bg-silver/10" href={projectPath(project)} aria-label={`Scopri il progetto: ${project.name}`}>Scopri il progetto<ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="project-gallery">
           <div className="project-gallery-left">
@@ -126,14 +126,14 @@ function ProjectCard({ project, index, progress, onOpen }: {
   );
 }
 
-function ProjectsSection({ onOpen }: { onOpen: (project: Project) => void }) {
+function ProjectsSection() {
   const stack = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stack, offset: ['start start', 'end end'] });
   return (
     <section id="projects" className="projects-section relative z-10 -mt-10 rounded-t-[40px] bg-ink px-5 pb-20 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32" aria-labelledby="projects-heading">
       <FadeIn><h2 id="projects-heading" className="hero-heading section-heading text-center">Progetti</h2><p className="section-introduction">{projectsText}</p></FadeIn>
       <div ref={stack} className="project-stack">
-        {projects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} progress={scrollYProgress} onOpen={onOpen} />)}
+        {projects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} progress={scrollYProgress} />)}
       </div>
     </section>
   );
@@ -168,14 +168,6 @@ function OverlayDialog({ overlay, onClose }: { overlay: Overlay; onClose: () => 
         <a className="email-link" href="mailto:info@sebastian-marzola.it?subject=Parliamo%20del%20tuo%20progetto"><Mail size={20} />info@sebastian-marzola.it<ArrowUpRight size={20} /></a>
         <a className="contact-social" href="https://www.linkedin.com/in/sebastian-marzola" target="_blank" rel="noopener noreferrer">Sebastian Marzola su LinkedIn<ArrowUpRight size={18} /></a>
       </div>}
-      {overlay?.type === 'project' && <div className="project-dialog-content">
-        <p className="text-silver/60">{overlay.project.category}</p>
-        <h2 id="dialog-heading" className="hero-heading">{overlay.project.name}</h2>
-        <p>{overlay.project.description}</p>
-        {overlay.project.url && <a className="live-button project-visit" href={overlay.project.url} target="_blank" rel="noopener noreferrer">Visita il sito<ArrowUpRight size={18} /></a>}
-        <div className="dialog-gallery"><img src={asset(overlay.project.image)} alt={`Mockup ${overlay.project.name}`} /></div>
-        <div className="project-details" dangerouslySetInnerHTML={{ __html: overlay.project.detailsHtml }} />
-      </div>}
     </dialog>
   );
 }
@@ -183,6 +175,9 @@ function OverlayDialog({ overlay, onClose }: { overlay: Overlay; onClose: () => 
 export default function App() {
   const [overlay, setOverlay] = useState<Overlay>(null);
   const openContact = () => setOverlay({ type: 'contact' });
+  const route = window.location.pathname.slice(import.meta.env.BASE_URL.length).replace(/\/+$/, '');
+  const currentProject = projects.find((project) => route === `progetti/${project.slug}` || route === `progetti/${project.slug}/index.html`);
+  if (currentProject) return <><ProjectPage project={currentProject} onContact={openContact} /><OverlayDialog overlay={overlay} onClose={() => setOverlay(null)} /></>;
   return (
     <>
       <a href="#about" className="skip-link">Vai al contenuto</a>
@@ -192,7 +187,7 @@ export default function App() {
         <AboutSection onContact={openContact} />
         <ServicesSection />
         <ProcessSection />
-        <ProjectsSection onOpen={(project) => setOverlay({ type: 'project', project })} />
+        <ProjectsSection />
         <ToolsSection />
         <footer id="contact" className="flex flex-wrap items-center justify-between gap-6 px-6 pb-8 pt-12 text-sm text-silver/60 md:px-10">
           <a href="#hero-heading" aria-label="Sebastian Marzola, torna in alto" className="text-2xl font-black uppercase text-silver">Sebastian.</a>

@@ -1,8 +1,13 @@
 import portfolio from './portfolio.json';
+import screens from './screens.json';
+import { slugify } from './routes';
 
 export const asset = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
 export const services = portfolio.services;
-export const projects = portfolio.projects;
+const screenMap: Record<string, { desktop?: string; mobile?: string }> = screens;
+export const projects = portfolio.projects.map((project) => ({ ...project, slug: slugify(project.name), screens: screenMap[slugify(project.name)] ?? {} }));
+export type Project = (typeof projects)[number];
+export const projectPath = (project: Pick<Project, 'slug'>) => `${import.meta.env.BASE_URL}progetti/${project.slug}/`;
 export const tools = portfolio.tools;
 export const steps = portfolio.steps;
 export const previews = projects.map((project) => ({ src: asset(project.image), name: project.name }));
