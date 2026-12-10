@@ -265,7 +265,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #d7e2ea; outline-offs
 .hero .heading-window { z-index: 5; pointer-events: none; overflow: visible; }
 .hero .hero-statement { font-size: var(--hero-title-size); line-height: .82; padding-top: 20px; }
 .hero .hero-portrait { z-index: 20; width: min(52vw,calc(max(100svh,680px) - var(--hero-title-size) * 1.35 - 70px),760px); top: auto; bottom: 0; transform: translateX(-50%); }
-.hero .hero-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; border: 0; box-shadow: none; -webkit-mask-image: linear-gradient(#000 0%,#000 86%,rgba(0,0,0,.85) 92%,transparent 100%); mask-image: linear-gradient(#000 0%,#000 86%,rgba(0,0,0,.85) 92%,transparent 100%); }
+.hero .hero-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; border: 0; box-shadow: none; transform: scale(1.06); transform-origin: 50% 0%; -webkit-mask-image: linear-gradient(#000 0%,#000 68%,rgba(0,0,0,.8) 78%,rgba(0,0,0,.3) 88%,transparent 94%); mask-image: linear-gradient(#000 0%,#000 68%,rgba(0,0,0,.8) 78%,rgba(0,0,0,.3) 88%,transparent 94%); }
 .hero-navigation { z-index: 40; }
 @media (min-width:768px) and (max-width:1023px) {
   .hero .hero-portrait { width: min(92vw,calc(max(100svh,680px) - var(--hero-title-size) * 1.35 - 190px),720px); top: calc(var(--hero-title-size) * 1.35 + 56px); bottom: auto; }
