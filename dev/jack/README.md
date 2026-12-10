@@ -1,7 +1,7 @@
-# Jack — 3D Creator experiment
+# Sebastian Marzola — Portfolio experiment
 
 Independent React / TypeScript / Tailwind / Framer Motion page on branch
-`dev/jack-portfolio`, based on the supplied design prompt. The existing homepage
+`dev/jack-portfolio`, based on the supplied design prompt and adapted to Sebastian's current portfolio. The existing homepage
 is not replaced. All code and assets for this experiment live in this directory.
 
 Requires Node.js 22.12+ (or 20.19+).
@@ -38,28 +38,33 @@ Do not replace the repository's root `index.html`.
 
 ## Content and interactions
 
-- The five sections follow the prompt: hero, two scroll-driven image rows,
-  about with character reveal, services, and three stacking project cards.
-- Navigation's **Price** item leads to Services; no prices were supplied.
+- The five sections retain the trial design: hero with Sebastian's Memoji,
+  two scroll-driven image rows, about with character reveal, four services,
+  and ten stacking project cards.
+- Italian copy, service features, mockups, logos, project descriptions,
+  case studies, and project URLs come from the existing root portfolio.
 - Contact buttons open an accessible native dialog using the contact email
   already present in the repository: `info@sebastian-marzola.it`.
-- No live project URLs were supplied. **Live Project** opens the corresponding
-  local visual preview rather than inventing an external destination.
+- **Scopri il progetto** opens the full original case study. Eight projects
+  have a **Visita il sito** link; internal management systems do not expose one.
 - `prefers-reduced-motion` disables magnetic movement, scroll-driven transforms,
   stacking, and character opacity animation. Keyboard focus, Escape dismissal,
   dialog focus restoration, and mobile layouts are supported.
 
 ## Assets
 
-The portrait, four decorative objects, and nine project images from the prompt
-are stored locally in `public/images/`. Kanit is loaded from Google Fonts.
+The current portfolio assets are copied into `public/images/portfolio/`.
+Kanit is loaded from Google Fonts. The four decorative objects remain from
+the initial visual concept.
 
-All 21 exact `motionsites.ai` GIF URLs returned HTTP 404 when checked on
-2026-12-10. The two marquee rows therefore use the supplied project artwork as
-static tiles, while retaining the requested opposing scroll motion, tile sizes,
-and tripled rows. Original URLs and download outcomes are recorded in
-`scripts/assets.mjs` and `asset-report.json`. Re-run `node scripts/assets.mjs`
-to retry the original sources.
+Both marquee rows now show the ten real project mockups. The initial template
+assets and their download report are retained as source material, but the page
+does not display Jack's portrait or the fictional projects.
+
+Run `npm run sync:portfolio` to re-import the static service/project data from
+the checkout's root `index.html`. The importer copies images and produces
+`src/portfolio.json`; only plain text and an allowlist of editorial emphasis
+tags are retained. It does not import analytics or contact-form scripts.
 
 ## Verification
 

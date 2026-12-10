@@ -25,7 +25,7 @@ export function FadeIn({ children, delay = 0, duration = 0.7, x = 0, y = 30, cla
 }
 
 export function ContactButton(props: ComponentPropsWithoutRef<'button'>) {
-  return <button type="button" {...props} className={`contact-button ${props.className ?? ''}`}>Contact Me</button>;
+  return <button type="button" {...props} className={`contact-button ${props.className ?? ''}`}>Contattami</button>;
 }
 
 export function Magnet({ children, padding = 150, strength = 3 }: { children: ReactNode; padding?: number; strength?: number }) {

@@ -1,0 +1,178 @@
+{
+  "services": [
+    {
+      "name": "Siti web su misura",
+      "description": "Landing page e siti corporate progettati per trasmettere autorevolezza e convertire i visitatori in contatti.",
+      "features": [
+        "Design custom, zero template",
+        "SEO tecnica e performance",
+        "CMS per gestire i contenuti",
+        "Tracciamento del traffico"
+      ]
+    },
+    {
+      "name": "Gestionali personalizzati",
+      "description": "Dashboard e strumenti interni cuciti sui processi del tuo studio o della tua azienda. Niente più Excel o pezzi di carta.",
+      "features": [
+        "Anagrafica, fatture, appuntamenti",
+        "Ruoli e permessi",
+        "Cloud e accessibile ovunque",
+        "Integrazione con i tuoi tool"
+      ]
+    },
+    {
+      "name": "Automazioni & integrazioni",
+      "description": "Workflow che collegano sito, CRM, email e WhatsApp. Il cliente compila un form, al resto pensa il sistema.",
+      "features": [
+        "Email e WhatsApp automatici",
+        "Sync CRM, calendari, fogli",
+        "Notifiche e reminder",
+        "Zapier, Make, API custom"
+      ]
+    },
+    {
+      "name": "E-commerce Shopify",
+      "description": "Store pensati per vendere: UX del checkout, retention flows, upsell, gestione dell'inventario. Non solo una vetrina online.",
+      "features": [
+        "Tema custom o Shopify 2.0",
+        "App ed integrazioni",
+        "Email marketing setup",
+        "Checkout ottimizzato"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Rush AI",
+      "category": "SaaS / Automazioni / AI",
+      "tags": [
+        "SaaS",
+        "Automazioni",
+        "AI"
+      ],
+      "image": "portfolio/project-01.webp",
+      "logo": "portfolio/logo-01.png",
+      "url": "https://rush-ai.it/",
+      "description": "Centralizzatore operativo intelligente per PMI: collega cassa, magazzino, fornitori e personale in un'unica piattaforma potenziata dall'AI, con automazioni su misura per ogni attività.",
+      "detailsHtml": "<p>Rush AI è un centralizzatore operativo intelligente pensato per le PMI: collega gli strumenti che un'azienda già usa — cassa, magazzino, fatturazione, personale, fornitori — e ne riunisce i dati in un'unica piattaforma, costruita attorno ai processi reali dell'attività invece che imposta dall'alto.</p><p>Per Rush AI ho curato il sito e le pagine del prodotto e seguito lo sviluppo della piattaforma personalizzata, lavorando sia sulla comunicazione sia sulla costruzione del centro operativo vero e proprio.</p><p><u>Un centro operativo configurato sui processi:</u></p><ul><li>dashboard unica con incassi, spese, margine e valore di magazzino aggiornati in tempo reale</li><li>alert automatici su scorte in esaurimento, aumenti dei fornitori e fatture in scadenza</li><li>un'<strong>AI integrata</strong> che legge i dati collegati, risponde a domande sull'attività e propone i prossimi passi</li><li>automazioni sui passaggi ripetitivi: lettura fatture, turni del personale, riordini</li></ul><p><u>Rush AI Ristorazione, il caso applicato a bar e ristoranti:</u></p><ul><li>lettura automatica delle fatture, anche cartacee tramite foto, con aggiornamento diretto del magazzino</li><li>calcolo del <strong>food cost</strong> e del margine di ogni piatto a partire dal costo delle ricette</li><li>gestione turni, timbrature via QR e richieste ferie dello staff</li><li>marketing, promozioni e prenotazioni misurati nello stesso ambiente, con il confronto tra investimento e risultati</li></ul><p>Il risultato è una piattaforma pensata per restituire tempo e chiarezza a chi gestisce l'attività: meno dati da rincorrere manualmente, margini e priorità visibili da subito, e un'intelligenza artificiale che aiuta a decidere senza sostituirsi alle scelte del titolare.</p>"
+    },
+    {
+      "name": "Vertical Sport",
+      "category": "E-commerce / Shopify / Automazioni",
+      "tags": [
+        "E-commerce",
+        "Shopify",
+        "Automazioni"
+      ],
+      "image": "portfolio/project-02.webp",
+      "logo": "portfolio/logo-02.webp",
+      "url": "https://www.verticalshop.eu/",
+      "description": "Migrazione da Magento 2 a Shopify completata in un mese, con contenuti ottimizzati, integrazioni gestionali e flussi operativi automatizzati.",
+      "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>Vertical Sport è una realtà specializzata in attrezzatura e abbigliamento tecnico per arrampicata, alpinismo e outdoor, nata nel 1995 e cresciuta fino a diventare un punto di riferimento per gli appassionati di montagna.</p><p>Ho coordinato la <strong>migrazione e il rilancio completo dell'e-commerce</strong>, intervenendo su una piattaforma Magento 2 che presentava diverse criticità: accessi limitati dalla precedente agenzia, assenza di un export completo del catalogo, integrazione poco efficace con il gestionale e difficoltà nella gestione di varianti, filtri e contenuti.</p><p>L'intero progetto è stato completato in circa <strong>un mese</strong>, utilizzando strumenti di AI e automazioni per ridurre i tempi e le attività manuali. Ho seguito direttamente il cliente dalla raccolta dei requisiti alla definizione delle soluzioni, coordinandomi con la parte tecnica per recuperare, organizzare e migrare i dati verso Shopify.</p><p><u>Migrazione e struttura del catalogo:</u></p><ul><li>recupero e riorganizzazione dei dati anche in assenza di un export completo</li><li>migrazione da Magento 2 a Shopify con revisione di prodotti, varianti e collezioni</li><li>filtri costruiti per rendere immediata la ricerca tra discipline, brand e caratteristiche tecniche</li><li>nuova integrazione con il gestionale, progettata per un flusso dati più stabile e controllabile</li></ul><p><u>Contenuti e internazionalizzazione:</u></p><ul><li>rielaborazione dei contenuti in ottica <strong>SEO e GEO</strong></li><li>descrizioni prodotto ottimizzate automaticamente tramite AI durante l'importazione</li><li>regole precise per mantenere coerenti varianti, filtri e struttura delle informazioni</li><li>traduzioni automatiche per supportare la vendita nei mercati europei</li></ul><p><u>Automazioni operative:</u></p><ul><li>sincronizzazione automatica con il gestionale</li><li>integrazione del catalogo con <strong>Trovaprezzi</strong></li><li>automazione di parte della gestione di ordini e fatture</li><li>flussi B2B dedicati ai clienti esteri</li></ul><p>Il risultato è un sistema più semplice da aggiornare, automatizzare e adattare alle esigenze future, che ha prodotto un <strong>aumento del fatturato</strong>, una forte <strong>riduzione dei tempi di gestione dell'e-commerce</strong> e una maggiore flessibilità operativa.</p>"
+    },
+    {
+      "name": "Henneha",
+      "category": "E-commerce / Shopify",
+      "tags": [
+        "E-commerce",
+        "Shopify"
+      ],
+      "image": "portfolio/project-03.webp",
+      "logo": "portfolio/logo-03.webp",
+      "url": "https://hennehacare.com/",
+      "description": "E-commerce Shopify dal design pulito ed elegante, con percorsi per esigenza, schede prodotto chiare e bundle configurabili.",
+      "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>Henneha è un brand dedicato alla cura naturale dei capelli, con trattamenti vegetali professionali, erbe tintorie e rituali pensati per valorizzare la bellezza autentica di ogni persona.</p><p>Per Henneha ho curato la configurazione dell'e-commerce Shopify con un obiettivo preciso: <strong>trasmettere l'identità pulita ed elegante del brand</strong> e rendere semplice la scoperta del prodotto più adatto. La struttura accompagna l'utente dalla propria esigenza alla scelta del trattamento, mantenendo l'esperienza chiara, visiva e coerente in ogni passaggio.</p><p><u>Navigazione costruita sulle esigenze:</u></p><ul><li>categorie organizzate in base alle caratteristiche e ai bisogni dell'utente</li><li>percorsi dedicati a capelli secchi, sfibrati, fini, deboli o spenti e al colore vegetale</li><li>gerarchia dei contenuti essenziale, pensata per orientare senza sovraccaricare</li><li>sezioni dinamiche che mostrano i prodotti nel contesto d'uso e facilitano l'acquisto</li></ul><p><u>Schede prodotto chiare e complete:</u></p><ul><li>benefici, caratteristiche e modalità di utilizzo presentati in modo leggibile</li><li>contenuti visivi integrati per raccontare texture, ingredienti e risultati</li><li>informazioni organizzate per aiutare l'utente a confrontare e scegliere con sicurezza</li><li>call to action inserite nei punti chiave del percorso</li></ul><p><u>Esperienza di acquisto flessibile:</u></p><ul><li>possibilità di creare <strong>bundle di prodotti</strong> e comporre il proprio rituale</li><li>sezioni prodotto dinamiche per passare dalla scoperta all'acquisto senza interruzioni</li><li>collezioni e proposte correlate coerenti con le esigenze selezionate</li><li>struttura Shopify facilmente gestibile e pronta a crescere con il catalogo</li></ul><p>Il risultato è un e-commerce <strong>pulito, elegante e intuitivo</strong>, capace di tradurre i valori del brand in un percorso d'acquisto naturale e di valorizzare ogni prodotto senza perdere semplicità.</p>"
+    },
+    {
+      "name": "Animatrail",
+      "category": "E-commerce / Shopify",
+      "tags": [
+        "E-commerce",
+        "Shopify"
+      ],
+      "image": "portfolio/project-04.webp",
+      "logo": "portfolio/logo-04.webp",
+      "url": "https://animatrail.it/",
+      "description": "E-commerce progettato per valorizzare il prodotto e semplificare l'acquisto, con un backend pensato per essere gestito in autonomia.",
+      "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>Animatrail è un brand che vende scarpe, abbigliamento e accessori per il trail running e l'outdoor, con un'attenzione particolare alla qualità dei prodotti e alla sostenibilità.</p><p>Per Animatrail ho sviluppato un e-commerce con un focus preciso: <strong>esperienza utente premium lato frontend</strong> e <strong>gestione semplice lato backend</strong>. Il sistema è costruito su attributi personalizzati che permettono di comporre dinamicamente contenuti, collezioni e schede prodotto: varianti, label e caratteristiche si aggiornano in modo coerente senza interventi manuali complessi.</p><p><u>Pagina prodotto ottimizzata per conversione:</u></p><ul><li>guide alle taglie integrate a seconda del tipo di prodotto</li><li>label come &quot;eco-friendly&quot; per aumentare fiducia e trasparenza</li><li><strong>prezzo dinamico</strong> (es. PayPal a 3 rate) e informazioni aggiornate in tempo reale (omnibus compliant)</li><li>informazioni visive e caratteristiche pensate per una scelta immediata</li></ul><p><u>Esperienza di navigazione fluida:</u></p><ul><li>filtri visivi con logo brand per riconoscere subito i prodotti</li><li>pulsanti sticky nei punti chiave (aggiungi al carrello, pagamento)</li><li>call to action adattive nelle scarpe acquisto diretto, negli altri prodotti quantità selezionabile</li><li>calcolo dinamico della soglia per la spedizione gratuita direttamente nel carrello</li><li><strong>codice sconto newsletter</strong> visibile subito dopo l'iscrizione, per chiudere l'acquisto e raccogliere il contatto senza distrazioni</li></ul><p>Il backend è configurato per essere <strong>intuitivo e scalabile</strong>, permettendo di aggiungere contenuti e prodotti mantenendo la struttura pulita del frontend. A supporto, un blog leggibile e <u>snippet SEO ottimizzati</u> nelle pagine e nelle caratteristiche dei prodotti.</p>"
+    },
+    {
+      "name": "Panozzo Editore",
+      "category": "E-commerce / Shopify",
+      "tags": [
+        "E-commerce",
+        "Shopify"
+      ],
+      "image": "portfolio/project-05.webp",
+      "logo": "portfolio/logo-05.webp",
+      "url": "https://www.panozzoeditore.com/",
+      "description": "E-commerce per una casa editrice con catalogo fisico ed ebook, spedizioni internazionali e cambio valuta automatico.",
+      "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>Panozzo Editore è una casa editrice che pubblica libri legati al territorio, alla cultura e alla storia locale, con un catalogo che spazia tra narrativa, saggistica e pubblicazioni tematiche. Tra i bestseller è presente anche <strong>un manuale per imparare l'italiano</strong> distribuito a clienti in tutto il mondo.</p><p>Per Panozzo ho sviluppato un e-commerce con un focus su <strong>chiarezza dei contenuti, facilità di acquisto e valorizzazione del catalogo</strong>, supportando sia clienti locali che internazionali. Il sistema gestisce prodotti fisici ed ebook, con spedizioni dinamiche per stato e peso, ritiro in sede e <u>cambio valuta automatico</u>.</p><p><u>Pagina prodotto progettata per il lettore:</u></p><ul><li>caratteristiche del libro subito visibili</li><li>trama strutturata e leggibile</li><li>possibilità di leggere un'anteprima delle prime pagine</li><li>accesso a risorse dedicate tramite registrazione, utile per la <strong>raccolta lead</strong></li><li>gestione coerente di formati multipli (cartaceo / ebook)</li></ul><p><u>Esperienza di navigazione editoriale:</u></p><ul><li>blog pulito e organizzato, con libri associati agli articoli</li><li>categorie basate sugli autori principali, con presentazione dedicata</li><li>filtri per genere e periodo di pubblicazione</li></ul><p>L'interfaccia è ottimizzata per conversione: pulsante aggiungi al carrello sticky, struttura chiara anche con cataloghi ampi, percorso d'acquisto <strong>semplice e lineare</strong>. Il backend è facilmente gestibile e scalabile.</p>"
+    },
+    {
+      "name": "Aletheia Marketing",
+      "category": "Sito web / Portfolio",
+      "tags": [
+        "Sito web",
+        "Portfolio"
+      ],
+      "image": "portfolio/project-06.webp",
+      "logo": "portfolio/logo-06.webp",
+      "url": "https://aletheia-marketing.it/",
+      "description": "Sito per un'agenzia di comunicazione digitale, costruito per valorizzare il posizionamento e raccontare i risultati ottenuti con i clienti.",
+      "detailsHtml": "<p>Aletheia Marketing è un'agenzia che si occupa di <strong>strategia, contenuti e comunicazione digitale</strong>, con un approccio orientato al valore e alla qualità dei progetti.</p><p>Per Aletheia ho sviluppato un sito con un obiettivo preciso: <u>rappresentare in modo chiaro il posizionamento dell'agenzia</u> e valorizzare i risultati ottenuti con i clienti. Il progetto è costruito attorno a una presentazione elegante e coerente, con animazioni fluide e transizioni leggere che accompagnano la navigazione senza distrarre.</p><p>Grande importanza è data al <strong>portfolio clienti</strong>, strutturato per mostrare non solo i progetti realizzati ma anche il metodo di lavoro e lo stile dell'agenzia. Ogni caso è raccontato con contenuti visivi (foto e video) e una descrizione del valore generato.</p><p><u>Esperienza chiara e progressiva:</u></p><ul><li>gerarchia dei contenuti che guida la lettura</li><li>sezioni costruite per spiegare servizi e approccio senza sovraccaricare</li><li>equilibrio tra testo e contenuti visivi</li></ul><p><u>Valorizzazione dei contenuti creativi:</u></p><ul><li>integrazione di <strong>foto e video come parte centrale</strong> della comunicazione</li><li>layout progettati per dare spazio ai materiali creativi</li><li>continuità visiva tra progetti e identità del brand</li></ul><p>La struttura è facilmente aggiornabile con un backend dedicato, permettendo di aggiungere nuovi progetti e contenuti mantenendo <strong>coerenza nel tempo</strong>.</p>"
+    },
+    {
+      "name": "ViDi Creative Studios",
+      "category": "Sito web / Multilingua",
+      "tags": [
+        "Sito web",
+        "Multilingua"
+      ],
+      "image": "portfolio/project-07.webp",
+      "logo": "portfolio/logo-07.webp",
+      "url": "https://vidicreativestudios.com/",
+      "description": "Sito per uno studio di comunicazione con framework di servizi strutturato in quattro aree operative, disponibile in tre lingue.",
+      "detailsHtml": "<p>ViDi Creative Studios è uno studio di comunicazione che <strong>aiuta i brand a crescere, performare e mantenere una propria identità coerente nel tempo</strong>.</p><p>Per ViDi ho sviluppato un sito pensato per comunicare in modo chiaro il posizionamento dello studio e strutturare i suoi servizi come <u>un sistema coerente e preciso</u>. La comunicazione è costruita attorno a quattro aree principali, presentate come un framework operativo:</p><ul><li><strong>Strategy</strong></li><li><strong>Content Creation</strong></li><li><strong>Campaigns</strong></li><li><strong>Web Automation</strong></li></ul><p>Ognuna descritta in modo chiaro e orientato al valore. L'interfaccia è progettata per essere <u>chiara, leggibile e altamente strutturata</u>, con una forte enfasi sulla gerarchia dei contenuti e sulla comunicazione del metodo.</p><p>Il progetto è inoltre sviluppato in versione <strong>multilingua</strong> (italiano, inglese e spagnolo) per coprire il bacino internazionale di clienti e garantire una comunicazione efficace verso i diversi mercati.</p>"
+    },
+    {
+      "name": "Linea Video",
+      "category": "Gestionale / Web App",
+      "tags": [
+        "Gestionale",
+        "Web App"
+      ],
+      "image": "portfolio/project-08.webp",
+      "logo": "portfolio/logo-08.webp",
+      "url": null,
+      "description": "Sistema gestionale interno per la gestione completa delle lavorazioni di digitalizzazione video in un laboratorio fotografico specializzato.",
+      "detailsHtml": "<p><strong>Gestionale Linea Video</strong> è un sistema interno sviluppato per la gestione completa delle lavorazioni di digitalizzazione video e archiviazione per un laboratorio fotografico specializzato.</p><p>Il gestionale nasce per <u>digitalizzare un flusso di lavoro tradizionalmente analogico e complesso</u>, trasformando operazioni manuali e frammentate in un sistema unico, strutturato e tracciabile. Tutto il processo operativo è centralizzato: dalla registrazione delle lavorazioni alla gestione dei codici servizio, fino alla fatturazione finale.</p><p>Il sistema è costruito attorno a <strong>codici di lavorazione personalizzati</strong>, che standardizzano servizi come riversamenti, conversioni e duplicazioni, mantenendo coerenza tra operazioni, prezzi e output.</p><p><u>Funzionalità principali:</u></p><ul><li>registro lavorazioni con tracciamento per barcode, data e dettaglio attività</li><li><strong>bolla settimanale automatica</strong> per aggregazione lavorazioni per periodo</li><li><strong>fatturazione mensile</strong> con riepilogo completo di imponibile, IVA e totale</li><li>generazione automatica di <u>documenti PDF pronti per la stampa</u> (bolle, fatture, riepiloghi)</li><li>funzionalità di backup e ripristino per continuità operativa</li><li>interfaccia operativa con ricerca per codice o barcode e accesso diretto alle informazioni quotidiane</li></ul>"
+    },
+    {
+      "name": "SBAM Studio",
+      "category": "Sito Web / WordPress",
+      "tags": [
+        "Sito Web",
+        "WordPress"
+      ],
+      "image": "portfolio/project-09.webp",
+      "logo": "portfolio/logo-09.png",
+      "url": "https://sbam-studio.it/",
+      "description": "Sito per un'agenzia di comunicazione e branding costruito per rispecchiare un'identità visiva diretta, riconoscibile e senza compromessi.",
+      "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>SBAM Studio è un'agenzia di comunicazione e branding che trasforma le attività in brand che lasciano il segno. Il loro approccio è diretto, visivo e dichiarato: non vendono servizi, comunicano un punto di vista.</p><p>Per SBAM ho progettato e sviluppato l'intero sito web, con l'obiettivo di tradurre l'identità dell'agenzia in un'esperienza digitale coerente. Ogni scelta — dalla tipografia bold alle animazioni, dalla struttura dei contenuti alla gerarchia delle informazioni — è stata pensata per rispecchiare la filosofia del brand: <strong>diretta, riconoscibile, senza filtri</strong>.</p><p><u>Comunicazione che converte:</u></p><ul><li>headline costruita per fermare e coinvolgere immediatamente</li><li>copy orientato al posizionamento, non alla descrizione dei servizi</li><li><strong>call to action integrate</strong> nel flusso narrativo della pagina</li><li>struttura pensata per accompagnare il visitatore dalla curiosità alla richiesta</li></ul><p><u>Identità visiva portata al web:</u></p><ul><li>tipografia bold come elemento centrale del design, non decorativo</li><li>uso del colore come strumento di enfasi e riconoscibilità del brand</li><li><strong>animazioni coerenti</strong> con il tono dell'agenzia, mai fini a sé stesse</li><li>layout bilanciato tra impatto visivo e leggibilità dei contenuti</li></ul><p><u>Architettura dei contenuti:</u></p><ul><li>sezione case history per mostrare i lavori e il metodo</li><li>presentazione dei servizi orientata al valore, non alla lista</li><li><strong>sezione &quot;chi siamo&quot;</strong> che racconta la visione, non solo le persone</li><li>struttura modulare e facilmente aggiornabile nel tempo</li></ul><p>Il risultato è un sito che non parla di SBAM, ma <strong>è</strong> SBAM: ogni elemento comunica l'identità dell'agenzia prima ancora che il visitatore legga una parola.</p>"
+    },
+    {
+      "name": "Polisportiva Stella",
+      "category": "Gestionale / WordPress",
+      "tags": [
+        "Gestionale",
+        "WordPress"
+      ],
+      "image": "portfolio/project-10.webp",
+      "logo": "portfolio/logo-10.png",
+      "url": null,
+      "description": "Gestionale su misura per una polisportiva storica: iscritti, ordini, fatturato e attività sportive centralizzate in un unico sistema.",
+      "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>Polisportiva Stella è una società sportiva con sede a Rimini, attiva dal 1909, che gestisce discipline come calcio, pallavolo, basket, centro estivo ed eventi. Con centinaia di iscritti e un'operatività basata su fogli Excel e processi manuali, aveva bisogno di uno strumento digitale su misura.</p><p>Per la Polisportiva Stella ho sviluppato un <strong>gestionale interno completo</strong>, progettato per centralizzare tutte le attività amministrative in un'unica piattaforma. La dashboard principale offre una panoramica immediata su iscritti, ordini e fatturato, permettendo allo staff di avere sempre tutto sotto controllo senza dispersione di informazioni.</p><p><u>Anagrafica e gestione iscritti:</u></p><ul><li>registro genitori e atleti con profili dedicati</li><li>suddivisione per disciplina sportiva e categoria</li><li><strong>avvisi automatici per certificati medici in scadenza</strong> nei successivi 30 giorni</li><li>storico iscrizioni e attività per ogni atleta</li></ul><p><u>Gestione ordini e fatturato:</u></p><ul><li>tracciamento completo di ogni ordine con stato e importo</li><li>dashboard finanziaria con fatturato totale e quota incassata</li><li><strong>grafici per periodo</strong> (settimana / mese / anno) per monitorare gli andamenti</li><li>sistema di importazione dati per velocizzare l'inserimento massivo</li></ul><p><u>Reportistica per disciplina:</u></p><ul><li>visualizzazione grafica degli iscritti per ogni attività</li><li>monitoraggio in tempo reale di calcio, pallavolo, basket, centro estivo, multisport ed eventi</li><li><strong>dati sempre aggiornati</strong>, consultabili in autonomia dallo staff senza competenze tecniche</li></ul><p>La piattaforma è stata progettata con un'interfaccia chiara e flussi operativi che rispecchiano il lavoro reale dello staff, eliminando completamente la dipendenza da Excel e processi cartacei.</p>"
+    }
+  ]
+}

@@ -1,36 +1,12 @@
+import portfolio from './portfolio.json';
+
 export const asset = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
-
-export const services = [
-  { name: '3D Modeling', description: 'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.' },
-  { name: 'Rendering', description: 'High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.' },
-  { name: 'Motion Design', description: 'Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.' },
-  { name: 'Branding', description: 'Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence.' },
-  { name: 'Web Design', description: 'Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.' },
-];
-
-export const projects = [
-  {
-    name: 'Nextlevel Studio', category: 'Client',
-    images: ['project-01-1.webp', 'project-01-2.webp', 'project-01-3.webp'],
-    description: 'A new dimension for Nextlevel Studio. Sculptural forms, tactile materials, and considered art direction come together in a complete visual world.',
-  },
-  {
-    name: 'Aura Brand Identity', category: 'Personal',
-    images: ['project-02-1.webp', 'project-02-2.webp', 'project-02-3.webp'],
-    description: 'An exploration of identity through form and feeling. A distinctive visual language shaped by light, color, and a playful approach to three-dimensional design.',
-  },
-  {
-    name: 'Solaris Digital', category: 'Client',
-    images: ['project-03-1.webp', 'project-03-2.webp', 'project-03-3.webp'],
-    description: 'A bold digital world for Solaris. Expressive imagery and a cohesive design direction turn an ambitious idea into an unmistakable presence.',
-  },
-];
-
-// Original source URLs are retained in scripts/assets.mjs. Unavailable GIFs
-// use the supplied project artwork; successful GIFs are stored locally.
-export const previews = Array.from({ length: 21 }, (_, index) => ({
-  src: asset(`preview-${String(index + 1).padStart(2, '0')}.webp`),
-  fallback: asset(projects[index % projects.length].images[Math.floor(index / 3) % 3]),
-}));
-
-export const aboutText = "With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!";
+export const services = portfolio.services;
+export const projects = portfolio.projects;
+export const previews = projects.map((project) => ({ src: asset(project.image), name: project.name }));
+export const heroText = 'Trasformo i tuoi processi in un sistema digitale personalizzato.';
+export const heroDescription = 'Sistemi digitali su misura che eliminano attività ripetitive, centralizzano i processi e rendono le aziende più efficienti e scalabili.';
+export const aboutText = "Ogni progetto parte dall’analisi dei numeri e dalle persone, non da un template. L’obiettivo è migliorare la performance, semplificare il tuo lavoro e costruire sistemi che crescono insieme a te. Un unico punto di contatto per tutto il progetto. Dalla progettazione allo sviluppo fino all'ottimizzazione, senza passaggi intermedi.";
+export const servicesText = 'Sito che attira, e-commerce che vende, gestionale che organizza, automazioni che lavorano anche mentre dormi. Collegati tra loro, da chi li ha costruiti.';
+export const projectsText = 'Una selezione di casi in cui sistemi, automazioni ed e-commerce hanno fatto la differenza. Clicca per vedere i dettagli.';
+export const contactText = "Raccontami il progetto o il problema che stai cercando di risolvere. Ti rispondo entro 24h con una prima analisi gratuita e un'indicazione di tempi e budget.";

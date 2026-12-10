@@ -1,18 +1,23 @@
 import { expect, test } from '@playwright/test';
+import portfolio from '../src/portfolio.json' with { type: 'json' };
 
 test('renders all sections, local assets, and stays within the viewport', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page).toHaveTitle('Jack -- 3D Creator');
-  for (const name of ["Hi, i'm jack", 'About me', 'Services', 'Project']) {
+  await expect(page).toHaveTitle('Sebastian Marzola | Sviluppatore Web — Anteprima');
+  for (const name of ['Ciao, sono Sebastian', 'Chi sono', 'Servizi', 'Progetti']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
-  for (const id of ['work', 'about', 'price', 'projects', 'contact']) {
+  for (const id of ['work', 'about', 'services', 'projects', 'contact']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
+  await expect(page.locator('.project-card')).toHaveCount(10);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  await expect(page.locator('body')).not.toContainText(/Nextlevel Studio|Aura Brand Identity|Solaris Digital|Jack/);
+  await expect(page.locator('.hero-name')).toHaveJSProperty('scrollWidth', await page.locator('.hero-name').evaluate((element) => element.clientWidth));
   const assets = await page.locator('img').evaluateAll((images) => [...new Set(images.map((image) => (image as HTMLImageElement).src))]);
   for (const src of assets) {
     const response = await page.request.get(src);
@@ -24,10 +29,10 @@ test('renders all sections, local assets, and stays within the viewport', async 
 
 test('navigation reaches the services and the contact dialog restores keyboard focus', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Price', exact: true }).click();
-  await expect(page).toHaveURL(/#price$/);
+  await page.getByRole('link', { name: 'Servizi', exact: true }).click();
+  await expect(page).toHaveURL(/#services$/);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  const trigger = page.getByRole('link', { name: 'Contact', exact: true });
+  const trigger = page.getByRole('link', { name: 'Contatti', exact: true });
   await trigger.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
@@ -38,11 +43,11 @@ test('navigation reaches the services and the contact dialog restores keyboard f
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('every project opens its own complete visual preview', async ({ page }) => {
+test('all ten real projects open their complete case study and correct destination', async ({ page }) => {
   await page.goto('./');
-  const names = ['Nextlevel Studio', 'Aura Brand Identity', 'Solaris Digital'];
-  for (const name of names) {
-    const button = page.getByRole('button', { name: `Live Project: ${name}`, exact: true });
+  for (const project of portfolio.projects) {
+    const name = project.name;
+    const button = page.getByRole('button', { name: `Scopri il progetto: ${name}`, exact: true });
     // Move the card's scene into view before clicking so later sticky cards
     // cannot cover the target during an automatic scroll.
     await button.locator('xpath=ancestor::div[contains(@class,"project-scene")]').evaluate((element) => {
@@ -51,8 +56,14 @@ test('every project opens its own complete visual preview', async ({ page }) => 
     await button.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible();
-    await expect(dialog.locator('img')).toHaveCount(3);
-    await dialog.getByRole('button', { name: 'Close dialog' }).click();
+    await expect(dialog.locator('.project-details')).not.toBeEmpty();
+    await expect(dialog.locator('img')).toHaveCount(1);
+    if (project.url) {
+      await expect(dialog.getByRole('link', { name: 'Visita il sito' })).toHaveAttribute('href', project.url);
+    } else {
+      await expect(dialog.getByRole('link', { name: 'Visita il sito' })).toHaveCount(0);
+    }
+    await dialog.getByRole('button', { name: 'Chiudi finestra' }).click();
     await expect(dialog).not.toBeVisible();
   }
 });
@@ -61,7 +72,7 @@ test('reduced motion presents readable text and static cards', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await page.locator('#about').scrollIntoViewIfNeeded();
-  await expect(page.locator('.about-copy')).toContainText('With more than five years');
+  await expect(page.locator('.about-copy')).toContainText('Ogni progetto parte');
   await expect(page.locator('.reveal-character')).toHaveCount(0);
   await page.locator('#projects').scrollIntoViewIfNeeded();
   await expect(page.locator('.project-scene').first()).toHaveCSS('position', 'relative');
