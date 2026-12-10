@@ -41,7 +41,7 @@ Do not replace the repository's root `index.html`.
 - The trial includes a hero with Sebastian's real portrait, scroll-driven project
   image rows, about, four services, the five-step horizontal process with
   scroll-linked progress nodes, ten stacking project cards, and a tools marquee.
-- The hero displays “Sebastian Marzola” above a smaller portrait, with
+- The hero displays “Sebastian Marzola” behind a portrait that overlaps only the lower letter edges, with
   “Sviluppatore Web & AI Specialist” at bottom left and a blue contact button at bottom right.
   The phone icon grows around its fixed center on hover; the portrait fades gently at its base.
 - Typography uses only Kanit, with different sizes and weights for the name,
