@@ -64,10 +64,10 @@ function MarqueeSection() {
 function AboutSection({ onContact }: { onContact: () => void }) {
   return (
     <section id="about" className="about-section relative flex min-h-screen items-center justify-center px-5 py-20 sm:px-8 md:px-10" aria-labelledby="about-heading">
-      <div className="decoration decoration-moon"><FadeIn delay={0.1} x={-80} y={0} duration={0.9}><img src={asset('moon.png')} alt="" width="210" height="210" loading="lazy" /></FadeIn></div>
-      <div className="decoration decoration-object"><FadeIn delay={0.25} x={-80} y={0} duration={0.9}><img src={asset('object.png')} alt="" width="180" height="180" loading="lazy" /></FadeIn></div>
-      <div className="decoration decoration-lego"><FadeIn delay={0.15} x={80} y={0} duration={0.9}><img src={asset('lego.png')} alt="" width="210" height="210" loading="lazy" /></FadeIn></div>
-      <div className="decoration decoration-group"><FadeIn delay={0.3} x={80} y={0} duration={0.9}><img src={asset('group.png')} alt="" width="220" height="220" loading="lazy" /></FadeIn></div>
+      <div className="decoration decoration-helmet" aria-hidden="true"><FadeIn delay={0.1} x={-80} y={0} duration={0.9}><img src={asset('about-objects/helmet.png')} alt="" width="1200" height="1200" loading="lazy" /></FadeIn></div>
+      <div className="decoration decoration-laptop" aria-hidden="true"><FadeIn delay={0.25} x={-80} y={0} duration={0.9}><img src={asset('about-objects/laptop.png')} alt="" width="1200" height="1200" loading="lazy" /></FadeIn></div>
+      <div className="decoration decoration-plane" aria-hidden="true"><FadeIn delay={0.15} x={80} y={0} duration={0.9}><img src={asset('about-objects/airplane.png')} alt="" width="1200" height="1200" loading="lazy" /></FadeIn></div>
+      <div className="decoration decoration-keyboard" aria-hidden="true"><FadeIn delay={0.3} x={80} y={0} duration={0.9}><img src={asset('about-objects/keyboard.png')} alt="" width="1200" height="1200" loading="lazy" /></FadeIn></div>
       <div className="about-content relative z-10 flex flex-col items-center text-center">
         <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
           <FadeIn y={40}><h2 id="about-heading" className="hero-heading section-heading">Chi sono</h2></FadeIn>
