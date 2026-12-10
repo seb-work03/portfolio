@@ -7,17 +7,23 @@ test('renders all sections, local assets, and stays within the viewport', async 
   await page.goto('./');
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveTitle('Sebastian Marzola | Sviluppatore Web — Anteprima');
-  for (const name of ['Ciao, sono Sebastian', 'Chi sono', 'Servizi', 'Progetti']) {
+  for (const name of [/Web fatto\s*su misura\./, 'Chi sono', 'Servizi', 'Progetti', 'Processo', 'Strumenti']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
-  for (const id of ['work', 'about', 'services', 'projects', 'contact']) {
+  for (const id of ['work', 'about', 'services', 'process', 'projects', 'tools', 'contact']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
   await expect(page.locator('.project-card')).toHaveCount(10);
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
   await expect(page.locator('body')).not.toContainText(/Nextlevel Studio|Aura Brand Identity|Solaris Digital|Jack/);
-  await expect(page.locator('.hero-name')).toHaveJSProperty('scrollWidth', await page.locator('.hero-name').evaluate((element) => element.clientWidth));
+  await expect(page.locator('.hero-statement')).toHaveJSProperty('scrollWidth', await page.locator('.hero-statement').evaluate((element) => element.clientWidth));
+  await expect(page.locator('.hero-signature')).toContainText('Sebastian Marzola');
+  await expect(page.locator('.hero-signature-role')).toHaveText('Sviluppatore Web');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 8, 12)');
+  await expect(page.locator('.tools-group').first().locator('li')).toHaveCount(10);
+  await expect(page.locator('.hero-photo')).toHaveAttribute('src', /sebastian-portrait\.webp$/);
+  await expect(page.locator('html')).toHaveCSS('font-family', /Kanit/);
   const assets = await page.locator('img').evaluateAll((images) => [...new Set(images.map((image) => (image as HTMLImageElement).src))]);
   for (const src of assets) {
     const response = await page.request.get(src);
@@ -72,12 +78,34 @@ test('reduced motion presents readable text and static cards', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await page.locator('#about').scrollIntoViewIfNeeded();
-  await expect(page.locator('.about-copy')).toContainText('Ogni progetto parte');
+  await expect(page.locator('.about-copy')).toContainText('Sono Sebastian Marzola');
   await expect(page.locator('.reveal-character')).toHaveCount(0);
   await page.locator('#projects').scrollIntoViewIfNeeded();
   await expect(page.locator('.project-scene').first()).toHaveCSS('position', 'relative');
   await expect(page.locator('.project-card').first()).toHaveCSS('transform', 'none');
   await expect(page.locator('.marquee-row').first()).toHaveCSS('transform', 'none');
+  await expect(page.locator('.process-sticky')).toHaveCSS('position', 'relative');
+  await expect(page.locator('.process-track')).toHaveCSS('transform', 'none');
+  await expect(page.locator('.tools-track')).toHaveCSS('animation-name', 'none');
+});
+
+test('the horizontal process follows scrolling and fills all five progress points', async ({ page }) => {
+  await page.goto('./');
+  const move = async (progress: number) => {
+    await page.locator('.process-journey').evaluate((element, value) => {
+      const top = element.getBoundingClientRect().top + window.scrollY;
+      const height = element.firstElementChild!.getBoundingClientRect().height;
+      window.scrollTo({ top: top + ((element as HTMLElement).offsetHeight - height) * value, behavior: 'instant' });
+    }, progress);
+  };
+  await move(0);
+  await expect.poll(() => page.locator('.process-progress button[data-active="true"]').count()).toBe(1);
+  await move(0.55);
+  await expect.poll(() => page.locator('.process-progress button[data-active="true"]').count()).toBe(3);
+  await expect.poll(() => page.locator('.process-track').evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41)).toBeLessThan(-200);
+  await move(1);
+  await expect.poll(() => page.locator('.process-progress button[data-active="true"]').count()).toBe(5);
+  await expect(page.locator('.process-progress button').last()).toHaveAttribute('aria-current', 'step');
 });
 
 test('scrolling moves marquee rows in opposite directions and stacks cards', async ({ page }) => {

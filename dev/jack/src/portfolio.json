@@ -174,5 +174,124 @@
       "description": "Gestionale su misura per una polisportiva storica: iscritti, ordini, fatturato e attività sportive centralizzate in un unico sistema.",
       "detailsHtml": "<p><em>Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</em></p><p>Polisportiva Stella è una società sportiva con sede a Rimini, attiva dal 1909, che gestisce discipline come calcio, pallavolo, basket, centro estivo ed eventi. Con centinaia di iscritti e un'operatività basata su fogli Excel e processi manuali, aveva bisogno di uno strumento digitale su misura.</p><p>Per la Polisportiva Stella ho sviluppato un <strong>gestionale interno completo</strong>, progettato per centralizzare tutte le attività amministrative in un'unica piattaforma. La dashboard principale offre una panoramica immediata su iscritti, ordini e fatturato, permettendo allo staff di avere sempre tutto sotto controllo senza dispersione di informazioni.</p><p><u>Anagrafica e gestione iscritti:</u></p><ul><li>registro genitori e atleti con profili dedicati</li><li>suddivisione per disciplina sportiva e categoria</li><li><strong>avvisi automatici per certificati medici in scadenza</strong> nei successivi 30 giorni</li><li>storico iscrizioni e attività per ogni atleta</li></ul><p><u>Gestione ordini e fatturato:</u></p><ul><li>tracciamento completo di ogni ordine con stato e importo</li><li>dashboard finanziaria con fatturato totale e quota incassata</li><li><strong>grafici per periodo</strong> (settimana / mese / anno) per monitorare gli andamenti</li><li>sistema di importazione dati per velocizzare l'inserimento massivo</li></ul><p><u>Reportistica per disciplina:</u></p><ul><li>visualizzazione grafica degli iscritti per ogni attività</li><li>monitoraggio in tempo reale di calcio, pallavolo, basket, centro estivo, multisport ed eventi</li><li><strong>dati sempre aggiornati</strong>, consultabili in autonomia dallo staff senza competenze tecniche</li></ul><p>La piattaforma è stata progettata con un'interfaccia chiara e flussi operativi che rispecchiano il lavoro reale dello staff, eliminando completamente la dipendenza da Excel e processi cartacei.</p>"
     }
+  ],
+  "tools": [
+    {
+      "name": "WhatsApp Business",
+      "image": "portfolio/tool-01.webp"
+    },
+    {
+      "name": "Meta Ads",
+      "image": "portfolio/tool-02.webp"
+    },
+    {
+      "name": "Google Ads",
+      "image": "portfolio/tool-03.webp"
+    },
+    {
+      "name": "Brevo",
+      "image": "portfolio/tool-04.webp"
+    },
+    {
+      "name": "Shopify",
+      "image": "portfolio/tool-05.webp"
+    },
+    {
+      "name": "WordPress",
+      "image": "portfolio/tool-06.webp"
+    },
+    {
+      "name": "ClickUp",
+      "image": "portfolio/tool-07.webp"
+    },
+    {
+      "name": "Canva",
+      "image": "portfolio/tool-08.webp"
+    },
+    {
+      "name": "ChatGPT",
+      "image": "portfolio/tool-09.webp"
+    },
+    {
+      "name": "Claude",
+      "image": "portfolio/tool-10.webp"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Analisi",
+      "title": "Analisi e strategia",
+      "description": "Call iniziale, audit dei processi, mappatura degli obiettivi. Definiamo cosa misurare e cosa impostare.",
+      "metrics": [
+        [
+          "60 min",
+          "Prima call"
+        ],
+        [
+          "5 giorni",
+          "Audit completo"
+        ]
+      ]
+    },
+    {
+      "label": "Progettazione",
+      "title": "Progettazione UX/UI",
+      "description": "Wireframe, flussi, architettura informativa. Design ad alta fedeltà con componenti riutilizzabili e un sistema coerente.",
+      "metrics": [
+        [
+          "Step by step",
+          "Approvazioni"
+        ],
+        [
+          "2 settimane",
+          "Durata media"
+        ]
+      ]
+    },
+    {
+      "label": "Sviluppo",
+      "title": "Sviluppo e validazione",
+      "description": "Trasformo il progetto in un sistema funzionante, con architettura solida e codice modulare.",
+      "metrics": [
+        [
+          "Accesso controllato",
+          "Live preview"
+        ],
+        [
+          "Scalabile",
+          "Struttura"
+        ]
+      ]
+    },
+    {
+      "label": "Verifica",
+      "title": "Test e ottimizzazione",
+      "description": "Test su dispositivi e browser, SEO tecnica e tracciamento dei dati. Il progetto va online solo quando è completamente ottimizzato.",
+      "metrics": [
+        [
+          "elevata",
+          "performance"
+        ],
+        [
+          "Cross device",
+          "compatibilità"
+        ]
+      ]
+    },
+    {
+      "label": "Crescita",
+      "title": "Consegna e crescita",
+      "description": "Messa online, supporto iniziale e formazione all'uso degli strumenti. Il progetto resta estendibile nel tempo per nuove esigenze.",
+      "metrics": [
+        [
+          "Garantito",
+          "Funzionamento"
+        ],
+        [
+          "∞",
+          "Possibilità"
+        ]
+      ]
+    }
   ]
 }

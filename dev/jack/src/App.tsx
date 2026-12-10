@@ -3,7 +3,9 @@ import type { MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Mail, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { AnimatedText, ContactButton, FadeIn, Magnet, useMarquee } from './components';
-import { aboutText, asset, contactText, heroDescription, heroText, previews, projects, projectsText, services, servicesText } from './data';
+import { aboutText, asset, contactText, previews, projects, projectsText, services, servicesText } from './data';
+import ProcessSection from './ProcessSection';
+import ToolsSection from './ToolsSection';
 
 type Project = (typeof projects)[number];
 type Overlay = { type: 'contact' } | { type: 'project'; project: Project } | null;
@@ -11,25 +13,24 @@ type Overlay = { type: 'contact' } | { type: 'project'; project: Project } | nul
 function HeroSection({ onContact }: { onContact: () => void }) {
   return (
     <section className="hero relative flex h-screen flex-col" aria-labelledby="hero-heading">
-      <FadeIn delay={0} y={-20} className="relative z-20">
+      <FadeIn delay={0} y={-20} className="hero-navigation relative z-30">
         <nav className="flex justify-between px-6 pt-6 font-medium uppercase tracking-wider text-silver md:px-10 md:pt-8" aria-label="Navigazione principale">
           <a href="#about">Chi sono</a><a href="#services">Servizi</a><a href="#projects">Progetti</a><a href="#contact" onClick={(event) => { event.preventDefault(); onContact(); }}>Contatti</a>
         </nav>
       </FadeIn>
       <div className="heading-window overflow-hidden">
         <FadeIn delay={0.15} y={40}>
-          <h1 id="hero-heading" className="hero-title w-full font-black uppercase leading-none tracking-tight"><span className="hero-intro">Ciao, sono </span><span className="hero-heading hero-name">Sebastian</span></h1>
-          <p className="hero-role">Sviluppatore Web</p>
+          <h1 id="hero-heading" className="hero-heading hero-title hero-statement w-full font-black uppercase leading-none tracking-tight"><span>Web fatto</span><span>su misura.</span></h1>
         </FadeIn>
       </div>
       <div className="hero-portrait absolute left-1/2 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]">
         <FadeIn delay={0.6} y={30}>
-          <Magnet><img src={asset('portfolio/sebastian-memoji.webp')} alt="Memoji di Sebastian Marzola" width="521" height="669" fetchPriority="high" className="block h-auto w-full" /></Magnet>
+          <Magnet><img src={asset('portfolio/sebastian-portrait.webp')} alt="Sebastian Marzola, sviluppatore web" width="1080" height="1080" fetchPriority="high" className="hero-photo block w-full" /></Magnet>
         </FadeIn>
       </div>
       <div className="hero-bottom relative z-20 mt-auto flex items-end justify-between gap-5 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
         <FadeIn delay={0.35} y={20}>
-          <p className="hero-description max-w-[160px] font-light uppercase leading-snug tracking-wide sm:max-w-[220px] md:max-w-[290px]">{heroText}</p>
+          <div className="hero-signature"><p>Sebastian <span>Marzola</span></p><span className="hero-signature-role">Sviluppatore Web</span></div>
         </FadeIn>
         <FadeIn delay={0.5} y={20}><ContactButton onClick={onContact} /></FadeIn>
       </div>
@@ -69,7 +70,7 @@ function AboutSection({ onContact }: { onContact: () => void }) {
       <div className="about-content relative z-10 flex flex-col items-center text-center">
         <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
           <FadeIn y={40}><h2 id="about-heading" className="hero-heading section-heading">Chi sono</h2></FadeIn>
-          <p className="about-introduction">{heroDescription}</p>
+          <p className="about-introduction">Piacere, Sebastian.</p>
           <AnimatedText text={aboutText} />
         </div>
         <FadeIn><ContactButton onClick={onContact} /></FadeIn>
@@ -80,14 +81,14 @@ function AboutSection({ onContact }: { onContact: () => void }) {
 
 function ServicesSection() {
   return (
-    <section id="services" className="services-section relative rounded-t-[40px] bg-white px-5 py-20 text-ink sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32" aria-labelledby="services-heading">
-      <FadeIn><h2 id="services-heading" className="section-heading text-center">Servizi</h2><p className="section-introduction text-ink/60">{servicesText}</p></FadeIn>
+    <section id="services" className="services-section relative rounded-t-[40px] px-5 py-20 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32" aria-labelledby="services-heading">
+      <FadeIn><h2 id="services-heading" className="hero-heading section-heading text-center">Servizi</h2><p className="section-introduction">{servicesText}</p></FadeIn>
       <div className="mx-auto max-w-5xl">
         {services.map((service, index) => (
           <FadeIn key={service.name} delay={index * 0.1}>
-            <article className="service-row grid items-center border-t border-ink/15 py-8 sm:py-10 md:py-12">
+            <article className="service-row grid items-center border-t border-silver/15 py-8 sm:py-10 md:py-12">
               <span className="service-number font-black leading-none" aria-hidden="true">0{index + 1}</span>
-              <div><h3 className="service-name font-medium uppercase">{service.name}</h3><p className="service-description mt-3 max-w-2xl font-light leading-relaxed text-ink/60">{service.description}</p><ul className="service-features">{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
+              <div><h3 className="service-name font-medium uppercase">{service.name}</h3><p className="service-description mt-3 max-w-2xl font-light leading-relaxed text-silver/70">{service.description}</p><ul className="service-features">{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
             </article>
           </FadeIn>
         ))}
@@ -190,7 +191,9 @@ export default function App() {
         <MarqueeSection />
         <AboutSection onContact={openContact} />
         <ServicesSection />
+        <ProcessSection />
         <ProjectsSection onOpen={(project) => setOverlay({ type: 'project', project })} />
+        <ToolsSection />
         <footer id="contact" className="flex flex-wrap items-center justify-between gap-6 px-6 pb-8 pt-12 text-sm text-silver/60 md:px-10">
           <a href="#hero-heading" aria-label="Sebastian Marzola, torna in alto" className="text-2xl font-black uppercase text-silver">Sebastian.</a>
           <button type="button" onClick={openContact} className="inline-flex items-center gap-2 text-silver">Parliamo del tuo progetto<ArrowUpRight size={16} /></button>

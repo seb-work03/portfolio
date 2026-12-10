@@ -56,9 +56,12 @@ for (const [index, project] of declaration('projects').entries()) {
   });
 }
 await copyAsset('project/assets/memoji.webp', 'sebastian-memoji');
+await copyAsset('project/assets/sebastian marzola.webp', 'sebastian-portrait');
 const data = {
   services: declaration('services').map((service) => ({ name: service.t, description: service.d, features: service.b })),
   projects,
+  tools: await Promise.all(declaration('tools').map(async (tool, index) => ({ name: tool.name, image: await copyAsset(tool.src, `tool-${String(index + 1).padStart(2, '0')}`) }))),
+  steps: declaration('steps').map((step) => ({ label: step.tag.split(' · ')[1], title: step.t.replace(/<[^>]+>/g, ''), description: step.p, metrics: step.k })),
 };
 await writeFile(new URL('../src/portfolio.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
 console.log(`Imported ${projects.length} projects and ${data.services.length} services from the current portfolio.`);

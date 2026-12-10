@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import type { ComponentPropsWithoutRef, ReactNode, RefObject } from 'react';
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode, RefObject } from 'react';
+import { Phone } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 type FadeInProps = {
@@ -25,7 +26,10 @@ export function FadeIn({ children, delay = 0, duration = 0.7, x = 0, y = 30, cla
 }
 
 export function ContactButton(props: ComponentPropsWithoutRef<'button'>) {
-  return <button type="button" {...props} className={`contact-button ${props.className ?? ''}`}>Contattami</button>;
+  return <button type="button" {...props} className={`contact-button ${props.className ?? ''}`} aria-label="Contattami">
+    <span className="button-outline" aria-hidden="true" />
+    <span className="button-content"><Phone className="button-phone" size={18} aria-hidden="true" /><span className="button-letters" aria-hidden="true">{[...'Contattami'].map((letter, index) => <span key={index} style={{ '--letter-index': index } as CSSProperties}>{letter}</span>)}</span></span>
+  </button>;
 }
 
 export function Magnet({ children, padding = 150, strength = 3 }: { children: ReactNode; padding?: number; strength?: number }) {

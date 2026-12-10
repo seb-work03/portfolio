@@ -38,9 +38,15 @@ Do not replace the repository's root `index.html`.
 
 ## Content and interactions
 
-- The five sections retain the trial design: hero with Sebastian's Memoji,
-  two scroll-driven image rows, about with character reveal, four services,
-  and ten stacking project cards.
+- The trial includes a hero with Sebastian's real portrait, scroll-driven project
+  image rows, about, four services, the five-step horizontal process with
+  scroll-linked progress nodes, ten stacking project cards, and a tools marquee.
+- The hero proposes “Web fatto su misura.”, with Sebastian's full name
+  and role at bottom left and a blue animated contact button at bottom right.
+- Typography uses only Kanit, with different sizes and weights for the name,
+  surname, role, body text, and display headings.
+- The about copy is a first-person draft, improvised at Sebastian's request
+  for later revision. It does not invent dates, qualifications, or past employers.
 - Italian copy, service features, mockups, logos, project descriptions,
   case studies, and project URLs come from the existing root portfolio.
 - Contact buttons open an accessible native dialog using the contact email
@@ -53,9 +59,11 @@ Do not replace the repository's root `index.html`.
 
 ## Assets
 
-The current portfolio assets are copied into `public/images/portfolio/`.
-Kanit is loaded from Google Fonts. The four decorative objects remain from
-the initial visual concept.
+The current portfolio assets and tool logos are copied into
+`public/images/portfolio/`. Kanit is loaded from Google Fonts.
+Decorative objects use a blue color treatment.
+Tool logos retain their original artwork on CSS 3D supports, rather than
+being presented as externally sourced three-dimensional logo models.
 
 Both marquee rows now show the ten real project mockups. The initial template
 assets and their download report are retained as source material, but the page
@@ -79,9 +87,10 @@ focus, all project previews, marquee direction, card stacking, and reduced motio
 
 ## Visual direction
 
-Palette: ink `#0C0C0C`, silver `#D7E2EA`, white `#FFFFFF`, heading gradient
-`#646973` → `#BBCCD7`, and the specified purple/magenta/orange contact pill.
-Kanit carries all typography. The oversized heading and central 3D portrait
-anchor the full-height hero, followed by two horizontal work strips, a centered
-about section framed by 3D objects, white numbered service rows, and dark project
-cards. The supplied brief is the visual source of truth.
+Palette follows the main portfolio: backgrounds `#07080c` and `#0b0d14`,
+text `#e9ecf3`, blue `#4f8bff` / `#6aa3ff`, and the contact gradient
+`#3a5cff` → `#1f34c4`. The button reproduces the homepage's letter entrance,
+hover wave, phone tilt, and rotating border using explicit transform/opacity
+animation. Touch and reduced-motion variants are supported. The process track
+uses passive scroll events and direct transforms, with a vertical static
+layout when reduced motion is requested.
