@@ -35,9 +35,9 @@ export function startProjectMarquee(section, rows) {
   const resize = new ResizeObserver(measure);
   rows.forEach(row => row && resize.observe(row));
   const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
     sync();
-  }, { rootMargin: '100px' });
+  }, { threshold: 0.15 });
   intersection.observe(section);
   document.addEventListener('visibilitychange', sync);
   measure();
@@ -46,5 +46,31 @@ export function startProjectMarquee(section, rows) {
     resize.disconnect();
     intersection.disconnect();
     document.removeEventListener('visibilitychange', sync);
+  };
+}
+
+// Decorative loops below the fold should not keep rendering while another
+// section is on screen. Resume at the same position when they become visible.
+export function pauseOffscreenAnimations() {
+  const tracks = [...document.querySelectorAll('.tools-track')];
+  const visibility = new WeakMap();
+  function sync() {
+    tracks.forEach(track => {
+      track.style.animationPlayState = visibility.get(track) && !document.hidden ? '' : 'paused';
+    });
+  }
+  tracks.forEach(track => { track.style.animationPlayState = 'paused'; });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      visibility.set(entry.target.querySelector('.tools-track'), entry.isIntersecting);
+    });
+    sync();
+  });
+  tracks.forEach(track => observer.observe(track.closest('.tools-marquee')));
+  document.addEventListener('visibilitychange', sync);
+  return () => {
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', sync);
+    tracks.forEach(track => { track.style.animationPlayState = ''; });
   };
 }

@@ -57,7 +57,7 @@ export function renderServices(React, services, Reveal) {
       h('h2', { id: 'services-heading', className: 'hero-heading section-heading' }, 'Servizi'),
       h('p', { className: 'section-editorial-intro' }, 'Design, codice e automazioni.', h('br'), 'Ogni pezzo, pensato per lavorare insieme.'))),
     h('div', { className: 'service-panel-grid' }, ...services.map((service, index) =>
-      h(Reveal, { key: service.name, delay: index % 2 * 0.1, y: 30 },
+      h('div', { key: service.name },
         h('article', { className: 'service-panel' },
           serviceVisual(h, index),
           h('div', { className: 'service-panel-copy' },
@@ -72,38 +72,46 @@ function startProcessMotion(section) {
   const steps = [...section.querySelectorAll('.method-step')];
   const links = [...section.querySelectorAll('.method-nav button')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
-  function update() {
-    const target = innerHeight * 0.36;
-    let active = 0;
-    steps.forEach((step, index) => {
-      if (step.getBoundingClientRect().top <= target) active = index;
-    });
+  let activeIndex = -1;
+  let observer;
+  const visibleSteps = new Set();
+  function activate(active) {
+    if (active === activeIndex) return;
+    activeIndex = active;
     steps.forEach((step, index) => { step.dataset.current = String(index === active); });
     links.forEach((button, index) => {
       if (index === active) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
-    const rect = list.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, (target - rect.top) / rect.height));
-    list.style.setProperty('--method-progress', progress);
+    list.style.setProperty('--method-progress', (active + 1) / steps.length);
   }
-  function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }
+  function observe() {
+    observer?.disconnect();
+    visibleSteps.clear();
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const index = steps.indexOf(entry.target);
+        if (entry.isIntersecting) visibleSteps.add(index);
+        else visibleSteps.delete(index);
+      });
+      if (visibleSteps.size) activate(Math.max(...visibleSteps));
+    }, { rootMargin: `-${Math.round(innerHeight * 0.2)}px 0px -${Math.round(innerHeight * 0.45)}px 0px` });
+    steps.forEach(step => observer.observe(step));
+  }
   const listeners = links.map((button, index) => {
-    const select = () => steps[index].scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'center' });
+    const select = () => {
+      activate(index);
+      steps[index].scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'center' });
+    };
     button.addEventListener('click', select);
     return () => button.removeEventListener('click', select);
   });
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  const resize = new ResizeObserver(schedule);
-  resize.observe(list);
-  update();
+  addEventListener('resize', observe);
+  activate(0);
+  observe();
   return () => {
-    cancelAnimationFrame(frame);
-    removeEventListener('scroll', schedule);
-    removeEventListener('resize', schedule);
-    resize.disconnect();
+    observer.disconnect();
+    removeEventListener('resize', observe);
     listeners.forEach(remove => remove());
   };
 }
@@ -125,7 +133,7 @@ export function renderProcess(React, steps, Reveal) {
       h('ol', { className: 'method-timeline' }, ...steps.map((step, index) =>
         h('li', { key: step.label, className: 'method-step', 'data-current': String(index === 0) },
           h('span', { className: 'method-step-dot', 'aria-hidden': true }),
-          h(Reveal, { y: 24 },
+          h('div', null,
             h('div', { className: 'method-step-meta' }, h('span', null, `Fase ${index + 1} / ${steps.length}`), h('span', null, step.label)),
             h('h3', null, step.title),
             h('p', { className: 'method-description' }, step.description),
