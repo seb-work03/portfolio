@@ -16,7 +16,7 @@
 }
 @media (min-width: 1024px) {
   .hero .hero-portrait {
-    top: calc(34px + var(--hero-title-size) * 1.5);
+    top: calc(16px + var(--hero-title-size) * 1.5);
     bottom: auto;
     transform-origin: 50% 0;
   }
@@ -29,7 +29,7 @@
   .hero .hero-portrait { transform-origin: 50% 0; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 80px); }
+  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 70px); }
 }
 .marquee-window {
   overflow: hidden;
@@ -57,7 +57,7 @@
 @media (max-width: 767px) {
   .hero nav { padding-top: 36px; }
   .hero .hero-statement { top: 0; padding-top: calc(8px + var(--hero-title-size) * .14); }
-  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 96px); }
+  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 90px); }
   .preview-tile { width: clamp(210px, 62vw, 270px); }
   .marquee-window {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
