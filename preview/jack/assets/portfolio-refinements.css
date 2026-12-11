@@ -1,14 +1,10 @@
 /* Local refinements for the exported Jack preview. */
 .hero .heading-window { z-index: 5; }
-.hero .hero-statement { position: relative; top: 0; background: none; }
+.hero .hero-statement { position: relative; top: 24px; background: none; }
 .hero .hero-statement > span:first-child {
   background: linear-gradient(#e9ecf3 0%, #cfe0ff 45%, #6aa3ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
-}
-.hero .hero-statement > span:last-child {
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: clamp(1px, .12vw, 1.8px) #a8c8ff;
 }
 .hero .hero-portrait {
   transform: translateX(-50%) scale(1.15);
@@ -16,20 +12,20 @@
 }
 @media (min-width: 1024px) {
   .hero .hero-portrait {
-    top: calc(16px + var(--hero-title-size) * 1.5);
+    top: calc(16px + var(--hero-title-size));
     bottom: auto;
     transform-origin: 50% 0;
   }
   .hero .hero-photo {
-    -webkit-mask-image: linear-gradient(#000 0% 58%, #000000bf 63%, #00000040 67%, #0000 71%);
-    mask-image: linear-gradient(#000 0% 58%, #000000bf 63%, #00000040 67%, #0000 71%);
+    -webkit-mask-image: linear-gradient(#000 0% 63%, #000000bf 73%, #00000040 81%, #0000 89%);
+    mask-image: linear-gradient(#000 0% 63%, #000000bf 73%, #00000040 81%, #0000 89%);
   }
 }
 @media (max-width: 1023px) {
   .hero .hero-portrait { transform-origin: 50% 0; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 70px); }
+  .hero .hero-portrait { top: calc(var(--hero-title-size) + 48px); }
 }
 .marquee-window {
   overflow: hidden;
@@ -56,8 +52,8 @@
 }
 @media (max-width: 767px) {
   .hero nav { padding-top: 36px; }
-  .hero .hero-statement { top: 0; padding-top: calc(8px + var(--hero-title-size) * .14); }
-  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 90px); }
+  .hero .hero-statement { top: 12px; padding-top: calc(8px + var(--hero-title-size) * .14); }
+  .hero .hero-portrait { top: calc(var(--hero-portrait-reference) * 1.17 + 65px); }
   .preview-tile { width: clamp(210px, 62vw, 270px); }
   .marquee-window {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
