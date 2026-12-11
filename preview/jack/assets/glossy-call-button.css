@@ -1,0 +1,84 @@
+.glossy-call-button {
+  --slider-width: 76px;
+  --slider-inset: 5px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 252px;
+  height: 66px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid #303846;
+  border-radius: 999px;
+  background: #101218;
+  color: var(--ink, #e9ecf3);
+  font-family: Kanit, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 4px 8px #000c, inset 0 1px 1px #ffffff26, 0 15px 30px #0004;
+  transition: border-color .4s ease, box-shadow .4s ease, transform .2s ease;
+}
+.glossy-call-slider {
+  position: absolute;
+  inset: var(--slider-inset) auto var(--slider-inset) var(--slider-inset);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--slider-width);
+  border-radius: inherit;
+  color: #fff;
+  background: linear-gradient(180deg, var(--blue-2, #6aa3ff), var(--blue, #4f8bff) 45%, #254cde);
+  box-shadow: inset 0 3px 5px #ffffff66, inset 0 -3px 5px #0004, 0 4px 12px #0005;
+  transition: width .65s cubic-bezier(.22, 1, .36, 1);
+}
+.glossy-call-arrow, .glossy-call-phone {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  pointer-events: none;
+}
+.glossy-call-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity .4s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.glossy-call-phone {
+  opacity: 0;
+  transform: translateX(-36px) scale(.7);
+  transition: opacity .45s ease .1s, transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.glossy-call-label {
+  position: absolute;
+  left: calc(var(--slider-width) + 22px);
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.glossy-call-button:focus-visible { outline: 2px solid #cfe0ff; outline-offset: 5px; }
+.glossy-call-button:focus-visible .glossy-call-slider { width: calc(100% - var(--slider-inset) * 2); }
+.glossy-call-button:focus-visible .glossy-call-arrow { opacity: 0; transform: translateX(36px); }
+.glossy-call-button:focus-visible .glossy-call-phone { opacity: 1; transform: translateX(0) scale(1); }
+.glossy-call-button:focus-visible .glossy-call-label { opacity: 0; transform: translateX(-15px); }
+@media (hover: hover) and (pointer: fine) {
+  .glossy-call-button:hover { border-color: #5a7198; box-shadow: inset 0 4px 8px #000c, 0 12px 32px #254cde26; }
+  .glossy-call-button:hover .glossy-call-slider { width: calc(100% - var(--slider-inset) * 2); }
+  .glossy-call-button:hover .glossy-call-arrow { opacity: 0; transform: translateX(36px); }
+  .glossy-call-button:hover .glossy-call-phone { opacity: 1; transform: translateX(0) scale(1); }
+  .glossy-call-button:hover .glossy-call-label { opacity: 0; transform: translateX(-15px); }
+}
+.glossy-call-button:active { transform: scale(.97); }
+@media (max-width: 767px) {
+  .glossy-call-button { --slider-width: 42px; --slider-inset: 3px; width: 164px; height: 46px; }
+  .glossy-call-label { left: calc(var(--slider-width) + 14px); font-size: 11px; letter-spacing: .06em; }
+  .glossy-call-arrow, .glossy-call-phone { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glossy-call-button, .glossy-call-button * { transition: none !important; }
+}
