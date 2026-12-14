@@ -1,24 +1,6 @@
 // Editable section renderers for the exported React preview. The existing
 // runtime, service copy and process data are passed in by the entry bundle.
-export function startAboutMotion(section) {
-  if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  section.classList.add('chrome-motion-ready');
-  const objects = [...section.querySelectorAll('.decoration')];
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('chrome-in-view');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
-  objects.forEach(object => observer.observe(object));
-  return () => {
-    observer.disconnect();
-    section.classList.remove('chrome-motion-ready');
-    objects.forEach(object => object.classList.remove('chrome-in-view'));
-  };
-}
-
+import { observeEntrances } from './portfolio-evolution.js?v=editorial';
 function serviceVisual(h, index) {
   const bar = (className, key) => h('span', { className, key });
   const chrome = h('div', { className: 'service-demo-chrome' },
@@ -50,15 +32,17 @@ function serviceVisual(h, index) {
 
 export function renderServices(React, services, Reveal) {
   const h = React.createElement;
+  const root = React.useRef(null);
+  React.useEffect(() => observeEntrances(root.current), []);
   const categories = ['Design & sviluppo', 'Strumenti su misura', 'Processi connessi', 'Vendita online'];
-  return h('section', { id: 'services', className: 'services-section services-redesign', 'aria-labelledby': 'services-heading' },
+  return h('section', { ref: root, id: 'services', className: 'services-section services-redesign services-showcase', 'aria-labelledby': 'services-heading' },
     h(Reveal, null, h('header', { className: 'section-editorial-heading' },
       h('p', { className: 'section-eyebrow' }, 'Cosa possiamo costruire'),
       h('h2', { id: 'services-heading', className: 'hero-heading section-heading' }, 'Servizi'),
       h('p', { className: 'section-editorial-intro' }, 'Design, codice e automazioni.', h('br'), 'Ogni pezzo, pensato per lavorare insieme.'))),
     h('div', { className: 'service-panel-grid' }, ...services.map((service, index) =>
       h('div', { key: service.name },
-        h('article', { className: 'service-panel' },
+        h('article', { className: 'service-panel', 'data-enter': true },
           serviceVisual(h, index),
           h('div', { className: 'service-panel-copy' },
             h('p', { className: 'service-category' }, categories[index]),

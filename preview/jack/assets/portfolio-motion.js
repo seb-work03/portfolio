@@ -1,51 +1,51 @@
-// Each row contains three identical sets. Move by one complete set, including
-// its trailing gap, so wrapping never reveals a seam or depends on page scroll.
+// Scroll-driven film strips. Three identical sets allow a seamless wrap;
+// frames are requested only after scroll/resize, never while the page is idle.
 export function startProjectMarquee(section, rows) {
   if (!section) return;
   const mobile = window.matchMedia('(max-width: 767px)');
   let frame = 0;
-  let previous = 0;
   let visible = false;
-  let phase = 0;
   let periods = [];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function measure() {
     periods = rows.map(row => row
       ? (row.scrollWidth + parseFloat(getComputedStyle(row).columnGap || 0)) / 3
       : 0);
+    schedule();
   }
-  function render(now) {
-    const elapsed = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
-    previous = now;
-    // Keep a constant pixel speed at every breakpoint, with a faster mobile pace.
-    phase += elapsed * (mobile.matches ? 58 : 38);
+  function render() {
+    frame = 0;
+    const distance = (innerHeight - section.getBoundingClientRect().top) * (mobile.matches ? 0.55 : 0.35);
     rows.forEach((row, index) => {
       const period = periods[index];
       if (!row || !period) return;
-      const offset = phase % period;
-      row.style.transform = `translate3d(${index % 2 ? -period + offset : -offset}px,0,0)`;
+      const offset = ((distance + index * period * 0.17) % period + period) % period;
+      row.style.transform = `translate3d(${(index % 2 ? -offset : -period + offset).toFixed(2)}px,0,0)`;
     });
-    frame = requestAnimationFrame(render);
   }
-  function sync() {
-    cancelAnimationFrame(frame);
-    previous = 0;
-    if (visible && !document.hidden) frame = requestAnimationFrame(render);
+  function schedule() {
+    if (visible && !document.hidden && !reduced.matches && !frame) frame = requestAnimationFrame(render);
   }
   const resize = new ResizeObserver(measure);
   rows.forEach(row => row && resize.observe(row));
   const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
-    sync();
-  }, { threshold: 0.15 });
+    visible = entry.isIntersecting;
+    if (visible) schedule();
+    else { cancelAnimationFrame(frame); frame = 0; }
+  });
   intersection.observe(section);
-  document.addEventListener('visibilitychange', sync);
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  document.addEventListener('visibilitychange', schedule);
   measure();
   return () => {
     cancelAnimationFrame(frame);
     resize.disconnect();
     intersection.disconnect();
-    document.removeEventListener('visibilitychange', sync);
+    removeEventListener('scroll', schedule);
+    removeEventListener('resize', schedule);
+    document.removeEventListener('visibilitychange', schedule);
   };
 }
 
