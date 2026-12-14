@@ -40,7 +40,6 @@ export function renderProjectFilm(React, projects) {
             }))))))),
     h('div', { className: 'project-film-veil', 'aria-hidden': true }),
     h('div', { className: 'project-film-caption', 'data-enter': true },
-      h('p', { className: 'section-eyebrow' }, 'Una selezione dei miei progetti'),
       h('h2', { id: 'project-film-heading' }, 'Idee,', h('br'), h('span', null, 'messe online.')),
       h('a', { href: '#projects', className: 'film-project-link' }, 'Esplora i progetti')));
 }
@@ -58,12 +57,22 @@ function startAboutScene(section) {
       speed: [-0.8, 1, 0.8, -1][index],
     };
   });
+  const copy = section.querySelector('.personal-copy');
+  const words = [...copy.querySelectorAll('span')];
+  let lit = 0;
   let visible = false;
   let frame = 0;
   function update() {
     frame = 0;
     const rect = section.getBoundingClientRect();
     const progress = Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top - rect.height / 2) / ((innerHeight + rect.height) / 2)));
+    const bounds = copy.getBoundingClientRect();
+    const reading = (innerHeight * .82 - bounds.top) / (bounds.height + innerHeight * .45);
+    const count = Math.round(Math.max(0, Math.min(1, reading)) * words.length);
+    for (let i = Math.min(count, lit); i < Math.max(count, lit); i++) {
+      words[i].classList.toggle('read', i < count);
+    }
+    lit = count;
     const amplitude = innerWidth < 768 ? 9 : 18;
     objects.forEach(({ image, turn, facing, speed }) => {
       const y = (progress * amplitude * speed).toFixed(2);
@@ -102,20 +111,17 @@ export function renderAbout(React, onContact, asset, renderButton, ArrowIcon, Ph
     ['plane', 'airplane.png', 1254, 1254], ['keyboard', 'keyboard.png', 1536, 1024],
   ];
   const story = [
-    ['Capire, prima di costruire.', 'Parto dalle persone, dal loro lavoro e dai passaggi che si potrebbero rendere più semplici. Un progetto comincia da qui.'],
-    ['Design, codice e automazioni.', 'Progetto e sviluppo siti, e-commerce e strumenti su misura. Collego le parti perché funzionino insieme, in un’esperienza coerente.'],
-    ['Un confronto diretto.', 'Seguo il progetto in prima persona, dall’idea iniziale ai dettagli finali. Cerco un equilibrio tra ciò che funziona e ciò che è piacevole da usare.'],
+    'Mi piacciono i numeri e la tecnologia da sempre. Per me vanno a braccetto. Appena scopro uno strumento nuovo, mi viene voglia di provarlo e vedere cosa cambia davvero.',
+    'Con l’intelligenza artificiale mi succede di continuo. Apro il computer per leggere una novità e mi ritrovo con quindici schede aperte. Per staccare? Casco, moto e un giro senza troppe tappe.',
   ];
   return h('section', { ref: root, id: 'about', className: 'about-section about-editorial', 'aria-labelledby': 'about-heading' },
     ...objects.map(([name, file, width, height]) =>
       h('div', { key: name, className: `decoration decoration-${name}`, 'aria-hidden': true, 'data-enter': true },
         h('img', { src: asset(`about-chrome/${file}`), alt: '', width, height, loading: 'lazy', decoding: 'async' }))),
     h('div', { className: 'about-content' },
-      h('header', { className: 'about-editorial-heading', 'data-enter': true },
-        h('h2', { id: 'about-heading', className: 'hero-heading section-heading' }, 'Chi sono'),
-        h('p', { className: 'about-introduction' }, 'Piacere, Sebastian.')),
-      h('div', { className: 'about-story' }, ...story.map(([title, text]) =>
-        h('div', { className: 'about-story-row', 'data-enter': true, key: title },
-          h('h3', null, title), h('p', null, text)))),
-      h('div', { 'data-enter': true }, renderButton(h, ArrowIcon, PhoneIcon, { onClick: onContact }))));
+      h('h2', { id: 'about-heading', className: 'hero-heading section-heading' }, 'Piacere, Sebastian.'),
+      h('div', { className: 'personal-copy' }, ...story.map(text =>
+        h('p', { key: text }, ...text.split(' ').map((word, i) =>
+          h(React.Fragment, { key: i }, i > 0 ? ' ' : '', h('span', null, word)))))),
+      renderButton(h, ArrowIcon, PhoneIcon, { onClick: onContact })));
 }

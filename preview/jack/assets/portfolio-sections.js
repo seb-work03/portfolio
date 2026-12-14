@@ -1,54 +1,30 @@
-// Editable section renderers for the exported React preview. The existing
-// runtime, service copy and process data are passed in by the entry bundle.
-import { observeEntrances } from './portfolio-evolution.js?v=editorial';
-function serviceVisual(h, index) {
-  const bar = (className, key) => h('span', { className, key });
-  const chrome = h('div', { className: 'service-demo-chrome' },
-    h('i'), h('i'), h('i'), h('span'));
-  let content;
-  if (index === 0) content = h('div', { className: 'service-demo-site' },
-    h('div', { className: 'demo-site-copy' },
-      h('span', { className: 'demo-overline' }, 'La tua prossima idea.'),
-      h('strong', null, 'Un sito.', h('br'), 'Tutto tuo.'), bar('demo-site-button')),
-    h('div', { className: 'demo-site-orbit' }, h('span'), h('span'), h('span')));
-  if (index === 1) content = h('div', { className: 'service-demo-dashboard' },
-    h('div', { className: 'demo-sidebar' }, ...[0, 1, 2, 3].map(i => bar('demo-nav-item', i))),
-    h('div', { className: 'demo-workspace' },
-      h('span', { className: 'demo-overline' }, 'Tutto al suo posto.'),
-      h('div', { className: 'demo-widgets' }, ...[0, 1, 2].map(i => h('span', { key: i }, h('i'), h('i')))),
-      h('div', { className: 'demo-chart' }, ...[32, 54, 42, 72, 62, 88, 100].map((v, i) => h('i', { key: i, style: { '--bar-height': `${v}%` } })))));
-  if (index === 2) content = h('div', { className: 'service-demo-workflow' },
-    ...['Sito', 'CRM', 'Email'].map((label, i) => h('div', { className: 'demo-flow-node', key: label },
-      h('span', { className: 'demo-flow-symbol' }, ['◎', '⌘', '✳'][i]), h('span', null, label))),
-    h('div', { className: 'demo-flow-line' }), h('div', { className: 'demo-flow-pulse' }));
-  if (index === 3) content = h('div', { className: 'service-demo-shop' },
-    h('div', { className: 'demo-product' }, h('div', { className: 'demo-product-form' })),
-    h('div', { className: 'demo-product-copy' }, h('span', { className: 'demo-overline' }, 'Dal primo click.'),
-      h('strong', null, 'Al prossimo', h('br'), 'ordine.'),
-      h('div', { className: 'demo-swatches' }, h('i'), h('i'), h('i')), bar('demo-buy-button')));
-  return h('div', { className: `service-art service-art-${index}`, 'aria-hidden': true },
-    h('div', { className: 'service-demo' }, chrome, content));
-}
-
-export function renderServices(React, services, Reveal) {
+// Each service opens onto a real project from the portfolio.
+export function renderServices(React, services, projects) {
   const h = React.createElement;
-  const root = React.useRef(null);
-  React.useEffect(() => observeEntrances(root.current), []);
-  const categories = ['Design & sviluppo', 'Strumenti su misura', 'Processi connessi', 'Vendita online'];
-  return h('section', { ref: root, id: 'services', className: 'services-section services-redesign services-showcase', 'aria-labelledby': 'services-heading' },
-    h(Reveal, null, h('header', { className: 'section-editorial-heading' },
-      h('p', { className: 'section-eyebrow' }, 'Cosa possiamo costruire'),
-      h('h2', { id: 'services-heading', className: 'hero-heading section-heading' }, 'Servizi'),
-      h('p', { className: 'section-editorial-intro' }, 'Design, codice e automazioni.', h('br'), 'Ogni pezzo, pensato per lavorare insieme.'))),
-    h('div', { className: 'service-panel-grid' }, ...services.map((service, index) =>
-      h('div', { key: service.name },
-        h('article', { className: 'service-panel', 'data-enter': true },
-          serviceVisual(h, index),
-          h('div', { className: 'service-panel-copy' },
-            h('p', { className: 'service-category' }, categories[index]),
-            h('h3', null, service.name),
-            h('p', { className: 'service-panel-description' }, service.description),
-            h('ul', { className: 'service-deliverables' }, ...service.features.map(feature => h('li', { key: feature }, feature)))))))));
+  const [open, setOpen] = React.useState(0);
+  const examples = [
+    ['vidi-creative-studios', 'Un sito multilingua per uno studio creativo.'],
+    ['linea-video', 'Un gestionale interno per organizzare il lavoro di Linea Video.'],
+    ['rush-ai', 'Dati di cassa e di magazzino nello stesso posto.'],
+    ['henneha', 'Il negozio online di Henneha, costruito su Shopify.'],
+  ];
+  return h('section', { id: 'services', className: 'service-index', 'aria-labelledby': 'services-heading' },
+    h('h2', { id: 'services-heading', className: 'section-heading hero-heading' }, 'Servizi'),
+    ...services.map((service, i) => {
+      const [slug, caption] = examples[i];
+      const project = projects.find(item => item.slug === slug);
+      const expanded = open === i;
+      const panelId = 'service-example-' + i;
+      return h('article', { key: slug },
+        h('h3', null, h('button', { type: 'button', 'aria-expanded': expanded, 'aria-controls': panelId,
+          onClick: () => setOpen(expanded ? -1 : i) }, service.name, h('span', { 'aria-hidden': true }, expanded ? '−' : '+'))),
+        h('div', { id: panelId, className: 'service-example', hidden: !expanded },
+          h('a', { className: 'example-photo', href: '/preview/jack/progetti/' + slug + '/', 'aria-label': 'Scopri ' + project.name },
+            h('img', { src: '/preview/jack/images/' + project.image, alt: '', loading: 'lazy', decoding: 'async' })),
+          h('div', null, h('p', null, caption),
+            h('ul', null, ...service.features.map(feature => h('li', { key: feature }, feature))),
+            h('a', { href: '/preview/jack/progetti/' + slug + '/' }, 'Dentro ' + project.name + ' ↗'))));
+    }));
 }
 
 function startProcessMotion(section) {
@@ -107,7 +83,6 @@ export function renderProcess(React, steps, Reveal) {
   return h('section', { ref: root, id: 'process', className: 'method-section', 'aria-labelledby': 'process-heading' },
     h('div', { className: 'method-layout' },
       h('div', { className: 'method-aside' },
-        h('p', { className: 'section-eyebrow' }, 'Come lavoreremo insieme'),
         h('h2', { id: 'process-heading', className: 'hero-heading section-heading' }, 'Processo'),
         h('p', { className: 'method-intro' }, 'Dall’idea al lancio.', h('br'), h('span', null, 'Un passo alla volta, insieme.')),
         h('nav', { className: 'method-nav', 'aria-label': 'Fasi del processo' }, ...steps.map((step, index) =>
@@ -118,7 +93,6 @@ export function renderProcess(React, steps, Reveal) {
         h('li', { key: step.label, className: 'method-step', 'data-current': String(index === 0) },
           h('span', { className: 'method-step-dot', 'aria-hidden': true }),
           h('div', null,
-            h('div', { className: 'method-step-meta' }, h('span', null, `Fase ${index + 1} / ${steps.length}`), h('span', null, step.label)),
             h('h3', null, step.title),
             h('p', { className: 'method-description' }, step.description),
             h('dl', { className: 'method-details' }, ...step.metrics.map(([value, label]) =>
