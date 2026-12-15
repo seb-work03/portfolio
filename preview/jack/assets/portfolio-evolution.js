@@ -73,10 +73,10 @@ function startAboutScene(section) {
       words[i].classList.toggle('read', i < count);
     }
     lit = count;
-    const amplitude = innerWidth < 768 ? 9 : 18;
+    const amplitude = innerWidth < 768 ? 32 : 65;
     objects.forEach(({ image, turn, facing, speed }) => {
       const y = (progress * amplitude * speed).toFixed(2);
-      const rotation = (turn + progress * 1.5 * speed).toFixed(2);
+      const rotation = (turn + progress * 4 * speed).toFixed(2);
       image.style.transform = `translate3d(0,${y}px,0) rotate(${rotation}deg) scaleX(${facing})`;
     });
   }
@@ -119,7 +119,8 @@ export function renderAbout(React, onContact, asset, renderButton, ArrowIcon, Ph
       h('div', { key: name, className: `decoration decoration-${name}`, 'aria-hidden': true, 'data-enter': true },
         h('img', { src: asset(`about-chrome/${file}`), alt: '', width, height, loading: 'lazy', decoding: 'async' }))),
     h('div', { className: 'about-content' },
-      h('h2', { id: 'about-heading', className: 'hero-heading section-heading' }, 'Piacere, Sebastian.'),
+      h('h2', { id: 'about-heading', className: 'hero-heading section-heading' }, 'Chi sono'),
+      h('p', { className: 'about-introduction' }, 'Piacere, Sebastian.'),
       h('div', { className: 'personal-copy' }, ...story.map(text =>
         h('p', { key: text }, ...text.split(' ').map((word, i) =>
           h(React.Fragment, { key: i }, i > 0 ? ' ' : '', h('span', null, word)))))),

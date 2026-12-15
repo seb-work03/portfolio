@@ -1,30 +1,22 @@
-// Each service opens onto a real project from the portfolio.
+// Editable section renderers for the exported React preview. The existing
+// runtime, service copy and process data are passed in by the entry bundle.
+import { observeEntrances } from './portfolio-evolution.js?v=personal';
 export function renderServices(React, services, projects) {
   const h = React.createElement;
-  const [open, setOpen] = React.useState(0);
-  const examples = [
-    ['vidi-creative-studios', 'Un sito multilingua per uno studio creativo.'],
-    ['linea-video', 'Un gestionale interno per organizzare il lavoro di Linea Video.'],
-    ['rush-ai', 'Dati di cassa e di magazzino nello stesso posto.'],
-    ['henneha', 'Il negozio online di Henneha, costruito su Shopify.'],
-  ];
-  return h('section', { id: 'services', className: 'service-index', 'aria-labelledby': 'services-heading' },
-    h('h2', { id: 'services-heading', className: 'section-heading hero-heading' }, 'Servizi'),
-    ...services.map((service, i) => {
-      const [slug, caption] = examples[i];
-      const project = projects.find(item => item.slug === slug);
-      const expanded = open === i;
-      const panelId = 'service-example-' + i;
-      return h('article', { key: slug },
-        h('h3', null, h('button', { type: 'button', 'aria-expanded': expanded, 'aria-controls': panelId,
-          onClick: () => setOpen(expanded ? -1 : i) }, service.name, h('span', { 'aria-hidden': true }, expanded ? '−' : '+'))),
-        h('div', { id: panelId, className: 'service-example', hidden: !expanded },
-          h('a', { className: 'example-photo', href: '/preview/jack/progetti/' + slug + '/', 'aria-label': 'Scopri ' + project.name },
-            h('img', { src: '/preview/jack/images/' + project.image, alt: '', loading: 'lazy', decoding: 'async' })),
-          h('div', null, h('p', null, caption),
-            h('ul', null, ...service.features.map(feature => h('li', { key: feature }, feature))),
-            h('a', { href: '/preview/jack/progetti/' + slug + '/' }, 'Dentro ' + project.name + ' ↗'))));
-    }));
+  const root = React.useRef(null);
+  React.useEffect(() => observeEntrances(root.current), []);
+  return h('section', { ref: root, id: 'services', className: 'services-section services-redesign services-showcase', 'aria-labelledby': 'services-heading' },
+    h(React.Fragment, null, h('header', { className: 'section-editorial-heading' },
+      h('h2', { id: 'services-heading', className: 'hero-heading section-heading' }, 'Servizi'),
+      h('p', { className: 'section-editorial-intro' }, 'Design, codice e automazioni.', h('br'), 'Ogni pezzo, pensato per lavorare insieme.'))),
+    h('div', { className: 'service-panel-grid' }, ...services.map((service, index) =>
+      h('div', { key: service.name },
+        h('article', { className: 'service-panel', 'data-enter': true },
+          h('a', { className: 'service-case-image', href: '/preview/jack/progetti/' + ['vidi-creative-studios','linea-video','rush-ai','henneha'][index] + '/', 'aria-label': 'Scopri il progetto ' + ['ViDi Creative Studios','Linea Video','Rush AI','Henneha'][index] }, h('img', { src: '/preview/jack/images/' + projects.find(p => p.slug === ['vidi-creative-studios','linea-video','rush-ai','henneha'][index]).image, alt: '', loading: 'lazy' })),
+          h('div', { className: 'service-panel-copy' },
+            h('h3', null, service.name),
+            h('p', { className: 'service-panel-description' }, service.description),
+            h('ul', { className: 'service-deliverables' }, ...service.features.map(feature => h('li', { key: feature }, feature)))))))));
 }
 
 function startProcessMotion(section) {
