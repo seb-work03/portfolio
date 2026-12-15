@@ -2,36 +2,45 @@
 // runtime, service copy and process data are passed in by the entry bundle.
 import { observeEntrances } from './portfolio-evolution.js?v=personal';
 function serviceGraphic(h, index, active, onToggle) {
-  const tile = (className, children) => h('div', { className }, children);
-  const visuals = [
-    () => tile('graphic-site', [
-      tile('site-toolbar', [h('i'), h('i'), h('i'), h('span')]),
-      tile('site-layout', [tile('site-type', [h('b', null, 'Aa'), h('i'), h('i'), h('em')]), tile('site-shapes', [h('span'), h('span'), h('span')])]),
-      tile('site-footer', [h('i'), h('i'), h('i')]),
-      tile('site-inspect', [h('span', null, 'DESIGN'), h('b', null, 'Responsive'), h('small', null, 'Desktop / Mobile')]),
-    ]),
-    () => tile('graphic-system', [
-      tile('system-top', [h('b', null, 'PANORAMICA'), h('span', null, '●  ONLINE')]),
-      tile('system-body', [tile('system-side', [h('i'), h('i'), h('i'), h('i')]),
-        tile('system-main', [tile('system-cells', ['CLIENTI', 'ATTIVITÀ', 'SCADENZE'].map(label => h('span', { key: label }, h('small', null, label), h('b', null, '•••')))),
-          tile('system-bars', [35, 54, 44, 75, 58, 88, 70, 100].map((height, i) => h('i', { key: i, style: { '--height': height + '%' } })))] )]),
-    ]),
-    () => tile('graphic-flow', [
-      tile('flow-track', [h('span'), h('span'), h('span')]),
-      tile('flow-label', [h('span', null, 'QUANDO'), h('span', null, 'ALLORA')]),
-      ...[['01', 'FORM'], ['02', 'DATI'], ['03', 'AZIONE']].map(([number, label]) =>
-        tile('flow-item', [h('small', null, number), h('b', null, label), h('i')])) ,
-    ]),
-    () => tile('graphic-shop', [
-      tile('shop-window', [tile('shop-nav', [h('b', null, 'STORE'), h('span', null, '◦  ◦  ◦')]),
-        tile('shop-body', [tile('shop-product', [h('span'), h('i')]), tile('shop-info', [h('b', null, 'Oggetti', h('br'), 'da scoprire.'), h('i'), h('i'), h('em', null, 'AGGIUNGI +')])])]),
-      tile('shop-ticket', [h('span', null, 'ORDINE'), h('b', null, '✓'), h('small', null, 'CONFERMATO')]),
-      tile('shop-label', [h('span', null, 'CARRELLO'), h('b', null, '01')]),
-    ]),
+  const box = (className, ...children) => h('div', { className }, ...children);
+  const pill = (text, className = '') => h('span', { className: 'motion-pill ' + className }, text);
+  const windowBar = (label) => box('motion-bar', box('motion-dots', h('i'), h('i'), h('i')), h('span', null, label), h('span', null, '↗'));
+  const scenes = [
+    () => box('motion-stage web-stage',
+      box('motion-window web-window', windowBar('anteprima / homepage'),
+        box('web-body', box('web-menu', h('b', null, 'STUDIO.'), h('span', null, 'Progetti   ·   Contatti')),
+          box('web-content', box('web-copy', pill('ONLINE', 'blue'), h('strong', null, 'Le idee prendono', h('br'), 'forma sul web.'), h('span', null, 'Un sito costruito intorno a te.'), h('em', null, 'Scopri di più  ↗')),
+            box('web-art', h('i'), h('i'), h('i'))))),
+      box('web-mobile', box('web-mobile-bar', 'STUDIO.   ☰'), h('b', null, 'Le idee prendono forma.'), h('span'), h('i')),
+      box('motion-note web-note', h('b', null, '✓'), box('', h('strong', null, 'Perfetto su ogni schermo'), h('small', null, 'Un’unica esperienza, ovunque')))),
+    () => box('motion-stage dashboard-stage',
+      box('motion-window dashboard-window', windowBar('area di lavoro / panoramica'),
+        box('dashboard-body', box('dash-menu', h('b', null, '◈'), h('i'), h('i'), h('i'), h('i')),
+          box('dash-main', box('dash-title', h('strong', null, 'La tua attività'), pill('Tutto aggiornato', 'blue')),
+            box('dash-metrics', ...[['Clienti', '24'], ['Da fare', '08'], ['Completate', '16']].map(([label, value]) => box('dash-metric', h('span', null, label), h('b', null, value)))),
+            box('dash-rows', h('div', null, h('span', null, 'Proposta sito'), pill('In corso')), h('div', null, h('span', null, 'Revisione progetto'), pill('Completato', 'blue')), h('div', null, h('span', null, 'Nuovo contatto'), pill('Da vedere')))))),
+      box('motion-note dashboard-note', h('b', null, '✓'), box('', h('strong', null, 'Attività aggiornata'), h('small', null, 'Tutto sotto controllo')))),
+    () => box('motion-stage automation-stage',
+      box('flow-heading', h('span', null, '◉  Nuovo contatto'), h('small', null, 'Workflow attivo')),
+      box('flow-line', h('i')),
+      box('flow-card flow-one', h('b', { className: 'flow-icon' }, '↗'), box('', h('strong', null, 'Form compilato'), h('small', null, 'Una richiesta arriva dal sito')), pill('Ricevuto', 'blue')),
+      box('flow-connector', h('i')),
+      box('flow-card flow-two', h('b', { className: 'flow-icon' }, '↻'), box('', h('strong', null, 'Aggiorna il CRM'), h('small', null, 'Il contatto è già organizzato')), pill('Fatto', 'blue')),
+      box('flow-connector second', h('i')),
+      box('flow-card flow-three', h('b', { className: 'flow-icon' }, '✉'), box('', h('strong', null, 'Invia una risposta'), h('small', null, 'Il messaggio parte in automatico')), pill('Inviato', 'blue'))),
+    () => box('motion-stage commerce-stage',
+      box('motion-window commerce-window', windowBar('negozio / nuova collezione'),
+        box('commerce-body', box('commerce-art', box('commerce-orb', h('i')), h('span', null, '01 / 03')),
+          box('commerce-copy', pill('NUOVA COLLEZIONE', 'blue'), h('strong', null, 'La tua idea,', h('br'), 'pronta a partire.'), h('span', null, 'Pensata per farsi scegliere.'), h('em', null, 'Aggiungi al carrello   +')))),
+      box('commerce-cart', box('cart-top', h('strong', null, 'Il tuo carrello'), h('span', null, '1 articolo')),
+        box('cart-item', h('i'), box('', h('b', null, 'Il tuo prodotto'), h('small', null, 'Pronto per partire'))),
+        box('cart-total', h('span', null, 'Ordine'), h('strong', null, 'Confermato  ✓'))),
+      box('motion-note commerce-note', h('b', null, '✓'), box('', h('strong', null, 'Ordine ricevuto'), h('small', null, 'Tutto pronto per la spedizione')))),
   ];
-  return h('div', { className: 'service-graphic graphic-' + index + (active ? ' graphic-active' : '') },
-    h('div', { className: 'graphic-content', 'aria-hidden': true }, visuals[index]()),
-    h('button', { type: 'button', className: 'graphic-toggle', 'aria-pressed': active, onClick: onToggle, 'aria-label': (active ? 'Ripristina' : 'Anima') + ' la grafica di ' + ['siti web', 'gestionali', 'automazioni', 'e-commerce'][index] },
+  return h('div', { className: 'service-graphic motion-graphic motion-graphic-' + index + (active ? ' motion-selected' : '') },
+    h('div', { className: 'motion-scene', 'aria-hidden': true }, scenes[index]()),
+    h('button', { type: 'button', className: 'graphic-toggle motion-toggle', 'aria-pressed': active, onClick: onToggle,
+      'aria-label': (active ? 'Ripristina' : 'Esplora') + ' la grafica di ' + ['siti web', 'gestionali', 'automazioni', 'e-commerce'][index] },
       h('span', { 'aria-hidden': true }, active ? '−' : '+'), active ? 'Ripristina' : 'Esplora'));
 }
 
@@ -40,7 +49,14 @@ export function renderServices(React, services, projects) {
   const root = React.useRef(null);
   const [activeGraphics, setActiveGraphics] = React.useState([]);
   const toggleGraphic = index => setActiveGraphics(active => active.includes(index) ? active.filter(item => item !== index) : [...active, index]);
-  React.useEffect(() => observeEntrances(root.current), []);
+  React.useEffect(() => {
+    const stopEntrances = observeEntrances(root.current);
+    const graphics = [...root.current.querySelectorAll('.motion-graphic')];
+    const observer = new IntersectionObserver(entries => entries.forEach(entry =>
+      entry.target.classList.toggle('motion-visible', entry.isIntersecting)), { threshold: 0.15 });
+    graphics.forEach(graphic => observer.observe(graphic));
+    return () => { observer.disconnect(); stopEntrances?.(); };
+  }, []);
   return h('section', { ref: root, id: 'services', className: 'services-section services-redesign services-showcase', 'aria-labelledby': 'services-heading' },
     h(React.Fragment, null, h('header', { className: 'section-editorial-heading' },
       h('h2', { id: 'services-heading', className: 'hero-heading section-heading' }, 'Servizi'),
