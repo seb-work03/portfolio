@@ -31,14 +31,17 @@ document.body.style.setProperty('--noise', 'url(' + grain.toDataURL() + ')');
 
 // Draw once at each size. The compositor moves the finished field.
 const wave = $('.stage canvas');
+const echo = $('.echo');
 function drawField() {
   const width = wave.clientWidth;
   const height = wave.clientHeight;
   const scale = Math.min(2, devicePixelRatio);
-  wave.width = width * scale;
-  wave.height = height * scale;
+  echo.width = wave.width = width * scale;
+  echo.height = wave.height = height * scale;
   const ctx = wave.getContext('2d');
   ctx.scale(scale, scale);
+  const back = echo.getContext('2d');
+  back.scale(scale, scale);
   for (let row = 0; row < 64; row++) {
     const depth = row / 63;
     ctx.fillStyle = depth < .37 ? '#9fdcff' : '#419bff';
@@ -49,6 +52,11 @@ function drawField() {
       ctx.globalAlpha = (.18 + .63 * Math.pow(1 - depth, 2)) * (.68 + .32 * Math.sin(t * 18 + depth * 4));
       const size = 1.65 - depth * .5;
       ctx.fillRect(x, y * height, size, size);
+      if (row % 2 === 0) {
+        back.fillStyle = '#52abff';
+        back.globalAlpha = .52 * (1 - depth);
+        back.fillRect(x, (.45 + depth * .4 + .16 * Math.cos(t * 9 + depth * 2)) * height, 1.6, 1.6);
+      }
     }
   }
   ctx.fillStyle = '#d7eaff';
@@ -62,9 +70,9 @@ new ResizeObserver(drawField).observe(wave);
 
 // Cycle the examples on the same timeline as the light travelling across the hero.
 const examples = [
-  [['bag', 'Ordine ricevuto', 'Shopify · #1048'], ['box', 'Scorte aggiornate', 'Gestionale']],
-  [['mail', 'Nuova richiesta', 'Sito web'], ['copy', 'Contatto salvato', 'CRM']],
-  [['copy', 'Visita prenotata', 'Calendario'], ['mail', 'Conferma inviata', 'Email']]
+  [['copy', 'Foto di una fattura', 'Rush AI · Ristorante'], ['box', 'Margine per piatto', 'Costi aggiornati']],
+  [['bag', 'Un libro per Tokyo', 'Panozzo Editore'], ['box', 'Spedizione calcolata', 'Peso e destinazione']],
+  [['copy', 'Una VHS da convertire', 'Linea Video'], ['bolt', 'Servizio in fattura', 'Codice lavorazione']]
 ];
 let example = 0;
 const events = document.querySelectorAll('.event');
@@ -82,12 +90,45 @@ $('.order').addEventListener('animationiteration', event => {
 const loop = $('.logos').cloneNode(true);
 loop.setAttribute('aria-hidden', true);
 $('.track').append(loop);
-$('.pause').addEventListener('click', event => {
-  const paused = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+const pauses = document.querySelectorAll('.pause');
+function pauseMotion(paused) {
   document.body.classList.toggle('paused', paused);
-  event.currentTarget.setAttribute('aria-pressed', paused);
-  event.currentTarget.setAttribute('aria-label', paused ? 'Riprendi le animazioni' : 'Metti in pausa le animazioni');
+  pauses.forEach(button => {
+    button.setAttribute('aria-pressed', paused);
+    button.setAttribute('aria-label', paused ? 'Riprendi le animazioni' : 'Metti in pausa le animazioni');
+  });
+}
+pauses.forEach(button => button.onclick = () => pauseMotion(!document.body.classList.contains('paused')));
+
+const hero = $('.hero');
+hero.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches || document.body.classList.contains('paused')) return;
+  echo.style.translate = (event.clientX / innerWidth - .5) * 55 + 'px ' + (event.clientY / innerHeight - .5) * 45 + 'px';
 });
+const header = $('header');
+// Highlight the section that crosses a single reading line below the header.
+const navLinks = Array.from(document.querySelectorAll('#nav a'));
+let navObserver;
+function observeSections() {
+  navObserver?.disconnect();
+  const line = Math.round(innerHeight * .28);
+  navObserver = new IntersectionObserver(() => {
+    const current = navLinks.find(link => {
+      const bounds = $(link.hash).getBoundingClientRect();
+      return bounds.top <= line && line < bounds.bottom;
+    });
+    for (const link of navLinks) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: `-${line}px 0px -${innerHeight - line - 1}px 0px` });
+  navLinks.forEach(link => navObserver.observe($(link.hash)));
+}
+observeSections();
+addEventListener('resize', observeSections);
+const headerObserver = new IntersectionObserver(([entry]) => header.classList.toggle('compact', !entry.isIntersecting));
+headerObserver.observe($('.pitch'));
+
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);
 });
@@ -98,76 +139,127 @@ const projects = [
     'Il catalogo era difficile da esportare e il negozio comunicava male con il gestionale. Ho coordinato la migrazione, riorganizzato filtri e varianti e automatizzato lo scambio dei dati.', true],
   ['Rush AI', 'rush-ai', 1, 'Quanto costa davvero quel piatto?',
     'Per Rush AI ho curato il sito e seguito lo sviluppo della piattaforma. Un ristoratore può caricare la foto di una fattura, aggiornare le scorte e vedere come cambia il margine di ogni ricetta.'],
-  ['ViDi', 'vidi-creative-studios', 7, 'Quattro aree di lavoro, tre lingue.',
+  ['ViDi', 'vidi-creative-studios', 7, 'Quattro servizi da spiegare in tre lingue.',
     'Per ViDi Creative Studios ho organizzato il sito intorno ai servizi dello studio. Chi lo visita può passare dalla strategia alle campagne e alle automazioni nella propria lingua.'],
   ['Linea Video', 'linea-video', 8, 'Dal nastro alla fattura.',
     'Ho portato il lavoro di un laboratorio video in un gestionale. I codici identificano le lavorazioni e il team può seguirle dalla registrazione del materiale alla fattura finale.'],
-  ['Henneha', 'henneha', 3, 'Una scelta che parte dalle esigenze.',
+  ['Henneha', 'henneha', 3, 'Un kit per capelli, composto da chi lo usa.',
     'Ho costruito su Shopify percorsi che guidano la scelta dei prodotti e schede che aiutano a combinarli. Chi compra può comporre il proprio kit direttamente nello store.', true],
-  ['Animatrail', 'animatrail', 4, 'Un negozio da gestire in autonomia.',
+  ['Animatrail', 'animatrail', 4, 'Il catalogo lo aggiorna il team.',
     'Ho progettato il percorso di acquisto e organizzato il pannello di gestione. Il team può aggiornare i prodotti dello store senza passare ogni volta dallo sviluppatore.', true],
   ['Panozzo Editore', 'panozzo-editore', 5, 'Libri da spedire in tutto il mondo.',
     'Il catalogo riunisce volumi cartacei ed ebook. Ho configurato il cambio valuta, il ritiro in sede e il calcolo delle spedizioni in base a peso e destinazione.', true],
-  ['Aletheia', 'aletheia-marketing', 6, 'Come si racconta il lavoro di un’agenzia?',
+  ['Aletheia', 'aletheia-marketing', 6, 'I clienti dell’agenzia al centro della pagina.',
     'Per Aletheia Marketing ho costruito un sito che mette insieme posizionamento, servizi e portfolio. Chi deve scegliere l’agenzia può vedere come lavora sui progetti dei clienti.'],
-  ['SBAM', 'sbam-studio', 9, 'Un’identità forte anche sul web.',
+  ['SBAM', 'sbam-studio', 9, 'SBAM, anche su WordPress.',
     'Ho portato il linguaggio visivo di SBAM Studio su WordPress. Il team ha uno spazio per raccontare i progetti di comunicazione e branding con la propria voce.', true],
   ['Stella', 'polisportiva-stella', 10, 'Più discipline, una sola segreteria.',
     'Per la Polisportiva Stella di Rimini ho riunito iscritti, ordini e fatturato in un gestionale. La segreteria può consultare i dati per disciplina sportiva e categoria.', true],
 ];
 
 let selected = 0;
-const tabs = $('.cases');
+const deck = $('.cases');
+const positions = $('.positions');
 const showcase = $('#showcase');
+const folder = '/preview/jack/images/portfolio/';
+const caseURL = slug => '/preview/jack/progetti/' + slug + '/';
+
+projects.forEach(([name, slug, photo], index) => {
+  const number = String(photo).padStart(2, '0');
+  const extension = [1, 9, 10].includes(photo) ? 'png' : 'webp';
+  const card = document.createElement('a');
+  card.href = caseURL(slug);
+  card.target = '_blank';
+  card.rel = 'noopener';
+  card.innerHTML = `
+    <img class="mockup" alt="" width="1440" height="1080" src="${folder}project-${number}.webp">
+    <span><img src="${folder}logo-${number}.${extension}" alt="" width="32" height="32">${name}</span>`;
+  card.addEventListener('click', event => {
+    if (selected !== index) {
+      event.preventDefault();
+      selectProject(index);
+    }
+  });
+  card.tabIndex = -1;
+  deck.append(card);
+  const dot = document.createElement('button');
+  dot.setAttribute('aria-label', name);
+  dot.onclick = () => selectProject(index);
+  positions.append(dot);
+});
+
 function selectProject(index) {
-  selected = (index + projects.length) % projects.length;
-  const [name, slug, photo, title, description, credit] = projects[selected];
-  const src = '/preview/jack/images/portfolio/project-' + String(photo).padStart(2, '0') + '.webp';
-  const link = '/preview/jack/progetti/' + slug + '/';
-  Array.from(tabs.children).forEach((tab, i) => tab.setAttribute('aria-pressed', selected === i));
-  const current = tabs.children[selected];
-  tabs.scrollTo({ left: current.offsetLeft - (tabs.clientWidth - current.offsetWidth) / 2, behavior: reduced.matches ? 'instant' : 'smooth' });
+  const count = projects.length;
+  selected = (index + count) % count;
+  Array.from(deck.children).forEach((card, i) => {
+    const distance = (i - selected + count * 1.5) % count - count / 2;
+    card.dataset.place = Math.max(-2, Math.min(2, distance));
+    card.inert = Math.abs(distance) > 1;
+    card.setAttribute('aria-label', (distance === 0 ? 'Apri in una nuova scheda ' : 'Mostra ') + projects[i][0]);
+    positions.children[i].setAttribute('aria-pressed', distance === 0);
+  });
+  const [name, slug, , title, description, credit] = projects[selected];
   showcase.innerHTML = `
     <div class="case">
-      <a href="${link}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${src}" width="1440" height="1080" alt=""></a>
-      <div>
-        <h3>${title}</h3>
-        <p>${description}</p>
-        ${credit ? '<small>Progetto realizzato per DT Ecommerce Consulting</small>' : ''}
-        <a class="text-link" href="${link}" target="_blank" rel="noopener">Scopri ${name}<span class="sr"> (nuova scheda)</span> <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
-      </div>
+      <h3>${title}</h3>
+      <p>${description}</p>
+      ${credit ? '<small>Progetto realizzato per DT Ecommerce Consulting</small>' : ''}
+      <a class="text-link" href="${caseURL(slug)}" target="_blank" rel="noopener">Scopri ${name}<span class="sr"> (nuova scheda)</span> <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
     </div>`;
 }
-projects.forEach(([name], index) => {
-  const button = document.createElement('button');
-  button.textContent = name;
-  button.addEventListener('click', () => selectProject(index));
-  tabs.append(button);
-});
 selectProject(0);
-$('#next').addEventListener('click', () => selectProject(selected + 1));
-$('#prev').addEventListener('click', () => selectProject(selected - 1));
-let start;
-showcase.addEventListener('touchstart', event => { start = event.touches[0]; }, { passive: true });
-showcase.addEventListener('touchend', event => {
-  const dx = event.changedTouches[0].clientX - start.clientX;
-  const dy = event.changedTouches[0].clientY - start.clientY;
-  if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) selectProject(selected - Math.sign(dx));
+$('#next').onclick = () => selectProject(selected + 1);
+$('#prev').onclick = () => selectProject(selected - 1);
+deck.onkeydown = event => {
+  if (event.key === 'ArrowRight') selectProject(selected + 1);
+  if (event.key === 'ArrowLeft') selectProject(selected - 1);
+};
+let startX;
+deck.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  startX = event.clientX;
+  event.target.setPointerCapture(event.pointerId);
+});
+deck.addEventListener('dragstart', event => event.preventDefault());
+deck.addEventListener('pointercancel', () => { startX = undefined; });
+deck.addEventListener('pointerup', event => {
+  if (!event.isPrimary || startX === undefined) return;
+  const dx = event.clientX - startX;
+  startX = undefined;
+  if (Math.abs(dx) < 40) return;
+  selectProject(selected - Math.sign(dx));
+  // Suppress the synthetic click following this swipe only.
+  const suppress = click => { click.preventDefault(); click.stopPropagation(); };
+  deck.addEventListener('click', suppress, { capture: true, once: true });
+  setTimeout(() => deck.removeEventListener('click', suppress, true), 350);
 });
 
 // All four examples use local demonstration data.
 const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì'];
 const times = ['09:00', '15:30', '10:15', '16:00', '11:30'];
 const dates = document.querySelectorAll('.dates button');
+function book(index) {
+  dates.forEach((day, i) => day.setAttribute('aria-pressed', i === index));
+  $('#visit').textContent = days[index] + ' ' + (index + 11) + ' · ' + times[index];
+  $('.calendar-tab span').textContent = days[index].slice(0, 3).toUpperCase();
+  $('.calendar-tab b').textContent = index + 11;
+  $('.booking .toast span').textContent = 'Visita confermata · ' + times[index];
+  replay($('.booking .toast'));
+}
 dates.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    dates.forEach(day => day.setAttribute('aria-pressed', day === button));
-    $('#visit').textContent = days[index] + ' ' + (index + 11) + ' · ' + times[index];
-    replay(button.closest('.demo').querySelector('.toast'));
-  });
+  button.onclick = () => {
+    $('.booking').classList.add('manual');
+    book(index);
+  };
 });
+let currentDay = 1;
+$('.calendar-tab').addEventListener('animationiteration', () => {
+  currentDay = (currentDay + 1) % dates.length;
+  book(currentDay);
+});
+
 function replay(node) {
-  if (!reduced.matches) node.animate([
+  if (!reduced.matches && !document.body.classList.contains('paused')) node.animate([
     { transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }
   ], { duration: 380, easing: 'ease-out' });
 }
@@ -176,6 +268,7 @@ function quantity(value) {
   $('.qty output').value = value;
   minus.disabled = value === 1;
   plus.disabled = value === 12;
+  $('.stock-meter').style.setProperty('--remaining', (12 - value) / 12);
   $('.total strong').textContent = 49 * value + ' €';
   $('#inventory').textContent = 12 - value + (value === 11 ? ' disponibile' : ' disponibili') + ' in magazzino';
 }
@@ -183,23 +276,24 @@ quantity(1);
 minus.onclick = () => quantity(Number($('.qty output').value) - 1);
 plus.onclick = () => quantity(Number($('.qty output').value) + 1);
 
-let flowTimer;
+// The diagram loops until the visitor starts a request manually.
+const flow = $('.flow');
 const flowStates = document.querySelectorAll('.split small');
+let flowTimer;
 $('.trigger').onclick = () => {
-  const flow = $('.flow');
   clearTimeout(flowTimer);
+  flow.classList.add('manual');
   flow.classList.remove('sent');
-  flowStates[0].textContent = 'Salvataggio…';
+  flowStates[0].textContent = 'Creazione…';
   flowStates[1].textContent = 'In coda…';
   $('.flow [role=status]').textContent = 'Simulazione in corso';
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  const instant = reduced.matches || document.body.classList.contains('paused');
+  flowTimer = setTimeout(() => {
     flow.classList.add('sent');
-    flowTimer = setTimeout(() => {
-      flowStates[0].textContent = 'Contatto creato';
-      flowStates[1].textContent = 'Risposta inviata';
-      $('.flow [role=status]').textContent = 'Contatto creato e risposta inviata';
-    }, reduced.matches ? 0 : 1250);
-  }));
+    flowStates[0].textContent = 'Attività creata';
+    flowStates[1].textContent = 'Email inviata';
+    $('.flow [role=status]').textContent = 'Attività creata e conferma inviata';
+  }, instant ? 0 : 500);
 };
 const periods = document.querySelectorAll('.chart-head button');
 const sample = [[4, 8, 6, 12, 9, 15, 11], [58, 76, 64, 82]];
@@ -207,11 +301,19 @@ function showOrders(index) {
   periods.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
   const values = sample[index];
   $('#sum').textContent = values.reduce((total, count) => total + count, 0);
+  $('#point').textContent = index ? 'Nel mese' : 'Nella settimana';
   $('.bars').replaceChildren(...values.map((value, i) => {
-    const bar = document.createElement('span');
+    const bar = document.createElement('button');
     bar.style.setProperty('--level', value / Math.max(...values));
     bar.style.animationDelay = i * 55 + 'ms';
     bar.textContent = index ? 'Sett. ' + (i + 1) : 'LMMGVSD'[i];
+    const label = (index ? 'Settimana ' + (i + 1) : days[i] || ['Sabato','Domenica'][i-5]) + ' · ' + value + ' ordini';
+    bar.setAttribute('aria-label', label);
+    const highlight = () => {
+      $('#point').textContent = label;
+      for (const other of $('.bars').children) other.classList.toggle('highlight', other === bar);
+    };
+    bar.onpointerenter = bar.onfocus = bar.onclick = highlight;
     return bar;
   }));
 }
@@ -220,26 +322,45 @@ periods.forEach((button, i) => { button.onclick = () => showOrders(i); });
 
 const repeats = $('#repeats');
 const minutes = $('#minutes');
+const workdays = $('#days');
+const task = $('#task');
+const scenarios = [
+  ['Ordini Shopify', 'Ordini al giorno', 'Minuti per ordine', $('#scenario').textContent],
+  ['Fatture fornitori', 'Fatture al giorno', 'Minuti per fattura', 'Apri il PDF, cerchi i codici articolo, riporti quantità e prezzi nel gestionale e controlli il totale. Quante volte lo fai?'],
+  ['Preventivi nel CRM', 'Preventivi al giorno', 'Minuti per preventivo', 'Apri la richiesta, copi i dati del cliente, assegni un commerciale e imposti il promemoria. Quanti minuti ti servono per un preventivo?']
+];
 function updateTime() {
   const daily = repeats.value * minutes.value;
-  for (const input of [repeats, minutes]) {
+  for (const input of [repeats, minutes, workdays]) {
     input.previousElementSibling.querySelector('output').value = input.value;
     input.style.setProperty('--amount', (input.value - input.min) / (input.max - input.min) * 100 + '%');
   }
   $('#daily').textContent = daily + ' min';
-  const monthly = daily * 20;
+  $('#operation').textContent = repeats.value + ' × ' + minutes.value + ' min';
+  $('#days-count').textContent = workdays.value;
+  const monthly = daily * workdays.value;
   const hours = Math.floor(monthly / 60);
   const rest = monthly % 60;
   const total = [hours && hours + ' h', rest && rest + ' min'].filter(Boolean).join(' ');
   $('.receipt-total').textContent = total;
 }
-[repeats, minutes].forEach(input => input.oninput = updateTime);
+[repeats, minutes, workdays].forEach(input => input.oninput = updateTime);
+task.onchange = () => {
+  const [name, units, duration, scenario] = scenarios[task.selectedIndex];
+  $('#line-item').textContent = name;
+  $('#units').textContent = units;
+  $('#duration').textContent = duration;
+  $('#scenario').textContent = scenario;
+  replay($('.ticket'));
+};
+task.onchange();
 updateTime();
 $('#discuss').onclick = () => {
   const message = $('#message');
   if (!message.value.trim() || message.value === message.dataset.suggestion) {
-    message.value = 'C’è un’attività che ci impegna per circa ' + $('.receipt-total').textContent +
-      ' al mese (' + repeats.value + ' volte al giorno per ' + minutes.value + ' min). Vorrei capire come automatizzarla.\n';
+    message.value = task.value + ' ci richiede circa ' + $('.receipt-total').textContent +
+      ' al mese (' + repeats.value + ' al giorno × ' + minutes.value + ' min × ' + workdays.value +
+      ' giorni). Vorrei capire come automatizzare questo passaggio.\n';
     message.dataset.suggestion = message.value;
   }
 };
@@ -254,7 +375,7 @@ $('form').addEventListener('submit', event => {
   const body = ['Ciao Sebastian,', intro, '', details, '', 'Grazie!'].join('\r\n');
   location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(scope) + '&body=' + encodeURIComponent(body);
 });
-$('#copy').onclick = async () => {
+$('#address-copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(email);
     $('#feedback').textContent = 'Indirizzo copiato';
