@@ -60,10 +60,10 @@ function drawField() {
 new ResizeObserver(drawField).observe(stage);
 
 const examples = [
-  [['bag', 'Ultima taglia M', 'Venduta in negozio'], ['box', 'Taglia esaurita', 'Shop online']],
-  [['mail', 'Tavolo per 6', 'Venerdì · 20:30'], ['check', 'Posti riservati', 'Conferma inviata']],
-  [['box', 'Pacco ritirato', 'Dal corriere'], ['mail', 'Link di tracking', 'Inviato al cliente']],
-  [['copy', 'Fattura in PDF', 'Nuova email'], ['bolt', 'Importo e scadenza', 'Pronti da verificare']]
+  [['bag', 'Nuovo prodotto', 'Foto e specifiche'], ['bolt', 'Bozza con AI', 'Titolo e descrizione']],
+  [['copy', 'Lavorazione finita', 'Codice scansionato'], ['check', 'Attività registrata', 'Riepilogo pronto']],
+  [['mail', 'Fattura ricevuta', 'Prezzi aggiornati'], ['box', 'Costo per piatto', 'Margine ricalcolato']],
+  [['box', 'Libri nel carrello', 'Peso e destinazione'], ['check', 'Costo di spedizione', 'Calcolato al volo']]
 ];
 let example = 0;
 const events = document.querySelectorAll('.event');
@@ -251,32 +251,104 @@ buy.onclick = () => {
   buy.setAttribute('aria-label', added ? 'Rimuovi dal carrello di esempio' : 'Simula aggiunta al carrello');
   replay(buy);
 };
-bindChoice('.switch button', (_, index) => {
-  const actions = document.querySelectorAll('.routes span');
-  actions[0].textContent = index ? 'Prepara il riordino' : 'Riserva 2 pezzi';
-  actions[1].textContent = index ? 'Avvisa dell’attesa' : 'Conferma la spedizione';
-  $('.flow').classList.toggle('missing', !!index);
-  replay($('.routes'));
-});
-const ask = $('.assistant button');
+const simulate = $('.simulate');
+let rotated = false;
+simulate.onclick = () => {
+  rotated = !rotated;
+  const rows = document.querySelectorAll('.shift-table > div');
+  [[1, 2, 'Assente', '18–22'], [1, 3, '12–16', 'Riposo'],
+    [2, 2, '18–22', 'Riposo'], [2, 3, 'Riposo', '12–16']].forEach(([row, col, after, before]) => {
+    const cell = rows[row].children[col];
+    cell.textContent = rotated ? after : before;
+    replay(cell);
+  });
+  $('.rota').classList.toggle('rotated', rotated);
+  $('.constraint b').textContent = rotated ? '6 turni coperti' : '1 turno scoperto';
+  simulate.querySelector('span').textContent = rotated ? 'Ripristina esempio' : 'Rigenera i turni';
+};
+
+const answers = [
+  'Sala 24.000 € e asporto 8.000 €. L’asporto vale il 25% degli incassi. Confronta il margine dei due canali.',
+  'Materie prime 9.600 €, personale 9.000 €, altre spese 3.800 €. Confronta i prezzi dei fornitori per ingrediente.',
+  'Restano 7.200 €, il 22,5% delle entrate. Verifica quali piatti vendi spesso con un margine basso.'
+];
+const ask = $('.ask');
+$('#hint p').textContent = answers[0];
 ask.onclick = () => {
   const open = $('#hint').hidden;
   $('#hint').hidden = !open;
+  $('.ledger').hidden = open;
   ask.setAttribute('aria-expanded', open);
-  ask.querySelector('span').textContent = open ? 'Suggerimento AI · Esempio' : 'Chiedi all’AI come sbloccarlo';
-  if (open) replay($('#hint'));
+  ask.querySelector('span').textContent = open ? 'Torna ai conti' : 'Chiedi all’AI';
+  replay(open ? $('#hint') : $('.ledger'));
 };
+bindChoice('.prompts button', (_, index) => {
+  $('#hint p').textContent = answers[index];
+  replay($('#hint p'));
+});
 
+// Keep native details semantics, including when motion is disabled.
 const steps = [...document.querySelectorAll('.steps details')];
-function highlightLayer() {
-  const active = steps.findIndex(step => step.open);
-  document.querySelectorAll('.layer').forEach((layer, i) => layer.classList.toggle('selected', i === active));
+const animations = new WeakMap();
+function expand(item, open) {
+  const previous = animations.get(item);
+  if (!previous && item.open === open) return;
+  const start = item.offsetHeight;
+  previous?.cancel();
+  animations.delete(item);
+  item.open = open;
+  if (reduced.matches) return;
+  const end = item.offsetHeight;
+  item.open = true;
+  const effect = item.animate([{height: start + 'px'}, {height: end + 'px'}],
+    { duration: 380, easing: 'cubic-bezier(.22,.75,.22,1)' });
+  animations.set(item, effect);
+  effect.onfinish = () => {
+    if (animations.get(item) !== effect) return;
+    item.open = open;
+    animations.delete(item);
+  };
 }
-steps.forEach(step => step.addEventListener('toggle', () => {
-  if (step.open) steps.forEach(other => { if (other !== step) other.open = false; });
-  highlightLayer();
-}));
-highlightLayer();
+function activateStep(index) {
+  steps.forEach((step, i) => expand(step, i === index));
+  document.querySelectorAll('.layer').forEach((layer, i) => layer.classList.toggle('selected', i === index));
+  $('.stack').dataset.step = index;
+}
+document.querySelectorAll('details summary').forEach(summary => {
+  summary.onclick = event => {
+    event.preventDefault();
+    const item = summary.parentElement;
+    const index = steps.indexOf(item);
+    if (index >= 0) activateStep(index);
+    else expand(item, !item.open || animations.has(item));
+  };
+});
+activateStep(0);
+
+const method = $('#metodo');
+const pin = $('.pin');
+let lastSection = 0;
+let frame = 0;
+function followScroll() {
+  if (frame || reduced.matches || !method.classList.contains('visible')) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    const bounds = method.getBoundingClientRect();
+    const distance = bounds.height - pin.offsetHeight;
+    if (distance < 10) return;
+    const progress = Math.max(0, Math.min(1, -bounds.top / distance));
+    const section = Math.round(progress * (steps.length - 1));
+    if (lastSection !== section) {
+      lastSection = section;
+      activateStep(section);
+    }
+  });
+}
+addEventListener('scroll', followScroll, {passive:true});
+addEventListener('resize', followScroll);
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) requestAnimationFrame(followScroll);
+}).observe(method);
 
 const uses = [
   'Organizzo le conversazioni con chi chiede informazioni prima di acquistare.',
@@ -290,10 +362,23 @@ const uses = [
   'Provo come estrarre i campi utili da documenti e richieste.',
   'Esamino il codice e preparo casi di prova per le integrazioni.'
 ];
-bindChoice('.dock button', (button, index) => {
+const dock = $('.dock');
+const duplicate = dock.cloneNode(true);
+duplicate.setAttribute('aria-hidden', 'true');
+duplicate.querySelectorAll('button').forEach(button => button.tabIndex = -1);
+$('.rail').append(duplicate);
+function selectTool(button) {
+  const index = Array.from(button.parentElement.children).indexOf(button);
+  document.querySelectorAll('.dock button').forEach(item =>
+    item.setAttribute('aria-pressed', item.getAttribute('aria-label') === button.getAttribute('aria-label')));
   $('.tools strong').textContent = button.getAttribute('aria-label');
   $('.tools p span').textContent = uses[index];
   replay($('.tools p'));
+}
+document.querySelectorAll('.dock button').forEach(button => {
+  button.onclick = () => selectTool(button);
+  button.onfocus = () => selectTool(button);
+  button.onpointerenter = event => { if (event.pointerType === 'mouse') selectTool(button); };
 });
 
 const repeats = $('#repeats');
@@ -353,14 +438,45 @@ $('#discuss').onclick = () => {
 };
 
 const email = 'info@sebastian-marzola.it';
-$('form').addEventListener('submit', event => {
+const form = $('#brief-form');
+const submit = form.querySelector('button[type="submit"]');
+const result = $('#result');
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (submit.disabled) return;
   const topics = Array.from(document.querySelectorAll('.choices :checked'), item => item.value);
-  const scope = topics.join(', ') || 'Un nuovo progetto';
-  const details = $('#message').value.trim();
-  const intro = topics.length ? 'Vorrei parlarti di un progetto per la mia azienda.\r\nAmbiti di interesse: ' + topics.join(', ') + '.' : 'Vorrei parlarti di un progetto per la mia azienda.';
-  const body = ['Ciao Sebastian,', intro, '', details, '', 'Grazie!'].join('\r\n');
-  location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(scope) + '&body=' + encodeURIComponent(body);
+  const fields = new FormData(form);
+  const payload = {
+    type: 'contact',
+    nome: fields.get('nome').trim(),
+    email: fields.get('email').trim(),
+    progetto: topics.join(', ') || 'Un nuovo progetto',
+    messaggio: fields.get('messaggio').trim()
+  };
+  if (!payload.nome || !payload.messaggio) {
+    result.textContent = 'Scrivi il tuo nome e un breve messaggio.';
+    return;
+  }
+  submit.disabled = true;
+  result.textContent = 'Invio in corso…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch('https://sebastian-chat.sebastianmarzola-work.workers.dev/', {
+      method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify(payload), signal:controller.signal
+    });
+    const data = await response.json();
+    if (!response.ok || data.error || !(data.ok === true || data.success === true)) throw new Error();
+    result.textContent = 'Richiesta ricevuta. Ti rispondo entro 24 ore.';
+    form.reset();
+    delete $('#message').dataset.suggestion;
+  } catch {
+    result.textContent = 'Invio non confermato. I tuoi dati sono ancora qui. Puoi anche scrivermi all’indirizzo qui sotto.';
+  } finally {
+    clearTimeout(timeout);
+    submit.disabled = false;
+  }
 });
 $('#address-copy').onclick = async () => {
   try {

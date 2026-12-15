@@ -35,9 +35,9 @@
   </script>
   <link rel="icon" href="/project/assets/favicon.png">
   <link rel="preload" as="font" href="/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <noscript><style>.work :is(.pager,.cases,.positions) { display:none }</style></noscript>
-  <script defer src="./main.js?v=3"></script>
+  <script defer src="./main.js?v=4"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -52,12 +52,12 @@
   <a class="skip" href="#progetti">Vai ai progetti</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Sebastian Marzola, inizio"><img src="/project/assets/favicon.png" alt="" width="34" height="34">Sebastian Marzola</a>
+      <a class="brand" href="#top" aria-label="Sebastian Marzola, inizio"><img src="/project/assets/favicon.png" alt="" width="34" height="34"></a>
       <nav id="nav" aria-label="Principale">
         <a href="#progetti">Progetti</a><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#chi-sono">Chi sono</a><a href="#faq">FAQ</a>
       </nav>
       <div class="actions">
-        <a class="contact" href="#contatti">Contattami <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
+        <a class="call compact-call" href="#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
         <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
       </div>
     </div>
@@ -65,10 +65,10 @@
   <main>
     <section class="hero night" aria-labelledby="headline">
       <div class="pitch">
-        <h1 id="headline">Creo siti web ed e-commerce.<br><span>Automatizzo ordini e richieste.</span></h1>
-        <p>Sono Sebastian Marzola. Seguo il tuo progetto dal design al gestionale su misura. Hai un solo referente e il tuo team smette di ricopiare dati da un programma all’altro.</p>
+        <h1 id="headline">Porta online le vendite.<br><span>Taglia il lavoro manuale.</span></h1>
+        <p>Progetto siti web, e-commerce e gestionali su misura per le aziende. Raccontami come lavori e ti mostro cosa puoi automatizzare.</p>
         <div class="buttons">
-          <a class="primary" href="#contatti">Chiedi un’analisi gratuita <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
+          <a class="call" href="#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
           <a class="secondary" href="#progetti">Vedi i lavori <svg aria-hidden="true" class="icon down"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -77,9 +77,9 @@
         <canvas aria-hidden="true" class="echo"></canvas>
         <div class="portrait"><img src="/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png" alt="Sebastian Marzola" width="1254" height="1254" fetchpriority="high"></div>
         <div class="pathways" aria-hidden="true">
-          <div class="event order"><i><svg aria-hidden="true" class="icon"><use href="#bag"/></svg></i><div>Ultima taglia M<small>Venduta in negozio</small></div></div>
+          <div class="event order"><i><svg aria-hidden="true" class="icon"><use href="#bag"/></svg></i><div>Nuovo prodotto<small>Foto e specifiche</small></div></div>
           <div class="wire"><i></i></div>
-          <div class="event stock"><i><svg aria-hidden="true" class="icon box"><use href="#box"/></svg></i><div>Taglia esaurita<small>Shop online</small></div><b><svg aria-hidden="true" class="icon check"><use href="#check"/></svg></b></div>
+          <div class="event stock"><i><svg aria-hidden="true" class="icon box"><use href="#bolt"/></svg></i><div>Bozza con AI<small>Titolo e descrizione</small></div><b><svg aria-hidden="true" class="icon check"><use href="#check"/></svg></b></div>
         </div>
       </div>
     </section>
@@ -101,14 +101,14 @@
     </section>
     <section class="services night" id="servizi">
       <div class="wrap">
-        <h2>Il sito è la parte<br><em>che vedono i clienti.</em></h2>
-        <p class="lead">Poi ci sono il magazzino, le richieste da smistare e le consegne. Progetto entrambe le parti e le faccio comunicare.</p>
+        <h2>Siti, e-commerce, gestionali<br><em>e automazioni.</em></h2>
+        <p class="lead">Progetto quello che il cliente vede e quello che il tuo team usa ogni giorno. Puoi partire da un singolo servizio o affidarmi il progetto completo.</p>
         <div class="grid">
           <article>
             <div class="demo builder" data-motion aria-hidden="true">
               <div class="window">
                 <div class="browser"><i></i><i></i><i></i>Studio Forma · Home</div>
-                <div class="design">
+                <div class="viewport"><div class="page-scroll"><div class="design">
                   <div class="mast"><b>Forma®</b><span>Progetti　 Studio　 ↗</span></div>
                   <div class="cover">
                     <div><strong>Spazio<br>alla luce.</strong><span>Esplora lo studio ↗</span></div>
@@ -130,6 +130,8 @@
                   </div>
                   <div class="baseline"><span>01 / Residenze</span><span>02 / Interni</span><span>03 / Spazi pubblici</span></div>
                 </div>
+                  <div class="portfolio-sample"><span>Progetti selezionati</span><strong>Casa sul mare. <i>↗</i></strong><div><i></i><i></i></div></div>
+                </div></div>
               </div>
               <svg class="cursor" viewBox="0 0 28 30"><path d="M2 2 25 17 14 18 9 28Z" fill="#135aea" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
             </div>
@@ -140,7 +142,7 @@
             <div class="demo store" data-motion>
               <div class="window">
                 <div class="browser" aria-hidden="true"><i></i><i></i><i></i>Catalogo / Cuffie</div>
-                <div class="detail">
+                <div class="viewport"><div class="page-scroll"><div class="detail">
                   <div class="headphones" aria-hidden="true">
                     <svg viewBox="0 0 160 174">
                       <defs>
@@ -172,6 +174,8 @@
                     <button class="buy" aria-label="Simula aggiunta al carrello">Aggiungi +</button>
                   </div>
                 </div>
+                  <div class="tech"><strong>Il suono, in dettaglio.</strong><div><b>32 h<small>Autonomia</small></b><b>240 g<small>Peso</small></b><b>5.3<small>Bluetooth</small></b></div></div>
+                </div></div>
               </div>
             </div>
             <h3>E-commerce</h3>
@@ -179,38 +183,43 @@
           </article>
           <article>
             <div class="demo flow" data-motion>
-              <div class="pipeline">
-                <div class="switch" role="group" aria-label="Simula un ordine">
-                  <button aria-pressed="true">In stock</button><button aria-pressed="false">Da riordinare</button>
+              <div class="rota">
+                <div class="dash-top"><strong>Turni di sala</strong><span>Ven – Dom</span></div>
+                <div class="shift-table" aria-live="polite">
+                  <div><b>Team</b><b>Ven</b><b>Sab</b><b>Dom</b></div>
+                  <div><b>Lia</b><span>12–16</span><span>18–22</span><span>Riposo</span></div>
+                  <div><b>Teo</b><span>18–22</span><span>Riposo</span><span>12–16</span></div>
+                  <div><b>Eva</b><span>Riposo</span><span>12–16</span><span>18–22</span></div>
                 </div>
-                <div class="node"><svg class="icon" aria-hidden="true"><use href="#bag"/></svg> Ordine #1042</div>
-                <div class="signal"></div>
-                <div class="rule">Verifica disponibilità</div>
-                <div class="fork"></div>
-                <div class="routes" aria-live="polite">
-                  <div><b>Magazzino</b><span>Riserva 2 pezzi</span></div>
-                  <div><b>Cliente</b><span>Conferma la spedizione</span></div>
-                </div>
+                <div class="constraint"><span>Lia assente sabato</span><b>1 turno scoperto</b></div>
+                <button class="simulate"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><span>Rigenera i turni</span></button>
               </div>
             </div>
             <h3>Automazioni e integrazioni</h3>
-            <p>Arriva un ordine. Se c’è merce, il sistema la riserva e avvisa il cliente. Se manca, prepara il riordino e comunica l’attesa. Prova a cambiare la disponibilità.</p>
+            <p>Sabato sera manca una persona in sala. Il sistema incrocia disponibilità, ore e riposi e propone una nuova rotazione. Tu controlli i cambi e decidi se pubblicarla.</p>
           </article>
           <article>
             <div class="demo data" data-motion>
               <div class="dashboard">
-                <div class="dash-top"><strong>Consegne</strong><span>Oggi</span></div>
-                <div class="metrics"><div><b>24</b>Ordini</div><div><b>21</b>Pronti</div><div><b>3</b>In ritardo</div></div>
-                <div class="segments" aria-hidden="true"></div>
-                <div class="dispatch"><span>#1048</span><span>6 pezzi</span><b>Scorta insufficiente</b></div>
-                <div class="assistant">
-                  <button aria-expanded="false" aria-controls="hint"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg> <span>Chiedi all’AI come sbloccarlo</span> <b>↗</b></button>
-                  <p id="hint" hidden>Hai 4 pezzi in sede e 2 a Rimini. Trasferisci i 2 mancanti per completare l’ordine.</p>
+                <div class="dash-top"><strong>Conti del locale</strong><span>Giugno</span></div>
+                <div class="ledger">
+                  <div><span>Entrate</span><b>32.000 €</b></div>
+                  <div><span>Spese operative</span><b>−22.400 €</b></div>
+                  <div><span>Utile lordo</span><b>9.600 €</b></div>
+                  <div><span>Imposte stimate</span><b>−2.400 €</b></div>
+                  <div><strong>Utile netto stimato</strong><strong>7.200 €</strong></div>
+                </div>
+                <div class="insights">
+                  <button class="ask" aria-expanded="false" aria-controls="hint"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><span>Chiedi all’AI</span><b>↗</b></button>
+                  <div id="hint" hidden>
+                    <div class="prompts"><button aria-pressed="true">Entrate</button><button aria-pressed="false">Spese</button><button aria-pressed="false">Netto</button></div>
+                    <p aria-live="polite"></p>
+                  </div>
                 </div>
               </div>
             </div>
             <h3>Gestionali su misura</h3>
-            <p>Ordini, fatture e giacenze per sede in una sola schermata. Con l’AI integrata puoi anche chiedere cosa blocca una consegna e valutare la soluzione prima di agire.</p>
+            <p>Vedi da dove arrivano gli incassi, quanto spendi e cosa ti resta al netto delle imposte. Con l’AI integrata puoi interrogare i dati e chiedere dove intervenire.</p>
           </article>
         </div>
       </div>
@@ -247,16 +256,23 @@
             <span>al mese su questa attività</span>
             <div class="barcode"></div>
           </div>
-          <a class="primary" href="#contatti" id="discuss">Parliamone via email <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
+          <a class="call" href="#contatti" id="discuss"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
         </div>
       </div>
     </section>
-    <section class="method night" id="metodo" data-motion>
+    <section class="method" id="metodo" data-motion>
+      <div class="pin night">
       <div class="wrap">
-        <h2>Dal primo schizzo<br>al primo ordine.</h2>
+        <h2>Come prende forma<br>il tuo progetto.</h2>
         <div class="duo">
           <div class="blueprint" aria-hidden="true">
             <div class="stack">
+              <div class="phase-art">
+                <svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9M9 14l3 2 5-6"/></svg>
+                <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="21" rx="4"/><path d="M4 11h24M8 8h1m3 0h1m2 7 11 6-5 2-2 5Z"/></svg>
+                <svg viewBox="0 0 32 32"><path d="m13 12-4 4 7 7 4-4M7 25l5-5m1-8 7 7m-5-5 3-3m0 6 3-3M29 3l-5 5m2 2-4 4-6-6 4-4z"/></svg>
+                <svg viewBox="0 0 32 32"><path d="m10 22 5 5 3-6c8-4 10-10 10-17-7 0-13 2-17 10l-6 3zM8 24l-4 4m9-14 5 5"/><circle cx="21" cy="11" r="2.5"/></svg>
+              </div>
               <div class="layer plan"><i></i><i></i><i></i></div>
               <div class="layer layout"><i></i><i></i><i></i></div>
               <div class="layer wiring"><i></i><i></i><i></i></div>
@@ -264,35 +280,36 @@
             </div>
           </div>
           <div class="steps">
-            <details open name="method">
+            <details open>
               <summary>Mi fai vedere come lavori</summary>
-              <p>Partiamo da un ordine o una richiesta che hai appena gestito. Seguiamo insieme tutti i passaggi. Ti restituisco una proposta con le priorità, i costi e i tempi di ogni intervento.</p>
+              <p>Mi mostri un caso concreto, dal primo contatto al lavoro finito. Individuiamo i passaggi che rallentano il team e ti propongo priorità, tempi e costi.</p>
             </details>
-            <details name="method">
-              <summary>Provi il percorso del cliente</summary>
-              <p>Preparo un prototipo navigabile. Dal telefono cerchi un prodotto, scegli la variante e arrivi al pagamento. Se un passaggio ti fa esitare, lo cambiamo prima di scrivere il codice.</p>
+            <details>
+              <summary>Provi il prototipo</summary>
+              <p>Ti metto in mano un prototipo navigabile. Provi le azioni più frequenti insieme a chi le farà ogni giorno, così possiamo sistemare subito i punti meno chiari.</p>
             </details>
-            <details name="method">
-              <summary>Collego sito e gestionale</summary>
-              <p>Sviluppo le pagine e le integrazioni. Simuliamo anche quello che può andare storto. Un pagamento rifiutato, un ordine duplicato, l’ultima taglia venduta in negozio.</p>
+            <details>
+              <summary>Sviluppo e collego i sistemi</summary>
+              <p>Costruisco le pagine, il gestionale e le integrazioni che abbiamo scelto. Testiamo anche i casi scomodi, come una richiesta doppia o un pagamento rifiutato.</p>
             </details>
-            <details name="method">
+            <details>
               <summary>Andiamo online insieme</summary>
-              <p>Verifichiamo il primo ordine fino alla consegna. Ti mostro come modificare il catalogo e gestire un reso. Dopo il lancio puoi continuare a contare su di me per assistenza e nuove funzioni.</p>
+              <p>Verifichiamo insieme i primi dati reali. Ti mostro come gestire il progetto in autonomia e resto disponibile per aggiornamenti e nuove funzioni.</p>
             </details>
-            <a class="text-link" href="#contatti">Raccontami il tuo progetto <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="call" href="#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
           </div>
         </div>
       </div>
+      </div>
     </section>
-    <section class="about night" id="chi-sono" data-motion>
+    <section class="about paper" id="chi-sono" data-motion>
       <div class="wrap duo">
         <div class="chrome-art" aria-hidden="true">
           <img loading="lazy" src="/preview/jack/images/about-chrome/helmet.png" width="1254" height="1254" alt="">
           <img loading="lazy" src="/preview/jack/images/about-chrome/laptop.png" width="1254" height="1254" alt="">
         </div>
         <div>
-          <h2>Piacere, <br>sono <em>Sebastian.</em></h2>
+          <h2>Due parole <br><em>su di me.</em></h2>
           <p>Da sempre ho due fisse, i numeri e la tecnologia. Se mi dici «facciamo così da anni», mi viene subito voglia di sedermi accanto a te e vedere come fai. Di solito è lì che trovo il pezzo da sistemare.</p>
           <p>Apro una scheda per leggere l’ultima novità sull’AI. Dopo dieci minuti ne ho aperte quindici. L’unico modo sicuro per farmi chiudere il portatile è propormi un giro in moto.</p>
           <a class="text-link" href="https://www.linkedin.com/in/sebastian-marzola" target="_blank" rel="noopener">Ci troviamo su LinkedIn <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
@@ -300,7 +317,7 @@
       </div>
       <div class="wrap tools" id="strumenti">
         <h3>Gli strumenti che uso ogni giorno</h3>
-        <div class="dock" role="group" aria-label="Scopri come uso ogni strumento">
+        <div class="tool-band"><div class="rail"><div class="dock" role="group" aria-label="Scopri come uso ogni strumento">
           <button aria-pressed="false" aria-label="WhatsApp Business"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-01.webp"></button>
           <button aria-pressed="false" aria-label="Meta Ads"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-02.webp"></button>
           <button aria-pressed="false" aria-label="Google Ads"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-03.webp"></button>
@@ -311,11 +328,11 @@
           <button aria-pressed="false" aria-label="Canva"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-08.webp"></button>
           <button aria-pressed="false" aria-label="ChatGPT"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-09.webp"></button>
           <button aria-pressed="false" aria-label="Claude"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-10.webp"></button>
-        </div>
+        </div></div></div>
         <p aria-live="polite"><strong>Shopify</strong> <span>Gestisco varianti, pagamenti e disponibilità del catalogo.</span></p>
       </div>
     </section>
-    <section class="paper questions" id="faq">
+    <section class="night questions" id="faq">
       <div class="wrap duo">
         <h2>Domande <br><em>frequenti.</em></h2>
         <div>
@@ -327,24 +344,29 @@
         </div>
       </div>
     </section>
-    <section class="night brief" id="contatti">
+    <section class="paper brief" id="contatti">
       <div class="wrap">
         <h2>Parliamo del<br><em>tuo progetto.</em></h2>
         <p class="lead">Scrivimi cosa vuoi costruire e qual è il passaggio che ti porta via più tempo. Entro 24 ore ti rispondo con una prima analisi gratuita e un’idea di tempi e budget.</p>
-        <form>
+        <form id="brief-form" method="post">
+          <div class="contact-fields">
+            <label>Nome<input name="nome" required autocomplete="name" maxlength="100" placeholder="Il tuo nome"></label>
+            <label>Email<input name="email" required type="email" autocomplete="email" maxlength="254" placeholder="nome@azienda.it"></label>
+          </div>
           <fieldset><legend>Di cosa hai bisogno?</legend>
             <div class="choices"><label><input type="checkbox" value="Progetto completo"><span>Progetto completo</span></label><label><input type="checkbox" value="Sito web"><span>Sito web</span></label><label><input type="checkbox" value="E-commerce"><span>E-commerce</span></label><label><input type="checkbox" value="Gestionale"><span>Gestionale</span></label><label><input type="checkbox" value="Automazioni"><span>Automazioni</span></label></div>
           </fieldset>
           <label for="message">Raccontami come lavori oggi</label>
-          <textarea id="message" rows="4" maxlength="850" placeholder="Ad esempio, riceviamo gli ordini sul sito e li ricopiamo nel gestionale…"></textarea>
-          <button type="submit" class="primary">Apri l’email <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></button>
-          <small>Potrai rileggere il messaggio e inviarlo dalla tua app di posta.</small>
+          <textarea id="message" name="messaggio" required rows="4" maxlength="850" placeholder="Ad esempio, riceviamo gli ordini sul sito e li ricopiamo nel gestionale…"></textarea>
+          <button type="submit" class="primary">Invia la richiesta <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></button>
+          <small>Uso i tuoi dati per rispondere alla richiesta. <a href="https://www.iubenda.com/privacy-policy/78332323">Privacy Policy</a></small>
+          <p role="status" id="result"></p>
         </form>
         <div class="email"><a href="mailto:info@sebastian-marzola.it">info@sebastian-marzola.it</a><button type="button" aria-label="Copia indirizzo email" id="address-copy"><svg aria-hidden="true" class="icon copy"><use href="#copy"/></svg></button></div>
         <span id="feedback" role="status"></span>
       </div>
     </section>
   </main>
-  <footer><div class="wrap bar"><span>© Sebastian Marzola 2026</span><a href="https://www.iubenda.com/privacy-policy/78332323">Privacy Policy</a><a href="#top">Torna su <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div></footer>
+  <footer><div class="wrap bar"><span>© 2026</span><a href="https://www.iubenda.com/privacy-policy/78332323">Privacy Policy</a><a href="#top">Torna su <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div></footer>
 </body>
 </html>

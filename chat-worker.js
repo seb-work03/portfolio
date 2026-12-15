@@ -8,6 +8,7 @@
 // (Brevo → Senders, Domains & Dedicated IPs → Senders). If it is not verified,
 // Brevo rejects the call and no email is sent.
 
+// Contact forms use the RESEND_API_KEY Worker secret and a verified sending domain.
 const ALLOWED_ORIGIN = 'https://sebastian-marzola.it';
 
 const SENDER_EMAIL = 'info@sebastian-marzola.it';   // must be verified in Brevo
@@ -124,6 +125,56 @@ async function sendSummaryEmail(env, messages) {
   return json({ ok: true });
 }
 
+async function sendContact(env, body) {
+  const key = env.RESEND_API_KEY || env.resend;
+  if (!key) return json({ error: 'Contact service unavailable' }, 503);
+  const fields = ['nome', 'email', 'progetto', 'messaggio'];
+  if (fields.some(field => typeof body[field] !== 'string')) {
+    return json({ error: 'Invalid form' }, 400);
+  }
+  const [name, email, project, message] = fields.map(field => body[field].trim());
+  if (!name || name.length > 100 || !message || message.length > 5000 ||
+      email.length > 254 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) ||
+      project.length > 200 || /[\r\n]/.test(name + project)) {
+    return json({ error: 'Invalid fields' }, 400);
+  }
+
+  const from = 'Sebastian Marzola <' + SENDER_EMAIL + '>';
+  // Never send user-controlled copy or links back to a submitted address.
+  const emails = [
+    {
+      from, to: [SENDER_EMAIL], reply_to: email,
+      subject: 'Nuova richiesta dal portfolio',
+      text: [name, email, project, '', message].join('\n')
+    },
+    {
+      from, to: [email], reply_to: SENDER_EMAIL,
+      subject: 'Ho ricevuto la tua richiesta',
+      text: 'Ciao,\n\ngrazie per avermi scritto. Ti risponderò entro 24 ore con una prima valutazione del progetto. Se vuoi aggiungere un dettaglio, puoi rispondere direttamente a questa email.\n\nSebastian Marzola'
+    }
+  ];
+  const payload = JSON.stringify(emails);
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+  const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+  try {
+    const response = await fetch('https://api.resend.com/emails/batch', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + key,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'contact-' + digest
+      },
+      body: payload
+    });
+    const result = await response.json();
+    if (response.ok && Array.isArray(result.data) && result.data.length === 2 &&
+        result.data.every(entry => entry.id)) return json({ ok: true });
+  } catch {
+    // Keep service details and form data out of public errors.
+  }
+  return json({ error: 'Contact delivery unconfirmed' }, 502);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: corsHeaders() });
@@ -132,6 +183,11 @@ export default {
     let body;
     try { body = await request.json(); }
     catch { return json({ error: 'Invalid JSON' }, 400); }
+
+    if (body?.type === 'contact') {
+      if (request.headers.get('Origin') !== ALLOWED_ORIGIN) return json({ error: 'Forbidden' }, 403);
+      return sendContact(env, body);
+    }
 
     // ---- Summary branch: send the whole conversation by email via Brevo ----
     if (body && body.summary === true) {
