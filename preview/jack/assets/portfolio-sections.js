@@ -1,22 +1,24 @@
 // Editable section renderers for the exported React preview. The existing
 // runtime, service copy and process data are passed in by the entry bundle.
 import { observeEntrances } from './portfolio-evolution.js?v=personal';
-function serviceGraphic(h, index) {
+function serviceGraphic(h, index, active, onToggle) {
   const tile = (className, children) => h('div', { className }, children);
   const visuals = [
     () => tile('graphic-site', [
       tile('site-toolbar', [h('i'), h('i'), h('i'), h('span')]),
       tile('site-layout', [tile('site-type', [h('b', null, 'Aa'), h('i'), h('i'), h('em')]), tile('site-shapes', [h('span'), h('span'), h('span')])]),
       tile('site-footer', [h('i'), h('i'), h('i')]),
+      tile('site-inspect', [h('span', null, 'DESIGN'), h('b', null, 'Responsive'), h('small', null, 'Desktop / Mobile')]),
     ]),
     () => tile('graphic-system', [
       tile('system-top', [h('b', null, 'PANORAMICA'), h('span', null, '●  ONLINE')]),
       tile('system-body', [tile('system-side', [h('i'), h('i'), h('i'), h('i')]),
-        tile('system-main', [tile('system-cells', [h('span'), h('span'), h('span')]),
+        tile('system-main', [tile('system-cells', ['CLIENTI', 'ATTIVITÀ', 'SCADENZE'].map(label => h('span', { key: label }, h('small', null, label), h('b', null, '•••')))),
           tile('system-bars', [35, 54, 44, 75, 58, 88, 70, 100].map((height, i) => h('i', { key: i, style: { '--height': height + '%' } })))] )]),
     ]),
     () => tile('graphic-flow', [
       tile('flow-track', [h('span'), h('span'), h('span')]),
+      tile('flow-label', [h('span', null, 'QUANDO'), h('span', null, 'ALLORA')]),
       ...[['01', 'FORM'], ['02', 'DATI'], ['03', 'AZIONE']].map(([number, label]) =>
         tile('flow-item', [h('small', null, number), h('b', null, label), h('i')])) ,
     ]),
@@ -24,14 +26,20 @@ function serviceGraphic(h, index) {
       tile('shop-window', [tile('shop-nav', [h('b', null, 'STORE'), h('span', null, '◦  ◦  ◦')]),
         tile('shop-body', [tile('shop-product', [h('span'), h('i')]), tile('shop-info', [h('b', null, 'Oggetti', h('br'), 'da scoprire.'), h('i'), h('i'), h('em', null, 'AGGIUNGI +')])])]),
       tile('shop-ticket', [h('span', null, 'ORDINE'), h('b', null, '✓'), h('small', null, 'CONFERMATO')]),
+      tile('shop-label', [h('span', null, 'CARRELLO'), h('b', null, '01')]),
     ]),
   ];
-  return h('div', { className: 'service-graphic graphic-' + index, 'aria-hidden': true }, visuals[index]());
+  return h('div', { className: 'service-graphic graphic-' + index + (active ? ' graphic-active' : '') },
+    h('div', { className: 'graphic-content', 'aria-hidden': true }, visuals[index]()),
+    h('button', { type: 'button', className: 'graphic-toggle', 'aria-pressed': active, onClick: onToggle, 'aria-label': (active ? 'Ripristina' : 'Anima') + ' la grafica di ' + ['siti web', 'gestionali', 'automazioni', 'e-commerce'][index] },
+      h('span', { 'aria-hidden': true }, active ? '−' : '+'), active ? 'Ripristina' : 'Esplora'));
 }
 
 export function renderServices(React, services, projects) {
   const h = React.createElement;
   const root = React.useRef(null);
+  const [activeGraphics, setActiveGraphics] = React.useState([]);
+  const toggleGraphic = index => setActiveGraphics(active => active.includes(index) ? active.filter(item => item !== index) : [...active, index]);
   React.useEffect(() => observeEntrances(root.current), []);
   return h('section', { ref: root, id: 'services', className: 'services-section services-redesign services-showcase', 'aria-labelledby': 'services-heading' },
     h(React.Fragment, null, h('header', { className: 'section-editorial-heading' },
@@ -40,7 +48,7 @@ export function renderServices(React, services, projects) {
     h('div', { className: 'service-panel-grid' }, ...services.map((service, index) =>
       h('div', { key: service.name },
         h('article', { className: 'service-panel', 'data-enter': true },
-          serviceGraphic(h, index),
+          serviceGraphic(h, index, activeGraphics.includes(index), () => toggleGraphic(index)),
           h('div', { className: 'service-panel-copy' },
             h('h3', null, service.name),
             h('p', { className: 'service-panel-description' }, service.description),
