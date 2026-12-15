@@ -171,3 +171,67 @@
 .service-case-image:focus-visible { outline:2px solid #a7c7ff; outline-offset:3px; }
 @media(max-width:767px) { .service-case-image { height:235px; } .about-editorial .about-introduction { margin-top:-20px; } }
 @media(prefers-reduced-motion:reduce) { .service-case-image img { transition:none; } }
+/* Lightweight motion is paused when the section is outside the viewport. */
+.decoration-float { animation: chrome-float 6s ease-in-out infinite alternate; animation-play-state: paused; }
+.about-in-view .decoration-float { animation-play-state: running; }
+.decoration-plane .decoration-float { animation-delay: -2s; animation-duration: 7s; }
+.decoration-laptop .decoration-float { animation-delay: -4s; animation-duration: 8s; }
+.decoration-keyboard .decoration-float { animation-delay: -1s; animation-duration: 7.5s; }
+@keyframes chrome-float { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
+
+/* Four visual explanations, built from simple shapes and typography. */
+.service-graphic { height:255px; margin:12px 12px 0; border-radius:17px; overflow:hidden; position:relative; display:grid; place-items:center; background:#a6c8ed; color:#152b4c; }
+.service-graphic::before { content:''; position:absolute; inset:0; background-image:linear-gradient(#fff3 1px,transparent 1px),linear-gradient(90deg,#fff3 1px,transparent 1px); background-size:28px 28px; opacity:.38; }
+.service-graphic > div { position:relative; transition:transform .65s cubic-bezier(.22,1,.36,1); }
+.service-panel:hover .service-graphic > div { transform:translateY(-5px); }
+.graphic-site,.graphic-system,.shop-window { width:80%; background:#edf5ff; border:1px solid #6c94c4; box-shadow:0 12px 0 #30639c26; }
+.graphic-site { transform:rotate(-4deg); }
+.service-panel:hover .graphic-site { transform:rotate(0) translateY(-5px); }
+.site-toolbar,.shop-nav { height:27px; display:flex; align-items:center; gap:4px; padding:0 10px; border-bottom:1px solid #b5cbe4; }
+.site-toolbar i { width:5px; height:5px; border-radius:50%; background:#7796bb; }
+.site-toolbar span { margin:auto; width:45%; height:7px; background:#d2dfef; }
+.site-layout { height:130px; display:grid; grid-template-columns:1fr 1fr; padding:18px; gap:10px; }
+.site-type b { display:block; font-size:42px; line-height:1; font-weight:500; }
+.site-type i,.shop-info i { display:block; width:90%; height:3px; margin-top:7px; background:#afc5dd; }
+.site-type i:nth-child(3),.shop-info i:nth-child(3) { width:60%; }
+.site-type em { display:block; margin-top:12px; width:45px; height:10px; background:#326cb7; }
+.site-shapes { position:relative; }
+.site-shapes span { position:absolute; width:65px; height:65px; border:1px solid #4b7fbc; border-radius:50%; left:10%; top:20%; }
+.site-shapes span:nth-child(2) { left:30%; background:#659ad3a0; }
+.site-shapes span:nth-child(3) { left:20%; top:33%; background:#d7eaff99; }
+.site-footer { display:flex; gap:6px; padding:0 18px 12px; }
+.site-footer i { height:12px; flex:1; background:#cedef0; }
+.graphic-system { padding:12px; transform:rotate(3deg); }
+.service-panel:hover .graphic-system { transform:rotate(0) translateY(-5px); }
+.system-top,.shop-nav { display:flex; justify-content:space-between; font:600 8px Kanit,sans-serif; letter-spacing:.12em; }
+.system-top span { color:#347cb9; }
+.system-body { display:grid; grid-template-columns:20% 1fr; gap:12px; margin-top:12px; height:145px; }
+.system-side { border-right:1px solid #c8d8e9; }
+.system-side i { display:block; margin:9px 5px 12px 0; width:75%; height:4px; background:#bbcede; }
+.system-main { display:flex; flex-direction:column; gap:12px; }
+.system-cells { display:flex; gap:6px; height:38px; }
+.system-cells span { flex:1; background:#d8e8f7; border:1px solid #bdd5e9; }
+.system-bars { flex:1; display:flex; align-items:end; gap:6px; border-bottom:1px solid #9eb9d5; }
+.system-bars i { flex:1; height:var(--height); background:#4d88c8; transform-origin:bottom; transform:scaleY(.3); transition:transform .8s cubic-bezier(.22,1,.36,1); }
+.has-entered .system-bars i { transform:scaleY(1); }
+.graphic-flow { width:88%; display:flex; justify-content:space-between; gap:8px; }
+.flow-track { position:absolute; left:12%; right:12%; top:50%; height:1px; background:#5789bb; display:flex; justify-content:space-evenly; }
+.flow-track span { width:6px; height:6px; background:#225c9f; border-radius:50%; transform:translateY(-3px); transition:transform .6s; }
+.service-panel:hover .flow-track span { transform:translate(15px,-3px); }
+.flow-item { z-index:1; width:30%; height:94px; background:#ecf5ff; border:1px solid #78a1c9; padding:10px; display:flex; flex-direction:column; justify-content:space-between; }
+.flow-item small { font:500 9px Kanit,sans-serif; color:#6083a9; }
+.flow-item b { font:500 10px Kanit,sans-serif; letter-spacing:.05em; }
+.flow-item i { width:18px; height:2px; background:#367fc7; }
+.graphic-shop { width:85%; }
+.shop-window { width:87%; transform:rotate(-3deg); }
+.shop-body { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px; height:150px; }
+.shop-product { background:#bad6ed; display:grid; place-items:center; position:relative; }
+.shop-product span { width:45px; height:55px; border-radius:40% 40% 15% 15%; background:#5486b9; }
+.shop-product i { position:absolute; width:21px; height:14px; border:2px solid #5486b9; border-bottom:0; border-radius:12px 12px 0 0; top:22px; }
+.shop-info b { font:500 16px/1.05 Kanit,sans-serif; display:block; margin:12px 0; }
+.shop-info em { display:block; margin-top:15px; background:#2866aa; color:white; padding:6px; font:500 7px Kanit,sans-serif; font-style:normal; }
+.shop-ticket { position:absolute; bottom:-8px; right:0; width:70px; padding:8px; background:#fff; border:1px solid #9fbad7; display:flex; flex-direction:column; align-items:center; transform:rotate(7deg); }
+.shop-ticket span,.shop-ticket small { font:500 7px Kanit,sans-serif; letter-spacing:.06em; }
+.shop-ticket b { font-size:24px; color:#3074b3; }
+@media(max-width:767px) { .service-graphic { height:235px; } }
+@media(prefers-reduced-motion:reduce) { .decoration-float { animation:none; } .service-graphic > div,.system-bars i,.flow-track span { transition:none; } .system-bars i { transform:none; } }

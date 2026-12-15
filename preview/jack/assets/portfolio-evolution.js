@@ -86,6 +86,7 @@ function startAboutScene(section) {
   }
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    section.classList.toggle('about-in-view', visible);
     if (visible) schedule();
     else { cancelAnimationFrame(frame); frame = 0; }
   });
@@ -117,7 +118,7 @@ export function renderAbout(React, onContact, asset, renderButton, ArrowIcon, Ph
   return h('section', { ref: root, id: 'about', className: 'about-section about-editorial', 'aria-labelledby': 'about-heading' },
     ...objects.map(([name, file, width, height]) =>
       h('div', { key: name, className: `decoration decoration-${name}`, 'aria-hidden': true, 'data-enter': true },
-        h('img', { src: asset(`about-chrome/${file}`), alt: '', width, height, loading: 'lazy', decoding: 'async' }))),
+        h('div', { className: 'decoration-float' }, h('img', { src: asset(`about-chrome/${file}`), alt: '', width, height, loading: 'lazy', decoding: 'async' })))),
     h('div', { className: 'about-content' },
       h('h2', { id: 'about-heading', className: 'hero-heading section-heading' }, 'Chi sono'),
       h('p', { className: 'about-introduction' }, 'Piacere, Sebastian.'),

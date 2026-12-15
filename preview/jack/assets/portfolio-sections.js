@@ -1,6 +1,34 @@
 // Editable section renderers for the exported React preview. The existing
 // runtime, service copy and process data are passed in by the entry bundle.
 import { observeEntrances } from './portfolio-evolution.js?v=personal';
+function serviceGraphic(h, index) {
+  const tile = (className, children) => h('div', { className }, children);
+  const visuals = [
+    () => tile('graphic-site', [
+      tile('site-toolbar', [h('i'), h('i'), h('i'), h('span')]),
+      tile('site-layout', [tile('site-type', [h('b', null, 'Aa'), h('i'), h('i'), h('em')]), tile('site-shapes', [h('span'), h('span'), h('span')])]),
+      tile('site-footer', [h('i'), h('i'), h('i')]),
+    ]),
+    () => tile('graphic-system', [
+      tile('system-top', [h('b', null, 'PANORAMICA'), h('span', null, '●  ONLINE')]),
+      tile('system-body', [tile('system-side', [h('i'), h('i'), h('i'), h('i')]),
+        tile('system-main', [tile('system-cells', [h('span'), h('span'), h('span')]),
+          tile('system-bars', [35, 54, 44, 75, 58, 88, 70, 100].map((height, i) => h('i', { key: i, style: { '--height': height + '%' } })))] )]),
+    ]),
+    () => tile('graphic-flow', [
+      tile('flow-track', [h('span'), h('span'), h('span')]),
+      ...[['01', 'FORM'], ['02', 'DATI'], ['03', 'AZIONE']].map(([number, label]) =>
+        tile('flow-item', [h('small', null, number), h('b', null, label), h('i')])) ,
+    ]),
+    () => tile('graphic-shop', [
+      tile('shop-window', [tile('shop-nav', [h('b', null, 'STORE'), h('span', null, '◦  ◦  ◦')]),
+        tile('shop-body', [tile('shop-product', [h('span'), h('i')]), tile('shop-info', [h('b', null, 'Oggetti', h('br'), 'da scoprire.'), h('i'), h('i'), h('em', null, 'AGGIUNGI +')])])]),
+      tile('shop-ticket', [h('span', null, 'ORDINE'), h('b', null, '✓'), h('small', null, 'CONFERMATO')]),
+    ]),
+  ];
+  return h('div', { className: 'service-graphic graphic-' + index, 'aria-hidden': true }, visuals[index]());
+}
+
 export function renderServices(React, services, projects) {
   const h = React.createElement;
   const root = React.useRef(null);
@@ -12,7 +40,7 @@ export function renderServices(React, services, projects) {
     h('div', { className: 'service-panel-grid' }, ...services.map((service, index) =>
       h('div', { key: service.name },
         h('article', { className: 'service-panel', 'data-enter': true },
-          h('a', { className: 'service-case-image', href: '/preview/jack/progetti/' + ['vidi-creative-studios','linea-video','rush-ai','henneha'][index] + '/', 'aria-label': 'Scopri il progetto ' + ['ViDi Creative Studios','Linea Video','Rush AI','Henneha'][index] }, h('img', { src: '/preview/jack/images/' + projects.find(p => p.slug === ['vidi-creative-studios','linea-video','rush-ai','henneha'][index]).image, alt: '', loading: 'lazy' })),
+          serviceGraphic(h, index),
           h('div', { className: 'service-panel-copy' },
             h('h3', null, service.name),
             h('p', { className: 'service-panel-description' }, service.description),
