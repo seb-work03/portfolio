@@ -606,13 +606,13 @@ form small a { text-decoration:underline }
 .tools p { max-width:100%; min-height:3.2em; font-size:1.02rem; margin:0 auto; text-wrap:balance }
 .tools strong { color:#0756ce; margin-right:6px }
 @media (max-width:760px) {
-  .method .duo { grid-template-columns:1fr; gap:8px; margin-top:10px }
+  .method .duo { grid-template-columns:1fr; gap:12px; margin-top:30px }
   .pin { padding-block:79px 26px }
   .method h2 { font-size:clamp(1.95rem,7.8vw,3rem) }
   .steps .call { margin-top:14px }
   .steps p { font-size:.94rem; line-height:1.45 }
   .blueprint { min-height:clamp(162px,26svh,260px) }
-  .stack { width:min(43%,19svh) }
+  .stack { width:min(42%,16svh,160px) }
   .steps details { padding-block:12px }
   .steps { min-height:0 }
   .steps summary { gap:8px; line-height:1.25 }
