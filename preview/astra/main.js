@@ -29,50 +29,41 @@ for (let i = 0; i < pixels.data.length; i += 4) {
 brush.putImageData(pixels, 0, 0);
 document.body.style.setProperty('--noise', 'url(' + grain.toDataURL() + ')');
 
-// Draw once at each size. The compositor moves the finished field.
-const wave = $('.stage canvas');
-const echo = $('.echo');
+// Draw each seamless tile only on resize. Translate the two layers independently.
+const stage = $('.stage');
 function drawField() {
-  const width = wave.clientWidth;
-  const height = wave.clientHeight;
-  const scale = Math.min(2, devicePixelRatio);
-  echo.width = wave.width = width * scale;
-  echo.height = wave.height = height * scale;
-  const ctx = wave.getContext('2d');
-  ctx.scale(scale, scale);
-  const back = echo.getContext('2d');
-  back.scale(scale, scale);
-  for (let row = 0; row < 64; row++) {
-    const depth = row / 63;
-    ctx.fillStyle = depth < .37 ? '#9fdcff' : '#419bff';
-    for (let x = -10; x < width + 10; x += 5.5) {
-      const t = x / width;
-      const y = .44 + depth * .43 + .12 * Math.sin(t * 11 + depth * 4.7 - 1.1)
-        + .08 * Math.cos(t * 17 - depth * 4.2 + 1.7);
-      ctx.globalAlpha = (.18 + .63 * Math.pow(1 - depth, 2)) * (.68 + .32 * Math.sin(t * 18 + depth * 4));
-      const size = 1.65 - depth * .5;
-      ctx.fillRect(x, y * height, size, size);
-      if (row % 2 === 0) {
-        back.fillStyle = '#52abff';
-        back.globalAlpha = .52 * (1 - depth);
-        back.fillRect(x, (.45 + depth * .4 + .16 * Math.cos(t * 9 + depth * 2)) * height, 1.6, 1.6);
+  const width = Math.max(720, stage.clientWidth);
+  const height = stage.clientHeight * 1.25;
+  const scale = Math.min(1.5, devicePixelRatio, 2200 / width);
+  stage.querySelectorAll('canvas').forEach((canvas, layer) => {
+    canvas.width = 2 * Math.round(width * scale);
+    canvas.height = height * scale;
+    const ctx = canvas.getContext('2d');
+    const period = canvas.width / 2;
+    const columns = Math.round(width / 6);
+    for (let row = 0; row < 48; row++) {
+      const t = row / 48;
+      ctx.fillStyle = layer ? '#60baff' : t < .3 ? '#a7dcff' : '#438aff';
+      for (let col = 0; col < columns; col++) {
+        const angle = 2 * Math.PI * col / columns;
+        const y = .4 + t * .38 + .13 * Math.sin(2 * angle + 4 * t + layer * 3)
+          + .07 * Math.cos(3 * angle - 3 * t + layer);
+        ctx.globalAlpha = (layer ? .32 : .8) * (1 - t) * (.8 + .2 * Math.cos(3 * angle + t));
+        const size = (1.7 - .5 * t) * scale;
+        ctx.fillRect(col * period / columns, y * canvas.height, size, size);
       }
     }
-  }
-  ctx.fillStyle = '#d7eaff';
-  for (let n = 0; n < width * .62; n++) {
-    ctx.globalAlpha = Math.random() * .52;
-    const size = Math.random() * 1.6;
-    ctx.fillRect(Math.random() * width, Math.random() * height, size, size);
-  }
+    ctx.globalAlpha = 1;
+    ctx.drawImage(canvas, 0, 0, period, canvas.height, period, 0, period, canvas.height);
+  });
 }
-new ResizeObserver(drawField).observe(wave);
+new ResizeObserver(drawField).observe(stage);
 
-// Cycle the examples on the same timeline as the light travelling across the hero.
 const examples = [
-  [['copy', 'Foto di una fattura', 'Rush AI · Ristorante'], ['box', 'Margine per piatto', 'Costi aggiornati']],
-  [['bag', 'Un libro per Tokyo', 'Panozzo Editore'], ['box', 'Spedizione calcolata', 'Peso e destinazione']],
-  [['copy', 'Una VHS da convertire', 'Linea Video'], ['bolt', 'Servizio in fattura', 'Codice lavorazione']]
+  [['bag', 'Ultima taglia M', 'Venduta in negozio'], ['box', 'Taglia esaurita', 'Shop online']],
+  [['mail', 'Tavolo per 6', 'Venerdì · 20:30'], ['check', 'Posti riservati', 'Conferma inviata']],
+  [['box', 'Pacco ritirato', 'Dal corriere'], ['mail', 'Link di tracking', 'Inviato al cliente']],
+  [['copy', 'Fattura in PDF', 'Nuova email'], ['bolt', 'Importo e scadenza', 'Pronti da verificare']]
 ];
 let example = 0;
 const events = document.querySelectorAll('.event');
@@ -87,42 +78,36 @@ $('.order').addEventListener('animationiteration', event => {
   });
 });
 
-const loop = $('.logos').cloneNode(true);
-loop.setAttribute('aria-hidden', true);
-$('.track').append(loop);
-const pauses = document.querySelectorAll('.pause');
-function pauseMotion(paused) {
-  document.body.classList.toggle('paused', paused);
-  pauses.forEach(button => {
-    button.setAttribute('aria-pressed', paused);
-    button.setAttribute('aria-label', paused ? 'Riprendi le animazioni' : 'Metti in pausa le animazioni');
-  });
-}
-pauses.forEach(button => button.onclick = () => pauseMotion(!document.body.classList.contains('paused')));
-
-const hero = $('.hero');
-hero.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || reduced.matches || document.body.classList.contains('paused')) return;
-  echo.style.translate = (event.clientX / innerWidth - .5) * 55 + 'px ' + (event.clientY / innerHeight - .5) * 45 + 'px';
-});
 const header = $('header');
 // Highlight the section that crosses a single reading line below the header.
 const navLinks = Array.from(document.querySelectorAll('#nav a'));
+const nav = $('#nav');
+function placeMarker() {
+  const link = nav.querySelector('[aria-current]');
+  if (!link) return;
+  nav.style.setProperty('--start', link.offsetLeft + 'px');
+  nav.style.setProperty('--size', link.offsetWidth + 'px');
+}
+new ResizeObserver(placeMarker).observe(nav);
+document.fonts.ready.then(placeMarker);
 let navObserver;
 function observeSections() {
   navObserver?.disconnect();
   const line = Math.round(innerHeight * .28);
+  const sections = [...navLinks.map(link => $(link.hash)), $('.time')];
   navObserver = new IntersectionObserver(() => {
-    const current = navLinks.find(link => {
-      const bounds = $(link.hash).getBoundingClientRect();
+    const section = sections.find(item => {
+      const bounds = item.getBoundingClientRect();
       return bounds.top <= line && line < bounds.bottom;
     });
+    const current = section && navLinks.find(link => link.hash === '#' + (section.id || 'servizi'));
     for (const link of navLinks) {
       if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
+    placeMarker();
   }, { rootMargin: `-${line}px 0px -${innerHeight - line - 1}px 0px` });
-  navLinks.forEach(link => navObserver.observe($(link.hash)));
+  sections.forEach(section => navObserver.observe(section));
 }
 observeSections();
 addEventListener('resize', observeSections);
@@ -234,102 +219,96 @@ deck.addEventListener('pointerup', event => {
   setTimeout(() => deck.removeEventListener('click', suppress, true), 350);
 });
 
-// All four examples use local demonstration data.
-const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì'];
-const times = ['09:00', '15:30', '10:15', '16:00', '11:30'];
-const dates = document.querySelectorAll('.dates button');
-function book(index) {
-  dates.forEach((day, i) => day.setAttribute('aria-pressed', i === index));
-  $('#visit').textContent = days[index] + ' ' + (index + 11) + ' · ' + times[index];
-  $('.calendar-tab span').textContent = days[index].slice(0, 3).toUpperCase();
-  $('.calendar-tab b').textContent = index + 11;
-  $('.booking .toast span').textContent = 'Visita confermata · ' + times[index];
-  replay($('.booking .toast'));
-}
-dates.forEach((button, index) => {
-  button.onclick = () => {
-    $('.booking').classList.add('manual');
-    book(index);
-  };
-});
-let currentDay = 1;
-$('.calendar-tab').addEventListener('animationiteration', () => {
-  currentDay = (currentDay + 1) % dates.length;
-  book(currentDay);
-});
-
+// The service examples use only local sample data.
 function replay(node) {
-  if (!reduced.matches && !document.body.classList.contains('paused')) node.animate([
-    { transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }
-  ], { duration: 380, easing: 'ease-out' });
+  if (!reduced.matches) node.animate([
+    { transform: 'translateY(7px)', opacity: .4 }, { transform: 'none', opacity: 1 }
+  ], { duration: 360, easing: 'ease-out' });
 }
-const [minus, plus] = document.querySelectorAll('.qty button');
-function quantity(value) {
-  $('.qty output').value = value;
-  minus.disabled = value === 1;
-  plus.disabled = value === 12;
-  $('.stock-meter').style.setProperty('--remaining', (12 - value) / 12);
-  $('.total strong').textContent = 49 * value + ' €';
-  $('#inventory').textContent = 12 - value + (value === 11 ? ' disponibile' : ' disponibili') + ' in magazzino';
+function bindChoice(selector, change) {
+  const options = document.querySelectorAll(selector);
+  options.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      options.forEach(item => item.setAttribute('aria-pressed', item === button));
+      change(button, index);
+    });
+  });
 }
-quantity(1);
-minus.onclick = () => quantity(Number($('.qty output').value) - 1);
-plus.onclick = () => quantity(Number($('.qty output').value) + 1);
 
-// The diagram loops until the visitor starts a request manually.
-const flow = $('.flow');
-const flowStates = document.querySelectorAll('.split small');
-let flowTimer;
-$('.trigger').onclick = () => {
-  clearTimeout(flowTimer);
-  flow.classList.add('manual');
-  flow.classList.remove('sent');
-  flowStates[0].textContent = 'Creazione…';
-  flowStates[1].textContent = 'In coda…';
-  $('.flow [role=status]').textContent = 'Simulazione in corso';
-  const instant = reduced.matches || document.body.classList.contains('paused');
-  flowTimer = setTimeout(() => {
-    flow.classList.add('sent');
-    flowStates[0].textContent = 'Attività creata';
-    flowStates[1].textContent = 'Email inviata';
-    $('.flow [role=status]').textContent = 'Attività creata e conferma inviata';
-  }, instant ? 0 : 500);
+const buy = $('.buy');
+bindChoice('.colors button', button => {
+  $('.store').classList.add('manual');
+  $('.headphones').style.color = button.style.getPropertyValue('--swatch');
+  $('#finish').textContent = button.getAttribute('aria-label');
+  buy.textContent = 'Aggiungi +';
+  buy.setAttribute('aria-label', 'Simula aggiunta al carrello');
+  replay($('.headphones svg'));
+});
+buy.onclick = () => {
+  $('.store').classList.add('manual');
+  const added = buy.textContent === 'Aggiungi +';
+  buy.textContent = added ? 'Nel carrello ✓' : 'Aggiungi +';
+  buy.setAttribute('aria-label', added ? 'Rimuovi dal carrello di esempio' : 'Simula aggiunta al carrello');
+  replay(buy);
 };
-const periods = document.querySelectorAll('.chart-head button');
-const sample = [[4, 8, 6, 12, 9, 15, 11], [58, 76, 64, 82]];
-function showOrders(index) {
-  periods.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-  const values = sample[index];
-  $('#sum').textContent = values.reduce((total, count) => total + count, 0);
-  $('#point').textContent = index ? 'Nel mese' : 'Nella settimana';
-  $('.bars').replaceChildren(...values.map((value, i) => {
-    const bar = document.createElement('button');
-    bar.style.setProperty('--level', value / Math.max(...values));
-    bar.style.animationDelay = i * 55 + 'ms';
-    bar.textContent = index ? 'Sett. ' + (i + 1) : 'LMMGVSD'[i];
-    const label = (index ? 'Settimana ' + (i + 1) : days[i] || ['Sabato','Domenica'][i-5]) + ' · ' + value + ' ordini';
-    bar.setAttribute('aria-label', label);
-    const highlight = () => {
-      $('#point').textContent = label;
-      for (const other of $('.bars').children) other.classList.toggle('highlight', other === bar);
-    };
-    bar.onpointerenter = bar.onfocus = bar.onclick = highlight;
-    return bar;
-  }));
+bindChoice('.switch button', (_, index) => {
+  const actions = document.querySelectorAll('.routes span');
+  actions[0].textContent = index ? 'Prepara il riordino' : 'Riserva 2 pezzi';
+  actions[1].textContent = index ? 'Avvisa dell’attesa' : 'Conferma la spedizione';
+  $('.flow').classList.toggle('missing', !!index);
+  replay($('.routes'));
+});
+const ask = $('.assistant button');
+ask.onclick = () => {
+  const open = $('#hint').hidden;
+  $('#hint').hidden = !open;
+  ask.setAttribute('aria-expanded', open);
+  ask.querySelector('span').textContent = open ? 'Suggerimento AI · Esempio' : 'Chiedi all’AI come sbloccarlo';
+  if (open) replay($('#hint'));
+};
+
+const steps = [...document.querySelectorAll('.steps details')];
+function highlightLayer() {
+  const active = steps.findIndex(step => step.open);
+  document.querySelectorAll('.layer').forEach((layer, i) => layer.classList.toggle('selected', i === active));
 }
-showOrders(0);
-periods.forEach((button, i) => { button.onclick = () => showOrders(i); });
+steps.forEach(step => step.addEventListener('toggle', () => {
+  if (step.open) steps.forEach(other => { if (other !== step) other.open = false; });
+  highlightLayer();
+}));
+highlightLayer();
+
+const uses = [
+  'Organizzo le conversazioni con chi chiede informazioni prima di acquistare.',
+  'Porto le campagne verso pagine pensate per le singole offerte.',
+  'Intercetto chi sta già cercando un prodotto o un servizio.',
+  'Preparo email di conferma e promemoria dopo una richiesta.',
+  'Gestisco varianti, pagamenti e disponibilità del catalogo.',
+  'Creo pagine che il tuo team può aggiornare da solo.',
+  'Tengo insieme scadenze, attività e revisioni del progetto.',
+  'Preparo modelli grafici che puoi riutilizzare in autonomia.',
+  'Provo come estrarre i campi utili da documenti e richieste.',
+  'Esamino il codice e preparo casi di prova per le integrazioni.'
+];
+bindChoice('.dock button', (button, index) => {
+  $('.tools strong').textContent = button.getAttribute('aria-label');
+  $('.tools p span').textContent = uses[index];
+  replay($('.tools p'));
+});
 
 const repeats = $('#repeats');
 const minutes = $('#minutes');
 const workdays = $('#days');
 const task = $('#task');
 const scenarios = [
-  ['Ordini Shopify', 'Ordini al giorno', 'Minuti per ordine', $('#scenario').textContent],
-  ['Fatture fornitori', 'Fatture al giorno', 'Minuti per fattura', 'Apri il PDF, cerchi i codici articolo, riporti quantità e prezzi nel gestionale e controlli il totale. Quante volte lo fai?'],
-  ['Preventivi nel CRM', 'Preventivi al giorno', 'Minuti per preventivo', 'Apri la richiesta, copi i dati del cliente, assegni un commerciale e imposti il promemoria. Quanti minuti ti servono per un preventivo?']
+  ['Inventario', 'Articoli per inventario', 'Minuti per articolo', $('#scenario').textContent, 60, 2, 4],
+  ['Prenotazioni', 'Prenotazioni al giorno', 'Minuti per prenotazione', 'Rispondi al telefono, controlli i posti liberi, segni nome e orario e mandi la conferma. Quante prenotazioni prendi in un giorno?', 12, 3, 24],
+  ['Ordini clienti', 'Ordini al giorno', 'Minuti per ordine', 'Il corriere ritira i pacchi. Aggiorni lo stato di ogni ordine e mandi il codice per seguire la spedizione. Quanto ci metti?', 15, 2, 20],
+  ['Preventivi', 'Preventivi al giorno', 'Minuti per preventivo', 'Riprendi il listino, calcoli lo sconto, prepari il PDF e lo invii al cliente. Quanti preventivi prepari al giorno?', 3, 20, 20],
+  ['Fatture', 'Fatture al giorno', 'Minuti per fattura', 'Apri ogni fattura e riporti fornitore, imponibile, IVA e data di scadenza nello scadenzario. Quanto tempo ti prende?', 8, 4, 20]
 ];
 function updateTime() {
+  scenarios[task.selectedIndex].splice(4, 3, repeats.value, minutes.value, workdays.value);
   const daily = repeats.value * minutes.value;
   for (const input of [repeats, minutes, workdays]) {
     input.previousElementSibling.querySelector('output').value = input.value;
@@ -346,7 +325,15 @@ function updateTime() {
 }
 [repeats, minutes, workdays].forEach(input => input.oninput = updateTime);
 task.onchange = () => {
-  const [name, units, duration, scenario] = scenarios[task.selectedIndex];
+  const [name, units, duration, scenario, count, time, frequency] = scenarios[task.selectedIndex];
+  const inventory = task.selectedIndex === 0;
+  $('#frequency').textContent = inventory ? 'Inventari al mese' : 'Giorni di lavoro al mese';
+  $('#count-label').textContent = inventory ? 'Inventari al mese' : 'Giorni di lavoro';
+  repeats.max = inventory ? 250 : 60;
+  repeats.value = count;
+  minutes.value = time;
+  workdays.value = frequency;
+  updateTime();
   $('#line-item').textContent = name;
   $('#units').textContent = units;
   $('#duration').textContent = duration;
@@ -354,13 +341,13 @@ task.onchange = () => {
   replay($('.ticket'));
 };
 task.onchange();
-updateTime();
 $('#discuss').onclick = () => {
   const message = $('#message');
   if (!message.value.trim() || message.value === message.dataset.suggestion) {
     message.value = task.value + ' ci richiede circa ' + $('.receipt-total').textContent +
-      ' al mese (' + repeats.value + ' al giorno × ' + minutes.value + ' min × ' + workdays.value +
-      ' giorni). Vorrei capire come automatizzare questo passaggio.\n';
+      ' al mese (' + repeats.value + ' ' + $('#units').textContent.toLowerCase() + ' × ' + minutes.value +
+      ' min × ' + workdays.value + (task.selectedIndex ? ' giorni' : ' inventari') +
+      '). Vorrei capire come semplificare questo passaggio.\n';
     message.dataset.suggestion = message.value;
   }
 };
