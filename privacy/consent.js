@@ -73,18 +73,59 @@
   panel.hidden = true;
   panel.setAttribute('aria-labelledby','sm-title');
   panel.innerHTML = `
-    <div><strong id="sm-title">Cookie e statistiche.</strong>
-    <p>Di base uso solo funzioni tecniche. Se accetti, Google Analytics usa cookie per misurare le visite. Puoi cambiare idea dal footer. <a href="/privacy/#cookie">Dettagli</a></p>
-    <p id="sm-state" role="status"></p></div>
+    <div class="sm-copy">
+      <svg class="sm-cookie" aria-hidden="true" viewBox="0 0 52 52" fill="none">
+        <defs>
+          <linearGradient id="sm-glaze" x1="0" x2=".7" y1="0" y2="1">
+            <stop stop-color="#b6e4ff"/><stop offset=".45" stop-color="#529fff"/><stop offset="1" stop-color="#1055e4"/>
+          </linearGradient>
+        </defs>
+        <path d="M27 5A21 21 0 1 0 47 26c-5 1-9-2-10-6-6 0-11-6-10-15Z" fill="url(#sm-glaze)" stroke="#bce3ff" stroke-width="1.5"/>
+        <path d="M16 19h.1M15 32h.1M27 26h.1M31 38h.1" stroke="#0a2357" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36 8h.1M45 15h.1" stroke="#8ac4ff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <strong id="sm-title">Cookie e privacy</strong>
+        <p>Uso cookie tecnici per far funzionare il sito. Se accetti, Google Analytics mi aiuta a capire quali pagine sono più utili. <a href="/privacy/#cookie">Cookie policy</a></p>
+        <p id="sm-state" role="status"></p>
+      </div>
+    </div>
+    <div id="sm-options" hidden>
+      <div class="sm-row">
+        <div><strong>Necessari</strong><p>Ricordano la tua scelta per sei mesi.</p></div>
+        <span>Sempre attivi</span>
+      </div>
+      <label class="sm-row">
+        <span><strong>Statistiche</strong><span>Google Analytics misura visite e interazioni con cookie della durata di 180 giorni.</span></span>
+        <input type="checkbox" role="switch" aria-label="Statistiche con Google Analytics">
+      </label>
+    </div>
     <div class="sm-actions">
+      <button type="button" class="sm-custom" aria-expanded="false" aria-controls="sm-options"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg>Personalizza</button>
       <button type="button" data-choice="no">Rifiuta</button>
-      <button type="button" data-choice="yes">Accetta</button>
+      <button type="button" data-choice="yes">Accetta tutti</button>
+      <button type="button" class="sm-save" hidden>Salva preferenze</button>
     </div>
     <button type="button" class="sm-close" aria-label="Chiudi senza accettare">×</button>`;
   document.body.prepend(panel);
   const close = panel.querySelector('.sm-close');
   const status = panel.querySelector('#sm-state');
   const decline = panel.querySelector('[data-choice=no]');
+
+  const customize = panel.querySelector('.sm-custom');
+  const options = panel.querySelector('#sm-options');
+  const analytics = options.querySelector('input');
+  const confirm = panel.querySelector('.sm-save');
+  const accept = panel.querySelector('[data-choice=yes]');
+
+  function personalize(open) {
+    panel.classList.toggle('editing', open);
+    options.hidden = confirm.hidden = !open;
+    customize.hidden = accept.hidden = open;
+    customize.setAttribute('aria-expanded', String(open));
+    analytics.checked = choice?.analytics === true;
+    if (open) analytics.focus({preventScroll:true});
+  }
 
   function sync() {
     choice = read();
@@ -103,6 +144,7 @@
     decline.textContent = allowed ? 'Revoca' : 'Rifiuta';
     close.setAttribute('aria-label', choice ? 'Chiudi senza modifiche' : 'Chiudi senza accettare');
     panel.hidden = !!choice || !measure;
+    personalize(false);
   }
 
   function hide() {
@@ -130,16 +172,18 @@
     else save(false);
   }
 
+  customize.addEventListener('click', () => personalize(true));
+  confirm.addEventListener('click', () => save(analytics.checked));
   close.addEventListener('click', dismiss);
   decline.addEventListener('click', () => save(false));
-  panel.querySelector('[data-choice=yes]').addEventListener('click', () => save(true));
+  accept.addEventListener('click', () => save(true));
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-cookie-settings]');
     if (!trigger) return;
     event.preventDefault();
     opener = trigger;
     panel.hidden = false;
-    decline.focus({preventScroll:true});
+    personalize(true);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) dismiss();

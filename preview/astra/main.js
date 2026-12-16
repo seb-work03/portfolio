@@ -60,7 +60,7 @@ function drawField() {
 new ResizeObserver(drawField).observe(stage);
 
 const examples = [
-  [['bag', 'Nuovo prodotto', 'Foto e specifiche'], ['bolt', 'Bozza con AI', 'Titolo e descrizione']],
+  [['bag', 'Nuovo prodotto', 'Foto e specifiche'], ['robot', 'Bozza con AI', 'Titolo e descrizione']],
   [['copy', 'Lavorazione finita', 'Codice scansionato'], ['check', 'Attività registrata', 'Riepilogo pronto']],
   [['mail', 'Fattura ricevuta', 'Prezzi aggiornati'], ['box', 'Costo per piatto', 'Margine ricalcolato']],
   [['box', 'Libri nel carrello', 'Peso e destinazione'], ['check', 'Costo di spedizione', 'Calcolato al volo']]
@@ -367,19 +367,66 @@ const duplicate = dock.cloneNode(true);
 duplicate.setAttribute('aria-hidden', 'true');
 duplicate.querySelectorAll('button').forEach(button => button.tabIndex = -1);
 $('.rail').append(duplicate);
-function selectTool(button) {
-  const index = Array.from(button.parentElement.children).indexOf(button);
-  document.querySelectorAll('.dock button').forEach(item =>
-    item.setAttribute('aria-pressed', item.getAttribute('aria-label') === button.getAttribute('aria-label')));
-  $('.tools strong').textContent = button.getAttribute('aria-label');
+const band = $('.tool-band');
+const toolButtons = [...band.querySelectorAll('button')];
+let shownTool = -1;
+let previewTimer;
+let centreObserver;
+function selectTool(index) {
+  if (index === shownTool) return;
+  shownTool = index;
+  toolButtons.forEach((item, i) => item.setAttribute('aria-pressed', i % uses.length === index));
+  $('.tools strong').textContent = toolButtons[index].getAttribute('aria-label');
   $('.tools p span').textContent = uses[index];
   replay($('.tools p'));
 }
-document.querySelectorAll('.dock button').forEach(button => {
-  button.onclick = () => selectTool(button);
-  button.onfocus = () => selectTool(button);
-  button.onpointerenter = event => { if (event.pointerType === 'mouse') selectTool(button); };
+
+function followTools() {
+  if (previewTimer || band.matches(':has(:focus-visible)') ||
+      (matchMedia('(hover:hover)').matches && band.matches(':hover'))) return;
+  const row = dock.getBoundingClientRect();
+  const box = band.getBoundingClientRect();
+  if (!row.width) return;
+  const slot = Math.floor((box.left + box.width / 2 - row.left) / (row.width / uses.length));
+  selectTool(((slot % uses.length) + uses.length) % uses.length);
+}
+
+// Observe crossings of a two-pixel strip instead of polling the animated row.
+new ResizeObserver(([entry]) => {
+  centreObserver?.disconnect();
+  const edge = Math.max(0, entry.contentRect.width / 2 - 1);
+  centreObserver = new IntersectionObserver(followTools, {
+    root:band, rootMargin:'0px -' + edge + 'px'
+  });
+  toolButtons.forEach(button => centreObserver.observe(button));
+  followTools();
+}).observe(band);
+new IntersectionObserver(([entry]) => {
+  band.classList.toggle('visible', entry.isIntersecting);
+  if (entry.isIntersecting) followTools();
+}).observe(band);
+toolButtons.forEach((button, i) => {
+  const index = i % uses.length;
+  button.onfocus = () => selectTool(index);
+  button.onpointerenter = event => {
+    if (event.pointerType === 'mouse') selectTool(index);
+  };
+  button.onclick = () => {
+    selectTool(index);
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => {
+      previewTimer = null;
+      followTools();
+    }, 1800);
+  };
 });
+band.onpointerleave = event => {
+  if (event.pointerType !== 'mouse') return;
+  clearTimeout(previewTimer);
+  previewTimer = null;
+  requestAnimationFrame(followTools);
+};
+band.onfocusout = () => requestAnimationFrame(followTools);
 
 const repeats = $('#repeats');
 const minutes = $('#minutes');
