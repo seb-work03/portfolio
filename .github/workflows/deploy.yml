@@ -23,14 +23,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Inject Brevo API key
-        run: sed -i "s|__BREVO_API_KEY__|${{ secrets.BREVO_API_KEY }}|g" index.html
+      - name: Package public pages and assets
+        run: |
+          mkdir -p _site/project
+          cp -R 404.html CNAME favicon* fonts index.html preview privacy robots.txt sitemap.xml _site/
+          cp -R project/assets _site/project/
+          # Jack has old generated entry points. Publish only those referenced by its pages.
+          for bundle in _site/preview/jack/assets/index-*.js; do
+            if ! grep -rFq --include='*.html' "$(basename "$bundle")" _site/preview/jack; then
+              rm -- "$bundle"
+            fi
+          done
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,34 @@
+#sm-consent[hidden] { display:none }
+#sm-consent {
+  box-sizing:border-box; position:fixed; z-index:2147483646; inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;
+  display:flex; align-items:center; gap:20px; margin:auto; width:min(940px,calc(100% - 24px));
+  max-height:calc(100dvh - 24px); overflow:auto; padding:15px 48px 15px 21px;
+  color:#fff; background:linear-gradient(112deg,#152237,#0c1019 62%); border:1px solid #536888;
+  border-radius:22px; box-shadow:inset 0 1px #ffffff18,0 8px 36px #0005;
+  font:400 14px/1.42 Inter,Arial,sans-serif; text-align:left; letter-spacing:-.018em;
+}
+#sm-consent p { font:inherit; margin:3px 0 0; color:#fff; max-width:none }
+#sm-consent strong { font:650 16px/1.2 Inter,Arial,sans-serif; letter-spacing:-.035em }
+#sm-consent a { color:#b6dbff; text-decoration:underline; text-underline-offset:2px }
+#sm-consent .sm-actions { display:flex; gap:8px; margin-left:auto }
+#sm-consent button {
+  appearance:none; cursor:pointer; font:600 14px/1.2 Inter,Arial,sans-serif;
+  background:linear-gradient(#293d5d,#172740); border:1px solid #687fa2;
+  color:#fff; min-width:98px; min-height:42px; border-radius:40px; padding:9px 16px;
+}
+#sm-consent .sm-close { position:absolute; top:6px; right:6px; min-width:36px; min-height:36px; padding:0; font-size:22px; font-weight:400; border:none; background:none }
+#sm-consent button:hover { background:#125ad4 }
+#sm-consent :focus-visible { outline:3px solid #99ceff; outline-offset:2px }
+#sm-consent #sm-state:empty { display:none }
+#sm-consent #sm-state { color:#c7e4ff; font-size:13px }
+@media (min-width:761px) and (min-height:421px) {
+  #sm-consent { padding-block:11px }
+  #sm-consent strong { font-size:14px; margin-right:4px }
+  #sm-consent p:first-of-type { display:inline }
+}
+@media (max-width:760px),(max-height:420px) {
+  #sm-consent { display:block; padding:15px 16px; font-size:13px }
+  #sm-consent strong { display:block; padding-right:32px }
+  #sm-consent .sm-actions { margin-top:12px }
+  #sm-consent button { flex:1; min-width:0 }
+}
