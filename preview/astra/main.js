@@ -60,10 +60,11 @@ function drawField() {
 new ResizeObserver(drawField).observe(stage);
 
 const examples = [
-  [['bag', 'Nuovo prodotto', 'Foto e specifiche'], ['robot', 'Bozza con AI', 'Titolo e descrizione']],
+  [['bag', 'Nuovo prodotto', 'Foto e specifiche'], ['robot', 'Bozza con AI', 'Titolo, descrizione, attributi e contenuti']],
+  [['mail', 'Campagna Ads', 'Nuova richiesta'], ['check', 'Contatto nel gestionale', 'Follow-up programmato']],
   [['copy', 'Lavorazione finita', 'Codice scansionato'], ['check', 'Attività registrata', 'Riepilogo pronto']],
   [['mail', 'Fattura ricevuta', 'Prezzi aggiornati'], ['box', 'Costo per piatto', 'Margine ricalcolato']],
-  [['box', 'Libri nel carrello', 'Peso e destinazione'], ['check', 'Costo di spedizione', 'Calcolato al volo']]
+  [['box', 'Libri nel carrello', 'Peso e destinazione'], ['check', 'Spedizione', 'Tariffa applicata']]
 ];
 let example = 0;
 const events = document.querySelectorAll('.event');
@@ -350,19 +351,8 @@ new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) requestAnimationFrame(followScroll);
 }).observe(method);
 
-const uses = [
-  'Organizzo le conversazioni con chi chiede informazioni prima di acquistare.',
-  'Porto le campagne verso pagine pensate per le singole offerte.',
-  'Intercetto chi sta già cercando un prodotto o un servizio.',
-  'Preparo email di conferma e promemoria dopo una richiesta.',
-  'Gestisco varianti, pagamenti e disponibilità del catalogo.',
-  'Creo pagine che il tuo team può aggiornare da solo.',
-  'Tengo insieme scadenze, attività e revisioni del progetto.',
-  'Preparo modelli grafici che puoi riutilizzare in autonomia.',
-  'Provo come estrarre i campi utili da documenti e richieste.',
-  'Esamino il codice e preparo casi di prova per le integrazioni.'
-];
 const dock = $('.dock');
+const uses = [...dock.children].map(button => button.dataset.description);
 const duplicate = dock.cloneNode(true);
 duplicate.setAttribute('aria-hidden', 'true');
 duplicate.querySelectorAll('button').forEach(button => button.tabIndex = -1);

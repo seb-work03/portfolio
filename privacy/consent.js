@@ -86,7 +86,7 @@
       </svg>
       <div>
         <strong id="sm-title">Cookie e privacy</strong>
-        <p>Uso cookie tecnici per far funzionare il sito. Se accetti, Google Analytics mi aiuta a capire quali pagine sono più utili. <a href="/privacy/#cookie">Cookie policy</a></p>
+        <p>Il sito utilizza cookie tecnici e, con il tuo consenso, Google Analytics per misurare le visite. Puoi revocare il consenso in ogni momento. <a href="/privacy/#cookie">Cookie policy</a></p>
         <p id="sm-state" role="status"></p>
       </div>
     </div>
@@ -101,9 +101,9 @@
       </label>
     </div>
     <div class="sm-actions">
-      <button type="button" class="sm-custom" aria-expanded="false" aria-controls="sm-options"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg>Personalizza</button>
+      <button type="button" class="sm-custom" aria-expanded="false" aria-controls="sm-options"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg>Preferenze</button>
       <button type="button" data-choice="no">Rifiuta</button>
-      <button type="button" data-choice="yes">Accetta tutti</button>
+      <button type="button" data-choice="yes">Accetta</button>
       <button type="button" class="sm-save" hidden>Salva preferenze</button>
     </div>
     <button type="button" class="sm-close" aria-label="Chiudi senza accettare">×</button>`;

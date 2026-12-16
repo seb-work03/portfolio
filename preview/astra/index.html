@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#090a0d">
   <!-- Preview only. Set the production URL and enable indexing at launch. -->
   <meta name="robots" content="noindex,follow">
-  <link rel="stylesheet" href="/privacy/consent.css?v=2">
-  <script defer src="/privacy/consent.js?v=2" data-measure></script>
+  <link rel="stylesheet" href="/privacy/consent.css?v=3">
+  <script defer src="/privacy/consent.js?v=3" data-measure></script>
   <title>Siti web, e-commerce e automazioni | Sebastian Marzola</title>
   <meta name="description" content="Progetto siti web, e-commerce e gestionali su misura per aziende. Automatizzo ordini, prenotazioni e fatture. Raccontami il progetto per un’analisi gratuita.">
   <link rel="canonical" href="https://sebastian-marzola.it/preview/astra/">
@@ -39,12 +39,14 @@
   </script>
   <link rel="icon" href="/project/assets/favicon.png">
   <link rel="preload" as="font" href="/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <noscript><style>.work :is(.pager,.cases,.positions) { display:none }</style></noscript>
-  <script defer src="./main.js?v=6"></script>
+  <script defer src="./main.js?v=7"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="projects" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2M3 9h18a1 1 0 0 1 1 1l-1.6 8a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2L2 10a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 7.5h3V19H5ZM6.5 5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.6 4.5V19h3v-4.7c0-1.25.25-2.45 1.82-2.45 1.55 0 1.58 1.42 1.58 2.53V19h3v-5.22c0-2.57-.56-4.54-3.57-4.54-1.45 0-2.43.79-2.83 1.55h-.04V9.5Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
@@ -69,11 +71,11 @@
   <main>
     <section class="hero night" aria-labelledby="headline">
       <div class="pitch">
-        <h1 id="headline">Il tuo sito è solo<br><span>la parte che si vede.</span></h1>
-        <p>Creo siti web, e-commerce e gestionali su misura per le aziende. Li collego tra loro, così ogni ordine aggiorna da solo il magazzino.</p>
+        <h1 id="headline">Il tuo sito è solo l’inizio.<br><span>Più vendite, <br class="phone-break">meno lavoro manuale.</span></h1>
+        <p>Creo siti web, e-commerce, automazioni e gestionali su misura per le aziende.</p>
         <div class="buttons">
-          <a class="call work-call" href="#progetti">Vedi i lavori <span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#arrow"/></svg></span></a>
-          <a class="call secondary" href="#contatti">Contattami <span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span></a>
+          <a class="work-call" href="#progetti"><svg class="icon" aria-hidden="true"><use href="#projects"/></svg>Vedi i lavori</a>
+          <a class="call" href="#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
         </div>
       </div>
       <div class="stage" data-motion>
@@ -83,7 +85,7 @@
         <div class="pathways" aria-hidden="true">
           <div class="event order"><i><svg aria-hidden="true" class="icon"><use href="#bag"/></svg></i><div>Nuovo prodotto<small>Foto e specifiche</small></div></div>
           <div class="wire"><i></i></div>
-          <div class="event stock"><i><svg aria-hidden="true" class="icon box"><use href="#robot"/></svg></i><div>Bozza con AI<small>Titolo e descrizione</small></div><b><svg aria-hidden="true" class="icon check"><use href="#check"/></svg></b></div>
+          <div class="event stock"><i><svg aria-hidden="true" class="icon box"><use href="#robot"/></svg></i><div>Bozza con AI<small>Titolo, descrizione, attributi e contenuti</small></div><b><svg aria-hidden="true" class="icon check"><use href="#check"/></svg></b></div>
         </div>
       </div>
     </section>
@@ -232,7 +234,6 @@
       <div class="wrap duo">
         <div>
           <h2>«Ci metto solo<br><em>due minuti».</em></h2>
-          <p id="scenario">Conti la merce a scaffale, cerchi il codice nel foglio e correggi la giacenza. Quanto tempo occupa l’inventario in un mese?</p>
           <label for="task">Scegli un’attività</label>
           <select id="task">
             <option>Fare l’inventario di magazzino</option>
@@ -241,6 +242,7 @@
             <option>Preparare i preventivi</option>
             <option>Registrare le fatture</option>
           </select>
+          <p id="scenario">Conti la merce a scaffale, cerchi il codice nel foglio e correggi la giacenza. Quanto tempo occupa l’inventario in un mese?</p>
           <div class="sliders">
             <label for="repeats"><span id="units">Articoli per inventario</span> <output for="repeats">60</output></label>
             <input id="repeats" type="range" min="1" max="250" value="60">
@@ -256,6 +258,7 @@
             <strong id="line-item">Inventario</strong>
             <div class="values"><span id="operation">60 × 2 min</span><strong id="daily"></strong></div>
             <div class="values"><span id="count-label">Inventari al mese</span><strong id="days-count">4</strong></div>
+            <div class="cost-label">Costo:</div>
             <div class="receipt-total" aria-live="polite"></div>
             <span>al mese su questa attività</span>
             <div class="barcode"></div>
@@ -314,26 +317,29 @@
         </div>
         <div>
           <h2>Due parole <br><em>su di me.</em></h2>
-          <p>Da sempre ho due fisse, i numeri e la tecnologia. Se mi dici «facciamo così da anni», mi viene subito voglia di sedermi accanto a te e vedere come fai. Di solito è lì che trovo il pezzo da sistemare.</p>
-          <p>Apro una scheda per leggere l’ultima novità sull’AI. Dopo dieci minuti ne ho aperte quindici. L’unico modo sicuro per farmi chiudere il portatile è propormi un giro in moto.</p>
+          <p>I numeri e la tecnologia mi piacciono da sempre. Per me vanno di pari passo. Quando qualcuno mi racconta come lavora, mi incuriosiscono i piccoli passaggi che ripete ogni giorno. Mi piace capire se si possono semplificare e misurare quanto tempo si risparmia davvero.</p>
+          <p>Seguo le novità del digitale e dell’AI, soprattutto quelle che posso provare in prima persona. E appena ho un pomeriggio libero, prendo la moto. Di solito so da dove parto, un po’ meno a che ora torno.</p>
           <a class="text-link" href="https://www.linkedin.com/in/sebastian-marzola" target="_blank" rel="noopener">Ci troviamo su LinkedIn <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="wrap tools" id="strumenti">
         <h3>Gli strumenti che uso ogni giorno</h3>
         <div class="tool-band"><div class="rail"><div class="dock" role="group" aria-label="Scopri come uso ogni strumento">
-          <button aria-pressed="false" aria-label="WhatsApp Business"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-01.webp"></button>
-          <button aria-pressed="false" aria-label="Meta Ads"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-02.webp"></button>
-          <button aria-pressed="false" aria-label="Google Ads"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-03.webp"></button>
-          <button aria-pressed="false" aria-label="Brevo"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-04.webp"></button>
-          <button aria-pressed="true" aria-label="Shopify"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-05.webp"></button>
-          <button aria-pressed="false" aria-label="WordPress"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-06.webp"></button>
-          <button aria-pressed="false" aria-label="ClickUp"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-07.webp"></button>
-          <button aria-pressed="false" aria-label="Canva"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-08.webp"></button>
-          <button aria-pressed="false" aria-label="ChatGPT"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-09.webp"></button>
-          <button aria-pressed="false" aria-label="Claude"><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-10.webp"></button>
+          <button aria-pressed="false" aria-label="WhatsApp Business" data-description="Metto in contatto diretto le aziende con chi ha una domanda, vuole prenotare o chiedere un preventivo."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-01.webp"></button>
+          <button aria-pressed="false" aria-label="Meta Ads" data-description="Creo e confronto annunci su Facebook e Instagram per portare nuovi clienti alle aziende."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-02.webp"></button>
+          <button aria-pressed="false" aria-label="Google Ads" data-description="Raggiungo chi sta già cercando il tuo prodotto e misuro quanto costa ottenere un cliente."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-03.webp"></button>
+          <button aria-pressed="false" aria-label="Brevo" data-description="Segmento i contatti e preparo campagne email e follow-up automatici in base alle azioni di ciascuno."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-04.webp"></button>
+          <button aria-pressed="true" aria-label="Shopify" data-description="Creo e gestisco e-commerce, semplificando l’acquisto per trasformare più visite in ordini."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-05.webp"></button>
+          <button aria-pressed="false" aria-label="WordPress" data-description="Realizzo siti vetrina semplici da aggiornare, anche per chi non scrive codice."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-06.webp"></button>
+          <button aria-pressed="false" aria-label="ClickUp" data-description="Assegno le attività, tengo d’occhio le scadenze e seguo l’avanzamento di ogni progetto."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-07.webp"></button>
+          <button aria-pressed="false" aria-label="Canva" data-description="Creo grafiche pulite e coerenti con il brand, dai contenuti social alle presentazioni."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-08.webp"></button>
+          <button aria-pressed="false" aria-label="ChatGPT" data-description="Lo uso come assistente quotidiano per riordinare gli appunti, analizzare dati e preparare bozze."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-09.webp"></button>
+          <button aria-pressed="false" aria-label="Claude" data-description="Lo uso per ragionare sui problemi più complessi, scrivere codice e individuare errori."><img width="58" height="58" loading="lazy" alt="" src="/preview/jack/images/portfolio/tool-10.webp"></button>
+          <button aria-pressed="false" aria-label="Vercel" data-description="Ti mostro le modifiche in anteprima e pubblico il sito quando è tutto pronto."><img width="58" height="58" loading="lazy" alt="" src="./vercel.svg"></button>
+          <button aria-pressed="false" aria-label="Resend" data-description="Invio conferme d’ordine, notifiche e altre email automatiche direttamente dalle applicazioni."><img width="58" height="58" loading="lazy" alt="" src="./resend.svg"></button>
+          <button aria-pressed="false" aria-label="Supabase" data-description="Gestisco dati, accessi e permessi per le persone che usano il gestionale."><img width="58" height="58" loading="lazy" alt="" src="./supabase.svg"></button>
         </div></div></div>
-        <p aria-live="off"><strong>Shopify</strong> <span>Gestisco varianti, pagamenti e disponibilità del catalogo.</span></p>
+        <p aria-live="off"><strong>Shopify</strong> <span>Creo e gestisco e-commerce, semplificando l’acquisto per trasformare più visite in ordini.</span></p>
       </div>
     </section>
     <section class="night questions" id="faq">
@@ -367,38 +373,38 @@
           <small>Inviando la richiesta, accetti l’<a href="/privacy/" target="_blank" rel="noopener">informativa sulla privacy<span class="sr"> (nuova scheda)</span></a>.</small>
           <p role="status" id="result"></p>
         </form>
-        <div class="email"><a href="mailto:info@sebastian-marzola.it">info@sebastian-marzola.it</a><button type="button" aria-label="Copia indirizzo email" id="address-copy"><svg aria-hidden="true" class="icon copy"><use href="#copy"/></svg></button></div>
+        <div class="email"><a href="mailto:info@sebastian-marzola.it"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>info@sebastian-marzola.it</a><button type="button" aria-label="Copia indirizzo email" id="address-copy"><svg aria-hidden="true" class="icon copy"><use href="#copy"/></svg></button></div>
         <span id="feedback" role="status"></span>
       </div>
     </section>
   </main>
   <footer class="signature" data-motion>
-    <div class="horizon">
-      <a href="#top" class="signature-mark" aria-label="Marzola, torna in cima">
-        <span aria-hidden="true">marz</span>
-        <span class="planet" aria-hidden="true">
-          <img src="/project/assets/favicon.png" alt="" width="256" height="256">
-          <span class="orbit"></span><span class="orbit"></span>
-          <svg class="icon"><use href="#arrow"/></svg>
-        </span>
-        <span aria-hidden="true">la</span>
-      </a>
-    </div>
-    <div class="wrap">
-      <div class="foot-main">
-        <div class="foot-address">
-          <a href="mailto:info@sebastian-marzola.it">info@sebastian-marzola.it <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
-          <a href="https://www.linkedin.com/in/sebastian-marzola" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="foot-map" role="navigation" aria-label="A fondo pagina">
-          <a href="#progetti">Progetti</a><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a>
-          <a href="#chi-sono">Chi sono</a><a href="#faq">FAQ</a><a href="#contatti">Contattami</a>
-        </div>
-        <a href="#top" class="back-up">Torna su <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+    <div class="footer-reveal">
+      <div class="horizon">
+        <a href="#top" class="signature-mark" aria-label="Torna in cima">
+          <span class="planet" aria-hidden="true">
+            <img src="/project/assets/favicon.png" alt="" width="256" height="256">
+            <span class="orbit"></span><span class="orbit"></span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </span>
+        </a>
       </div>
-      <div class="foot-base">
-        <span>© 2026 Sebastian Marzola</span>
-        <a href="/privacy/">Privacy</a><a href="/privacy/#cookie">Cookie</a><a href="/privacy/#cookie" data-cookie-settings>Gestisci cookie</a>
+      <div class="wrap">
+        <div class="foot-main">
+          <div class="foot-address">
+            <a href="mailto:info@sebastian-marzola.it"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg>info@sebastian-marzola.it</a>
+            <a href="https://www.linkedin.com/in/sebastian-marzola" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#linkedin"/></svg>LinkedIn</a>
+          </div>
+          <div class="foot-map" role="navigation" aria-label="A fondo pagina">
+            <a href="#progetti">Progetti</a><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a>
+            <a href="#chi-sono">Chi sono</a><a href="#faq">FAQ</a><a href="#contatti">Contattami</a>
+          </div>
+          <a href="#top" class="back-up">Torna su <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 Sebastian Marzola</span>
+          <a href="/privacy/">Privacy</a><a href="/privacy/#cookie">Cookie</a><a href="/privacy/#cookie" data-cookie-settings>Gestisci cookie</a>
+        </div>
       </div>
     </div>
   </footer>
