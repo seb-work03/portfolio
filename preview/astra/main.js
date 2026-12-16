@@ -158,7 +158,7 @@ projects.forEach(([name, slug, photo], index) => {
   card.target = '_blank';
   card.rel = 'noopener';
   card.innerHTML = `
-    <img class="mockup" alt="" width="1440" height="1080" src="${folder}project-${number}.webp">
+    <img class="mockup" alt="" loading="lazy" decoding="async" width="1440" height="1080" src="${folder}project-${number}.webp">
     <span><img src="${folder}logo-${number}.${extension}" alt="" width="32" height="32">${name}</span>`;
   card.addEventListener('click', event => {
     if (selected !== index) {
