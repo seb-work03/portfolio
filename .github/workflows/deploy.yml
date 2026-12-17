@@ -27,7 +27,7 @@ jobs:
       - name: Package public pages and assets
         run: |
           mkdir -p _site/project
-          cp -R 404.html CNAME favicon* fonts index.html preview privacy robots.txt sitemap.xml _site/
+          cp -R 404.html CNAME favicon* fonts index.html preview privacy progetti robots.txt sitemap.xml _site/
           cp -R project/assets _site/project/
           # Jack has old generated entry points. Publish only those referenced by its pages.
           for bundle in _site/preview/jack/assets/index-*.js; do

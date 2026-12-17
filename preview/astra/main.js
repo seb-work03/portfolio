@@ -177,7 +177,8 @@ function selectProject(index) {
       if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
       img.src = img.dataset.src; delete img.dataset.src;
     });
-    card.setAttribute('aria-label', (distance === 0 ? 'Dettagli in preparazione per ' : 'Mostra ') + projects[i].dataset.project);
+    const label = projects[i].querySelector('a').getAttribute('aria-label');
+    card.setAttribute('aria-label', distance === 0 ? label : 'Mostra ' + projects[i].dataset.project);
     positions.children[i].setAttribute('aria-pressed', distance === 0);
   });
   projects.forEach((project, i) => { project.hidden = i !== selected; });
