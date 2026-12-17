@@ -156,11 +156,24 @@ const projects = [
 
 const pathways = $('.pathways');
 const eventCards = [...pathways.querySelectorAll('.event')];
+const wireRoute = $('#wire-route');
 const wireObserver = new ResizeObserver(() => {
-  pathways.style.setProperty('--wire-start', eventCards[0].offsetWidth / 2 + 'px');
-  pathways.style.setProperty('--wire-end', eventCards[1].offsetWidth / 2 + 'px');
+  const [first, second] = eventCards;
+  const left = first.offsetWidth / 2;
+  const right = second.offsetWidth / 2;
+  const width = pathways.clientWidth - left - right;
+  const firstBottom = first.offsetHeight / 2 - 1;
+  const secondBottom = second.offsetHeight / 2 - 1;
+  const depth = Math.max(firstBottom, secondBottom) + 52;
+  pathways.style.setProperty('--wire-start', left + 'px');
+  pathways.style.setProperty('--wire-end', right + 'px');
+  // Begin just behind each card's bottom edge and keep the two halves tangent at the midpoint.
+  wireRoute.setAttribute('d',
+    'M 0 ' + firstBottom +
+    ' C ' + width * .07 + ' ' + (firstBottom + 32) + ', ' + width * .25 + ' ' + depth + ', ' + width * .5 + ' ' + depth +
+    ' S ' + width * .93 + ' ' + (secondBottom + 32) + ', ' + width + ' ' + secondBottom);
 });
-eventCards.forEach(card => wireObserver.observe(card));
+[pathways, ...eventCards].forEach(element => wireObserver.observe(element));
 
 let selected = 0;
 const deck = $('.cases');
