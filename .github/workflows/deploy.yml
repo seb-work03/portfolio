@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -37,9 +38,32 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
+
+      - name: Wait for the Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          # Upload can finish before the workflow artifact appears in the REST API.
+          if [[ ! "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo '::error::The upload step did not return a Pages artifact ID.'
+            exit 1
+          fi
+          for attempt in {1..10}; do
+            if artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq ".artifacts[] | select(.id == $PAGES_ARTIFACT_ID and .name == \"github-pages\" and .expired == false) | .id") \
+              && [[ "$artifact_id" == "$PAGES_ARTIFACT_ID" ]]; then
+              echo "Pages artifact $artifact_id is visible."
+              exit 0
+            fi
+            if (( attempt < 10 )); then sleep 5; fi
+          done
+          echo "::error::Pages artifact $PAGES_ARTIFACT_ID was uploaded but is still missing from the workflow artifact list."
+          exit 1
 
       - id: deployment
         uses: actions/deploy-pages@v4
