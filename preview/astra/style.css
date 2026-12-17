@@ -563,7 +563,8 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   .work-call { height:48px; gap:8px; padding-inline:17px; font-size:.9rem }
   .call.compact-call { height:39px; --knob:38px; padding-inline:49px 13px; font-size:.81rem }
   .stage { height:clamp(320px,51svh,clamp(370px,76vw,445px)); margin-top:clamp(14px,calc(10svh - 59px),25px) }
-  .portrait img { position:absolute; left:52%; translate:-50% 0; height:min(137%,138vw) }
+  .portrait { animation:none }
+  .portrait img { position:absolute; top:0; left:52%; translate:-50% 0; width:min(138vw,clamp(507px,104vw,610px)); height:auto }
   .pathways { display:none }
 
   .stage::before { background: radial-gradient(ellipse 75% 55% at 50% 55%,#5fb0ff,#1161df9c 45%,transparent 100%) }
@@ -749,11 +750,11 @@ form small a { text-decoration:underline }
     to { transform:translateX(calc(-1 * (var(--tool-gutter) + var(--tool-lap)))) }
   }
   .tool-band .dock button { pointer-events:none }
-  .dock button[aria-pressed=true] img { transform:rotateX(15deg) rotateY(-17deg) rotate(-6deg); transition:none }
+  .dock button[aria-pressed=true] img { transform:rotateX(15deg) rotateY(-17deg) rotate(-6deg); scale:1.18 }
   .dock button:nth-child(even)[aria-pressed=true] img { transform:rotateX(12deg) rotateY(17deg) rotate(6deg) }
   .dock button[aria-pressed=true]::after { font-weight:550 }
   .dock button { font-size:12px; width:114px }
-  .dock img { width:56px }
+  .dock img { width:56px; transition:scale .38s cubic-bezier(.22,1,.36,1) }
   .tools p { min-height:5em; font-size:1rem }
   .tools strong { display:block; margin:0 0 5px }
 }
