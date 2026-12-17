@@ -41,63 +41,68 @@ for (let i = 0; i < pixels.data.length; i += 4) {
 brush.putImageData(pixels,0,0);
 document.body.style.setProperty('--grain','url(' + grain.toDataURL() + ')');
 
-const reveal = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('seen');
-    reveal.unobserve(entry.target);
+const observe = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    target.classList.toggle('in-view', isIntersecting);
+    if (isIntersecting) target.classList.add('seen');
   }
-}, {threshold:.12});
-document.querySelectorAll('.wrap, .outro h2').forEach(section => reveal.observe(section));
+});
+document.querySelectorAll('.story .wrap,.mapping,.growth .wrap,.results .wrap,.outro h2').forEach(el => observe.observe(el));
 
-const viewer = document.querySelector('dialog');
-document.querySelectorAll('.showroom button').forEach(button => {
-  button.addEventListener('click', () => {
-    const screen = button.querySelector('img');
-    const full = viewer.querySelector('img');
-    full.src = screen.src;
-    full.alt = screen.alt;
-    viewer.showModal();
-  });
-});
-viewer.addEventListener('click', event => {
-  if (event.target === viewer) viewer.close();
-});
-const choices = document.querySelectorAll('.sizes button');
-const [variant, code] = document.querySelectorAll('.sync b');
-choices.forEach(choice => {
-  choice.addEventListener('click', () => {
-    choices.forEach(button => button.setAttribute('aria-pressed', button === choice));
-    variant.textContent = 'Taglia ' + choice.textContent;
-    code.textContent = 'TRK-' + choice.textContent;
-    if (motion.matches) {
-      document.querySelector('.sync i').getAnimations({subtree:true}).forEach(effect => effect.currentTime = 500);
-      for (const [index, node] of [variant, code].entries()) {
-        node.animate([{opacity:.2, transform:'translateY(4px)'},{opacity:1,transform:'none'}],
-          {duration:350, delay:index * 170, fill:'backwards'});
-      }
-    }
-  });
-});
+const links = [...document.querySelectorAll('.masthead nav a')];
+const sections = links.map(a => document.querySelector(a.hash));
+const progress = document.querySelector('.progress');
+const showroom = document.querySelector('.showroom');
+const stack = document.querySelector('.stack');
+const mapping = document.querySelector('.mapping');
+const visual = document.querySelector('.visual');
+const stages = [...document.querySelectorAll('.stages article')];
+const mobile = matchMedia('(max-width:760px) and (min-height:581px)');
+let currentSection = -1;
+let currentStage = -1;
+let queued = false;
+const clamp = n => Math.max(0, Math.min(n, 1));
 
-const panels = [...document.querySelectorAll('.steps details')];
-let current = panels.find(panel => panel.open);
-for (const panel of panels) {
-  panel.querySelector('summary').addEventListener('click', event => {
-    event.preventDefault();
-    current = current === panel ? null : panel;
-    for (const item of panels) {
-      const open = item === current;
-      if (!item.open && !open) continue;
-      const before = item.offsetHeight;
-      item.getAnimations().forEach(animation => animation.cancel());
-      item.open = open;
-      if (!motion.matches) continue;
-      const after = item.offsetHeight;
-      item.open = true;
-      const animation = item.animate([{height:before+'px'},{height:after+'px'}],
-        {duration:340, easing:'cubic-bezier(.22,.85,.25,1)'});
-      animation.onfinish = () => { item.open = item === current; };
-    }
-  });
+// Keep layout reads together. On phones the sticky product occupies the top of the reading area.
+function render() {
+  queued = false;
+  const height = document.documentElement.clientHeight;
+  const distance = document.documentElement.scrollHeight - height;
+  const section = sections.findLastIndex(el => el.getBoundingClientRect().top <= height * .32);
+  const readingLine = mobile.matches ? (height + visual.offsetHeight + 57) / 2 : height * .54;
+  const stage = Math.max(0, stages.findLastIndex(el => el.getBoundingClientRect().top <= readingLine));
+  const hero = showroom.getBoundingClientRect();
+  const layers = mapping.getBoundingClientRect();
+  const offset = clamp((height - layers.top) / (height + layers.height));
+  const shift = clamp(scrollY / (hero.bottom + scrollY));
+  progress.style.transform = 'scaleX(' + clamp(scrollY / distance) + ')';
+  if (section !== currentSection) {
+    links.forEach((link,i) => {
+      if (section === i) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    currentSection = section;
+  }
+  if (stage !== currentStage) {
+    visual.dataset.stage = stage;
+    stages.forEach((el,i) => el.classList.toggle('active',i === stage));
+    currentStage = stage;
+  }
+  if (hero.bottom >= -50 || !motion.matches) {
+    showroom.style.setProperty('--shift',motion.matches ? shift.toFixed(4) : '0');
+  }
+  if ((layers.bottom >= -50 && layers.top < height + 50) || !motion.matches) {
+    stack.style.rotate = motion.matches ? ((offset - .5) * 21).toFixed(2) + 'deg' : 'none';
+  }
 }
+function schedule() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(render);
+}
+new IntersectionObserver(([entry]) => visual.classList.toggle('in-view',entry.isIntersecting)).observe(visual);
+new ResizeObserver(schedule).observe(document.body);
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+motion.addEventListener('change',schedule);
+render();

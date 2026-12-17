@@ -7,120 +7,203 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Vertical Sport, da Magento 2 a Shopify | Sebastian Marzola</title>
-  <meta name="description" content="Come ho coordinato la migrazione di Vertical Sport a Shopify in un mese, dal recupero del catalogo alle automazioni per ordini e fatture.">
+  <meta name="description" content="Per Vertical Sport ho ricostruito il catalogo su Shopify e sviluppato un sincronizzatore che aggiorna le scorte e pubblica i prodotti appena arrivano le foto.">
   <link rel="canonical" href="https://sebastian-marzola.it/progetti/vertical-sport/">
   <meta property="og:url" content="https://sebastian-marzola.it/progetti/vertical-sport/">
   <meta property="og:title" content="Vertical Sport. Da Magento 2 a Shopify in un mese.">
-  <meta property="og:description" content="Dentro la migrazione di un negozio di montagna, dai filtri per chi compra ai flussi per chi gestisce gli ordini.">
+  <meta property="og:description" content="Tre fonti per ricostruire il catalogo. Un sincronizzatore per portare i prodotti dal gestionale allo shop.">
   <meta property="og:image" content="https://sebastian-marzola.it/preview/jack/images/screens/vertical-sport-desktop.jpg">
   <meta property="og:type" content="article">
   <link rel="icon" href="/favicon.ico">
   <link rel="preload" href="/fonts/inter.woff2" as="font" crossorigin>
-  <link rel="stylesheet" href="/progetti/case.css">
+  <link rel="stylesheet" href="/preview/astra/shared.css?v=1">
+  <link rel="stylesheet" href="/progetti/case.css?v=2">
   <link rel="stylesheet" href="/privacy/consent.css?v=3">
   <script defer src="/privacy/consent.js?v=4" data-measure data-explicit-choice></script>
-  <script defer src="/progetti/case.js"></script>
+  <script defer src="/progetti/case.js?v=2"></script>
 </head>
-<body>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 7.5h3V19H5ZM6.5 5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.6 4.5V19h3v-4.7c0-1.25.25-2.45 1.82-2.45 1.55 0 1.58 1.42 1.58 2.53V19h3v-5.22c0-2.57-.56-4.54-3.57-4.54-1.45 0-2.43.79-2.83 1.55h-.04V9.5Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5m-16 7c0 4 16 4 16 0"/></symbol>
+    <symbol id="text" viewBox="0 0 24 24"><path d="M4 4h16v16H4zm4 5h8m-8 3h8m-8 3h4"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6m0-3h18"/></symbol>
+  </svg>
   <header class="masthead">
-    <a class="brand" href="/" aria-label="Home di Sebastian Marzola"><img src="/preview/astra/media/brand-96.webp" width="32" height="32" alt=""></a>
-    <a href="/#progetti" class="back">Tutti i progetti</a>
-    <a class="call" href="/#contatti">Contattami</a>
+    <div class="rail">
+      <div class="origin">
+        <a class="brand" href="/" aria-label="Home di Sebastian Marzola"><img src="/preview/astra/media/brand-96.webp" width="32" height="32" alt=""></a>
+        <a href="/#progetti" class="back"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg>Progetti</a>
+      </div>
+      <nav aria-label="Nel progetto Vertical Sport">
+        <a href="#brand">Il brand</a><a href="#migrazione">Migrazione</a><a href="#automazione">Automazione</a><a href="#risultati">Risultati</a>
+      </nav>
+      <a class="call compact-call" href="/#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
+    </div>
+    <div class="progress"></div>
   </header>
   <main>
     <section class="summit" aria-labelledby="name">
       <canvas aria-hidden="true"></canvas>
       <div class="intro">
-        <h1 id="name">Vertical Sport</h1>
+        <h1 id="name"><img src="/project/assets/logo-verticalsport.webp" width="400" height="400" alt="">Vertical Sport</h1>
         <p>Da Magento 2 a Shopify <strong>in un mese.</strong></p>
       </div>
       <div class="showroom" aria-label="Anteprime del negozio" role="group">
         <div class="laptop">
-          <button type="button" class="display" aria-label="Ingrandisci la schermata desktop">
+          <div class="display">
             <img width="1440" height="900" fetchpriority="high" src="/preview/jack/images/screens/vertical-sport-desktop.jpg" alt="Home di Vertical Sport con menu per disciplina e foto di arrampicata">
-          </button>
+          </div>
           <div class="keyboard" aria-hidden="true"></div>
         </div>
-        <button type="button" class="phone" aria-label="Ingrandisci la schermata mobile">
-          <img width="390" height="844" fetchpriority="high" src="/preview/jack/images/screens/vertical-sport-mobile.jpg" alt="Negozio su telefono con ricerca, categorie e outlet">
-        </button>
-      </div>
-      <div class="hero-links">
-        <a href="#migrazione" class="down">Dentro il progetto</a>
-        <a href="https://www.verticalshop.eu/" target="_blank" rel="noopener" class="external">Visita lo shop</a>
-      </div>
-    </section>
-    <section class="story" id="migrazione">
-      <div class="wrap">
-        <h2>Come sposti un catalogo<br><em>se manca l’export?</em></h2>
-        <div class="story-body">
-          <p>Vertical Sport vende attrezzatura per la montagna dal 1995. Per passare a Shopify serviva una copia completa del catalogo. Da Magento riuscivamo a esportarne solo una parte.</p>
-          <p>Ho seguito il cliente fin dai primi incontri e coordinato il lavoro con il team tecnico. Abbiamo recuperato i dati mancanti e rimesso in ordine prodotti, varianti e collezioni prima di importarli.</p>
-          <p class="credit">Progetto realizzato per <strong>DT Ecommerce Consulting</strong>.</p>
+        <div class="phone">
+          <img width="585" height="1266" fetchpriority="high" src="dynafit-mobile.jpg" alt="Scheda prodotto della giacca Dynafit Alpine 3L sullo shop mobile di Vertical Sport">
         </div>
       </div>
+      <div class="hero-links"><a class="visit" href="https://www.verticalshop.eu/" target="_blank" rel="noopener noreferrer">Visita lo shop<span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></span></a></div>
     </section>
-    <section class="catalogue">
-      <div class="wrap">
+
+    <section class="story" id="brand">
+      <div class="wrap split">
+        <h2>Da 60 m² a sei negozi <em>in Trentino.</em></h2>
         <div>
-          <h2>«Ce l’avete<br>nel <em>mio numero?</em>»</h2>
-          <p>Chi cerca una scarpa da trekking vuole arrivare al modello giusto e sapere quale misura può ordinare.</p>
-          <p>Ho riorganizzato i filtri per disciplina, marchio e caratteristiche tecniche. Dietro ogni taglia c’è una variante che il negozio e il gestionale devono riconoscere allo stesso modo.</p>
+          <p>Vertical Sport nasce nel 1995 a Pietramurata, in un piccolo negozio dedicato all’arrampicata. Oggi vende anche sci, abbigliamento tecnico e attrezzatura per alpinismo e trekking.</p>
+          <p>Avevo un mese per trasferire il negozio online da Magento 2 a Shopify. E volevo che, dal giorno del lancio, bastasse inserire ogni nuovo articolo una volta sola.</p>
+          <p class="credit">Ho curato in autonomia la migrazione, lo sviluppo dello shop e le automazioni per <strong>DT Ecommerce Consulting</strong>.</p>
         </div>
-        <div class="example">
-          <div class="product">
-            <svg viewBox="0 0 350 164" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M37 118L42 45 34 21l9-4 10 21q35 34 62-2l14-20 21 5 10 28 59 34 54 11q33 4 43 31l-1 11-68 10-109-3-63-4-38-4Z" fill="#1461d5"/>
-              <path d="M37 118q60 13 107 3l55 5q85 1 114-11l7 10q-8 22-82 24l-81-4-40-7-16 7-64-4Z" fill="#091f42"/>
-              <path d="M42 63q28 2 45 25l19 33M43 74q22 1 34 25l8 24M48 94l22 27M52 47q43 44 79-19l22 28 70 41 59 11M119 60l17 20 55 34 59 13M104 79l25 23-3 17m13-11 20 12m98-9 10-16M279 98q27 3 35 18M177 111l-3 12M203 118l14 7"/>
-              <path d="M130 53l28-11m-16 23 27-11m-13 22 27-13m-11 22 25-13m-9 23 23-14m-7 22 21-16" stroke-width="5"/>
-              <path d="M48 131l4 10m10-8 5 9m11-8 4 9m11-9 4 9m45-9 6 9m11-8 6 10m13-9 6 10m13-9 6 10m13-8 6 10m13-9 6 9m13-9 6 8m12-10 6 7m10-12 5 9"/>
-            </svg>
-            <p>Scarpa da trekking</p>
-            <div class="sizes" role="group" aria-label="Scegli una taglia per provare la sincronizzazione">
-              <button aria-pressed="false">39</button><button aria-pressed="false">40</button><button aria-pressed="true">41</button><button aria-pressed="false">42</button><button aria-pressed="false">43</button>
+      </div>
+    </section>
+
+    <section class="migration" id="migrazione">
+      <div class="wrap">
+        <h2>Tre archivi per ricostruire<br><em>un solo catalogo.</em></h2>
+        <p>Nei file che potevo esportare da Magento 2 mancavano informazioni sui prodotti. Ho recuperato il resto dal feed di Trovaprezzi e dal gestionale di Vertical Sport.</p>
+        <div class="mapping" role="img" aria-label="Ho incrociato i dati di Magento 2, Trovaprezzi e gestionale per ricostruire attributi, varianti e categorie in Shopify.">
+          <div class="ports sources">
+            <span><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 17V7l9-5 9 5v10M8 10v9l4 3 4-3v-9m-4-3v15"/></svg>Magento 2</span>
+            <span><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M8 8h4m-2 0v5"/></svg>Trovaprezzi</span>
+            <span><svg class="icon"><use href="#db"/></svg>Gestionale</span>
+          </div>
+          <svg class="wires" viewBox="0 0 500 260" preserveAspectRatio="none">
+            <path id="paths" d="M0 32H65C160 32 110 130 215 130H285C390 130 340 32 435 32H500M0 130H500M0 228H65C160 228 110 130 215 130H285C390 130 340 228 435 228H500"/>
+            <use href="#paths"/>
+          </svg>
+          <div class="stack"><div></div><div></div><div></div><img src="/project/assets/tools/shopify.webp" alt="" width="400" height="400" loading="lazy"></div>
+          <div class="ports targets">
+            <span><svg class="icon"><use href="#check"/></svg>Attributi</span>
+            <span><svg class="icon"><use href="#check"/></svg>Varianti</span>
+            <span><svg class="icon"><use href="#check"/></svg>Categorie</span>
+          </div>
+        </div>
+        <p>Ho collegato le voci che identificavano lo stesso articolo nei tre archivi. Poi ho mappato gli attributi, raggruppato taglie e colori in varianti e creato le nuove categorie per l’importazione su Shopify.</p>
+      </div>
+    </section>
+
+    <section class="automation" id="automazione">
+      <div class="wrap">
+        <h2>Arrivano le foto.<br><em>Il prodotto va online.</em></h2>
+        <div class="workflow split">
+          <div class="visual" aria-hidden="true" data-stage="0">
+            <div class="studio">
+              <div class="sheet">
+                <div class="photo"><img src="dynafit-alpine.jpg" width="580" height="580" loading="lazy" alt=""><i></i></div>
+                <div class="product-title">Dynafit Alpine 3L</div>
+                <div class="product-line">Giacca impermeabile da uomo</div>
+                <div class="variants"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+              </div>
+              <div class="labels">
+                <div><svg class="icon"><use href="#db"/></svg>Gestionale<small>Export ricevuto</small></div>
+                <div><svg class="icon"><use href="#text"/></svg>Scheda prodotto<small>Testi e metadati pronti</small></div>
+                <div><svg class="icon"><use href="#scan"/></svg>Colore rilevato<small><i></i>Giallo</small></div>
+              </div>
+              <div class="notice"><svg class="icon"><use href="#check"/></svg><span>Scorte aggiornate</span><span>Attributi aggiornati</span><span>Online su Shopify</span></div>
             </div>
           </div>
-          <div class="sync" aria-live="polite">
-            <div>Shopify <b>Taglia 41</b></div><i aria-hidden="true"></i><div>Gestionale <b>TRK-41</b></div>
+          <div class="stages">
+            <article>
+              <h3>Le scorte partono dal negozio.</h3>
+              <p>Ho programmato il gestionale perché invii a intervalli regolari un file a un server protetto. Il sincronizzatore che ho sviluppato legge il file e aggiorna le quantità su Shopify per ogni variante.</p>
+            </article>
+            <article>
+              <h3>La scheda prende forma da sola.</h3>
+              <p>Durante lo stesso aggiornamento il sistema compila gli attributi e genera descrizioni, titoli SEO e meta description. Ho curato anche la GEO, organizzando i dati tecnici perché i motori di ricerca con AI possano interpretarli.</p>
+            </article>
+            <article>
+              <h3>La foto diventa un filtro.</h3>
+              <p>Appena trova le foto, il sincronizzatore le analizza, assegna il colore e pubblica il prodotto. Così chi cerca una giacca gialla la trova anche se il produttore chiama quel colore “Ultra Yellow”.</p>
+            </article>
           </div>
-          <small>Prova a cambiare taglia. Prodotto e codici sono di esempio.</small>
         </div>
       </div>
     </section>
-    <section class="operations">
+
+    <section class="growth">
+      <div class="wrap split">
+        <h2>Dalla ricerca<br><em>al carrello.</em></h2>
+        <div>
+          <p>Ho collegato il catalogo a Google Merchant Center per mostrare i prodotti nelle schede gratuite di Google. Con Analytics, Vertical Sport può vedere da quali canali arrivano gli acquisti.</p>
+          <p>Ho configurato anche la newsletter e le email di recupero del carrello. Chi lascia un acquisto a metà riceve un promemoria per ripartire dai prodotti che aveva scelto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="risultati">
       <div class="wrap">
-        <h2>Quanto lavoro c’è<br>dietro <em>una scheda?</em></h2>
-        <div class="steps">
-          <details open>
-            <summary>Descrizioni e traduzioni</summary>
-            <p>Durante l’importazione, l’AI ha rielaborato le descrizioni dei prodotti seguendo regole comuni per i dati tecnici. Le traduzioni automatiche hanno preparato il catalogo per i mercati europei.</p>
-          </details>
-          <details>
-            <summary>Gestionale e Trovaprezzi</summary>
-            <p>Abbiamo automatizzato lo scambio di dati tra Shopify e il gestionale e collegato il catalogo a Trovaprezzi. Il team può aggiornare i prodotti senza dover riportare ogni modifica a mano sul comparatore.</p>
-          </details>
-          <details>
-            <summary>Ordini e fatture</summary>
-            <p>Ho lavorato con il team tecnico per automatizzare parte della gestione di ordini e fatture. Per gli acquisti delle aziende estere abbiamo predisposto un flusso B2B dedicato.</p>
-          </details>
+        <h2>I risultati <em>per Vertical Sport.</em></h2>
+        <div class="outcomes">
+          <article>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 12 15 18 21 29 8M18 8H29V19"/></svg>
+            <h3>Più fatturato dall’organico</h3>
+            <p>Dopo la migrazione è cresciuto in modo significativo il fatturato degli ordini arrivati dai soli risultati di ricerca gratuiti.</p>
+          </article>
+          <article>
+            <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11"/><path d="M16 11v7l4 2M13 3h6m-3 0v4m9 3 2-2"/></svg>
+            <h3>Meno ore sul catalogo</h3>
+            <p>Chi lavora in negozio impiega molto meno tempo a inserire e aggiornare i prodotti. Anche le schede appena pubblicate hanno già testi ottimizzati e filtri pronti.</p>
+          </article>
         </div>
+        <a class="visit" href="https://www.verticalshop.eu/" target="_blank" rel="noopener noreferrer">Visita lo shop<span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></span></a>
       </div>
     </section>
+
     <section class="outro">
-      <h2>Quanto tempo ti porta via<br><em>gestire il tuo shop?</em></h2>
-      <p>Raccontami cosa aggiorni ancora a mano. Ti aiuto a capire da dove partire.</p>
-      <a class="call" href="/#contatti">Contattami</a>
+      <h2>Quante volte inserisci<br><em>lo stesso prodotto?</em></h2>
+      <p>Dimmi che gestionale usi e come aggiorni lo shop. Ti mostro quali passaggi puoi automatizzare.</p>
+      <a class="call" href="/#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
     </section>
   </main>
-  <footer>
-    <a href="/#progetti">Tutti i progetti</a>
-    <a href="/privacy/">Privacy</a>
-    <a href="/privacy/#cookie" data-cookie-settings>Gestisci cookie</a>
+  <footer class="signature">
+    <div class="footer-reveal">
+      <div class="horizon">
+        <a href="#top" class="signature-mark" aria-label="Torna in cima">
+          <span class="planet" aria-hidden="true">
+            <img src="/project/assets/favicon.png" alt="" width="256" height="256">
+            <span class="orbit"></span><span class="orbit"></span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </span>
+        </a>
+      </div>
+      <div class="wrap">
+        <div class="foot-main">
+          <div class="foot-address">
+            <a href="mailto:info@sebastian-marzola.it"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg>info@sebastian-marzola.it</a>
+            <a href="https://www.linkedin.com/in/sebastian-marzola" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#linkedin"/></svg>LinkedIn</a>
+          </div>
+          <div class="foot-map" role="navigation" aria-label="A fondo pagina">
+            <a href="/#progetti">Progetti</a><a href="/#servizi">Servizi</a><a href="/#metodo">Metodo</a>
+            <a href="/#chi-sono">Chi sono</a><a href="/#faq">FAQ</a><a href="/#contatti">Contattami</a>
+          </div>
+          <a href="#top" class="back-up">Torna su <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="foot-base">
+          <span>© 2026 Sebastian Marzola</span>
+          <a href="/privacy/">Privacy</a><a href="/privacy/#cookie">Cookie</a><a href="/privacy/#cookie" data-cookie-settings>Gestisci cookie</a>
+        </div>
+      </div>
+    </div>
   </footer>
-  <dialog aria-label="Schermata ingrandita di Vertical Sport">
-    <form method="dialog"><button aria-label="Chiudi anteprima">×</button></form>
-    <img alt="">
-  </dialog>
 </body>
 </html>
