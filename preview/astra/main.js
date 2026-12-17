@@ -430,36 +430,63 @@ function selectTool(index) {
   if (!mobileLayout.matches) replay($('.tools p'));
 }
 
+let focusedStart = 0;
+let focusedEnd = -1;
+function drawToolFocus(position) {
+  const radius = 1.25;
+  const start = Math.max(0, Math.ceil(position - radius));
+  const end = Math.min(toolButtons.length - 1, Math.floor(position + radius));
+  for (let i = focusedStart; i <= focusedEnd; i++) {
+    if (i < start || i > end) toolButtons[i].style.removeProperty('--tool-focus');
+  }
+  for (let i = start; i <= end; i++) {
+    const proximity = 1 - Math.abs(position - i) / radius;
+    const focus = proximity * proximity * (3 - 2 * proximity);
+    toolButtons[i].style.setProperty('--tool-focus', focus.toFixed(3));
+  }
+  focusedStart = start;
+  focusedEnd = end;
+}
+
 function followTools() {
   if (!band.classList.contains('visible') || previewTimer || band.matches(':has(:focus-visible)') ||
       (!mobileLayout.matches && matchMedia('(hover:hover)').matches && band.matches(':hover'))) return;
   const row = dock.getBoundingClientRect();
   const box = band.getBoundingClientRect();
   if (!row.width) return;
-  const slot = Math.floor((box.left + box.width / 2 - row.left) / (row.width / uses.length));
+  const relative = (box.left + box.width / 2 - row.left) / (row.width / uses.length);
+  if (mobileLayout.matches) drawToolFocus(relative - .5);
+  const slot = Math.floor(relative);
   selectTool(((slot % uses.length) + uses.length) % uses.length);
 }
 
-// Observe crossings of a two-pixel strip instead of polling the animated row.
+// On desktop, update the label when an icon crosses the center strip.
 new ResizeObserver(([entry]) => {
   centreObserver?.disconnect();
   band.style.setProperty('--band-width', entry.contentRect.width + 'px');
   if (mobileLayout.matches) {
     band.style.setProperty('--tool-lap', dock.offsetWidth + 'px');
     band.style.setProperty('--tool-duration', dock.offsetWidth / 20 + 's');
+  } else {
+    const edge = Math.max(0, entry.contentRect.width / 2 - 1);
+    centreObserver = new IntersectionObserver(followTools, {root:band, rootMargin:'0px -' + edge + 'px'});
+    toolButtons.forEach(button => centreObserver.observe(button));
   }
-  const edge = Math.max(0, entry.contentRect.width / 2 - 1);
-  centreObserver = new IntersectionObserver(followTools, {
-    root:band, rootMargin:'0px -' + edge + 'px'
-  });
-  toolButtons.forEach(button => centreObserver.observe(button));
   followTools();
 }).observe(band);
 let toolsManuallyScrolled = false;
+let toolFocusFrame;
+function trackToolFocus() {
+  followTools();
+  toolFocusFrame = requestAnimationFrame(trackToolFocus);
+}
 function syncToolAutoplay() {
   const enabled = mobileLayout.matches && !reduced.matches && !toolsManuallyScrolled;
   band.classList.toggle('autoplay', enabled);
-  band.classList.toggle('playing', enabled && !document.hidden && band.classList.contains('visible'));
+  const playing = enabled && !document.hidden && band.classList.contains('visible');
+  band.classList.toggle('playing', playing);
+  cancelAnimationFrame(toolFocusFrame);
+  if (playing) toolFocusFrame = requestAnimationFrame(trackToolFocus);
 }
 function pauseToolAutoplay() {
   if (!band.classList.contains('autoplay')) return;
@@ -469,6 +496,7 @@ function pauseToolAutoplay() {
   toolsManuallyScrolled = true;
   syncToolAutoplay();
   band.scrollLeft = offset;
+  followTools();
 }
 band.addEventListener('pointerdown', pauseToolAutoplay, {passive:true});
 band.addEventListener('wheel', pauseToolAutoplay, {passive:true});
