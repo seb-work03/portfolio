@@ -115,7 +115,11 @@ function observeSections() {
   sections.forEach(section => navObserver.observe(section));
 }
 observeSections();
-addEventListener('resize', observeSections);
+let navResize;
+addEventListener('resize', () => {
+  clearTimeout(navResize);
+  navResize = setTimeout(observeSections, 180);
+});
 const headerObserver = new IntersectionObserver(([entry]) => header.classList.toggle('compact', !entry.isIntersecting));
 headerObserver.observe($('.pitch'));
 
@@ -376,12 +380,17 @@ const method = $('#metodo');
 const pin = $('.pin');
 let lastSection = 0;
 let frame = 0;
+let mobileMethodDistance = 0;
+new ResizeObserver(() => {
+  if (mobileLayout.matches) mobileMethodDistance = method.clientHeight - parseFloat(getComputedStyle(pin).minHeight);
+  followScroll();
+}).observe(method);
 function followScroll() {
   if (frame || reduced.matches || !method.classList.contains('visible')) return;
   frame = requestAnimationFrame(() => {
     frame = 0;
     const bounds = method.getBoundingClientRect();
-    const distance = bounds.height - pin.offsetHeight;
+    const distance = mobileLayout.matches ? mobileMethodDistance : bounds.height - pin.offsetHeight;
     if (distance < 10) return;
     const progress = Math.max(0, Math.min(1, -bounds.top / distance));
     const section = Math.round(progress * (steps.length - 1));
@@ -392,7 +401,6 @@ function followScroll() {
   });
 }
 addEventListener('scroll', followScroll, {passive:true});
-addEventListener('resize', followScroll);
 new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) requestAnimationFrame(followScroll);
 }).observe(method);
@@ -438,8 +446,38 @@ new ResizeObserver(([entry]) => {
   toolButtons.forEach(button => centreObserver.observe(button));
   followTools();
 }).observe(band);
+let autoplayFrame;
+let autoplayTime;
+let autoplayPosition = 0;
+function moveTools(now) {
+  if (autoplayTime !== undefined && dock.offsetWidth) {
+    autoplayPosition = (autoplayPosition + Math.min(now - autoplayTime, 50) * .02) % dock.offsetWidth;
+    band.scrollLeft = autoplayPosition;
+  }
+  autoplayTime = now;
+  autoplayFrame = requestAnimationFrame(moveTools);
+}
+function syncToolAutoplay() {
+  cancelAnimationFrame(autoplayFrame);
+  autoplayTime = undefined;
+  if (mobileLayout.matches && !reduced.matches && !document.hidden &&
+      band.classList.contains('visible') && !band.classList.contains('manual-scroll')) {
+    autoplayPosition = band.scrollLeft;
+    autoplayFrame = requestAnimationFrame(moveTools);
+  }
+}
+function pauseToolAutoplay() {
+  if (!mobileLayout.matches) return;
+  band.classList.add('manual-scroll');
+  syncToolAutoplay();
+}
+band.addEventListener('pointerdown', pauseToolAutoplay, {passive:true});
+band.addEventListener('wheel', pauseToolAutoplay, {passive:true});
+reduced.addEventListener('change', syncToolAutoplay);
+document.addEventListener('visibilitychange', syncToolAutoplay);
 new IntersectionObserver(([entry]) => {
   band.classList.toggle('visible', entry.isIntersecting);
+  syncToolAutoplay();
   if (entry.isIntersecting) followTools();
 }).observe(band);
 function configureToolInput() {
@@ -447,6 +485,7 @@ function configureToolInput() {
   clearTimeout(previewTimer);
   previewTimer = null;
   if (!mobileLayout.matches) band.scrollLeft = 0;
+  syncToolAutoplay();
   requestAnimationFrame(followTools);
 }
 mobileLayout.addEventListener('change', configureToolInput);
