@@ -249,6 +249,7 @@ h2 em { font-style: normal; color: #0759d4 }
 .positions button::before { content: ""; display: block; width: 9px; height: 9px; border-radius: 9px; background: #777e88; transition: width .25s }
 .positions button[aria-pressed=true]::before { width: 28px; background: #155cea }
 .case { max-width: 760px; text-align: center; margin: auto; animation: appear .5s both; justify-items: center }
+.case[hidden] { display:none }
 .case h3 { font-size: clamp(2rem,3.2vw,3rem) }
 .case p,.about p,.services article p,details p { font-size: clamp(1rem,1.3vw,1.15rem); line-height: 1.6; margin-top: 20px; color: #000 }
 .case small { display: block; color: #000; margin-top: 14px }
