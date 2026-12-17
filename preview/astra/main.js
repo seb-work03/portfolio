@@ -551,10 +551,14 @@ document.addEventListener('visibilitychange', () => document.body.classList.togg
 async function welcome() {
   const root = document.documentElement;
   const logo = $('.arrival-mark');
+  const counter = $('.arrival-progress');
+  const minimumDuration = 1800;
+  let frame;
   const target = $('.brand img');
   const controller = new AbortController();
   const options = { passive:true, signal:controller.signal };
   function finish() {
+    cancelAnimationFrame(frame);
     controller.abort();
     root.classList.remove('arriving', 'docking');
   }
@@ -570,8 +574,20 @@ async function welcome() {
     img.loading = 'eager';
     return img.decode();
   })]);
+  const started = performance.now();
+  function updateProgress(now) {
+    const percent = Math.min(99, 1 + Math.floor(98 * (now - started) / minimumDuration));
+    const label = percent + '%';
+    if (counter.textContent !== label) counter.textContent = label;
+    if (percent < 99) frame = requestAnimationFrame(updateProgress);
+  }
+  frame = requestAnimationFrame(updateProgress);
   try {
-    await Promise.race([Promise.all([ready, wait(700)]), wait(2300)]);
+    await Promise.all([wait(minimumDuration), Promise.race([ready, wait(2300)])]);
+    if (!root.classList.contains('arriving') || scrollY || reduced.matches) return;
+    cancelAnimationFrame(frame);
+    counter.textContent = '100%';
+    await wait(180);
     if (!root.classList.contains('arriving') || scrollY || reduced.matches) return;
     window.addEventListener('resize', finish, options);
     const start = logo.getBoundingClientRect();

@@ -916,5 +916,12 @@ body.page-idle *,body.page-idle *::before,body.page-idle *::after { animation-pl
 .arriving .pathways * { animation-play-state:paused !important }
 .arriving.docking header { visibility:visible; animation:bar-in .48s ease both }
 .arriving.docking .brand { visibility:hidden }
+.arrival-progress {
+  position:absolute; top:calc(100% + 24px); inset-inline:0; text-align:center;
+  color:#fff; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums;
+  letter-spacing:.08em; text-shadow:0 1px 9px #080f24;
+  transition:opacity .18s ease;
+}
+.arriving.docking .arrival-progress { opacity:0 }
 .arriving.docking .arrival-mark i { transition:opacity .28s; opacity:0 }
 @keyframes bar-in { from { opacity:0 } to { opacity:1 } }
