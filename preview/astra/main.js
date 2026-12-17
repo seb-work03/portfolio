@@ -84,7 +84,7 @@ $('.order').addEventListener('animationiteration', event => {
 
 const header = $('header');
 // Highlight the section that crosses a single reading line below the header.
-const navLinks = Array.from(document.querySelectorAll('#nav a'));
+const navLinks = Array.from(document.querySelectorAll('#nav a:not(.mobile-call)'));
 const nav = $('#nav');
 function placeMarker() {
   const link = nav.querySelector('[aria-current]');

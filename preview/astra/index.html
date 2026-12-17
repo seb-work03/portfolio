@@ -86,9 +86,9 @@
   </script>
   <link rel="icon" href="./media/brand-96.webp" type="image/webp">
   <link rel="preload" as="font" href="/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=12">
+  <link rel="stylesheet" href="./style.css?v=13">
   <noscript><style>.work :is(.pager,.cases,.positions) { display:none }</style></noscript>
-  <script defer src="./main.js?v=11"></script>
+  <script defer src="./main.js?v=12"></script>
 </head>
 <body id="top">
   <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
@@ -119,12 +119,13 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Sebastian Marzola, inizio"><img src="./media/brand-96.webp" alt="" width="34" height="34"></a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
       <nav id="nav" aria-label="Principale">
         <a href="#progetti">Progetti</a><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#chi-sono">Chi sono</a><a href="#faq">FAQ</a>
+        <a class="call compact-call mobile-call" href="#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
       </nav>
       <div class="actions">
         <a class="call compact-call" href="#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
-        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
       </div>
     </div>
   </header>

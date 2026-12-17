@@ -68,7 +68,7 @@ nav a { position: relative; transition: color .2s }
 }
 nav a:hover,footer a:hover,.email a:hover { color: var(--ice) }
 
-#menu { display: none }
+#menu, #nav .mobile-call { display:none }
 /* Leave room for the shoulders without scaling the face or the wave. */
 .hero { --portrait-tail:clamp(145px,30svh,370px); padding-bottom:var(--portrait-tail); padding-top:84px; text-align: center; background: radial-gradient(ellipse 66% 53% at 50% 77%,#12357577,transparent 95%),#090a0d }
 .pitch { position: relative; z-index: 2; padding: clamp(46px,6.6vh,86px) 16px 0 }
@@ -513,7 +513,11 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
 
 }
 @media (max-width: 760px) {
-  .questions h2 { top:64px; z-index:1; padding-block:12px; background:#090a0d; box-shadow:0 -70px #090a0d,0 8px 10px -8px #000; font-size:clamp(1.7rem,7.8vw,2.4rem) }
+  .questions h2 { top:59px; z-index:1; isolation:isolate; padding-block:12px 18px; font-size:clamp(1.7rem,7.8vw,2.4rem) }
+  .questions h2::before {
+    content:""; position:absolute; z-index:-1; inset:-8px -5vw 0; pointer-events:none;
+    background:linear-gradient(transparent,#090a0d 20% 72%,transparent);
+  }
   .questions h2 br { display:none }
   .questions summary { scroll-margin-top:145px }
   .bar { height: 66px }
@@ -527,16 +531,26 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   .case h3 { font-size: 1.65rem }
   .case { text-align: left; justify-items: start }
 
-  .actions { gap: 10px }
-  #menu { display: grid; place-content: center; width: 34px; height: 42px; gap: 5px }
-  #menu i { width: 22px; height: 1.5px; background: white; transition: transform .25s }
-  #menu[aria-expanded=true] i:first-child { transform: translateY(3.25px) rotate(45deg) }
-  #menu[aria-expanded=true] i:last-child { transform: translateY(-3.25px) rotate(-45deg) }
-  nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #0a0b0e; padding: 0 5% 12px; border-bottom: 1px solid var(--line) }
-  nav.open { display: grid; gap: 0; top: calc(100% + 6px); border: 1px solid var(--line); border-radius: 22px; padding: 8px 20px; background: #090c15fa }
-  nav a:first-child { border: 0 }
-  nav a[aria-current] { color: #99caff; padding-left: 12px; background: linear-gradient(90deg,#1765da40,transparent) }
-  nav a { padding-block: 15px; border-top: 1px solid var(--line) }
+  header,header.compact { width:min(84%,440px) }
+  header .actions { display:none }
+  header .bar { padding:2px 6px 2px 12px }
+  #menu { display:grid; place-content:center; justify-items:end; width:44px; height:44px; gap:5px }
+  #menu i { width:21px; height:1.5px; background:currentColor; transition:transform .28s, width .28s }
+  #menu i:last-child { width:14px }
+  #menu[aria-expanded=true] i:first-child { transform:translateY(3.25px) rotate(45deg) }
+  #menu[aria-expanded=true] i:last-child { width:21px; transform:translateY(-3.25px) rotate(-45deg) }
+  #nav {
+    display:grid; gap:0; position:absolute; inset:calc(100% + 8px) 0 auto; max-height:calc(100dvh - 82px);
+    overflow-y:auto; overscroll-behavior:contain; padding:8px 18px 16px;
+    background:#10131b; border:1px solid #ffffff36; border-radius:21px; box-shadow:0 12px 28px #0005;
+    transform-origin:top center; transform:translateY(-8px) scale(.98); opacity:0;
+    visibility:hidden; pointer-events:none;
+    transition:transform .32s cubic-bezier(.22,1,.36,1), opacity .22s, visibility 0s .32s;
+  }
+  #nav.open { transform:none; opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s }
+  #nav a:not(.mobile-call) { padding:12px 0; border-bottom:1px solid #ffffff23; font-size:1rem }
+  #nav a[aria-current] { color:#a5d2ff }
+  #nav .mobile-call { display:inline-flex; justify-self:start; margin-top:14px }
   h1 { font-size: clamp(1.42rem,7.65vw,3.5rem); line-height: 1.09 }
   h1 span { display: block; margin: auto }
   .pitch { padding: 44px 12px 0 }
@@ -549,7 +563,24 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   .stage { height: clamp(370px,76vw,445px); margin-top: 25px }
   .portrait img { position:absolute; left:52%; translate:-50% 0; height:min(137%,138vw) }
   .pathways { width: 96%; top: 72%; font-size: clamp(10px,2.7vw,12px); z-index: 3 }
-  .event { max-width: 46% }
+  .wire { height:96px; overflow:visible }
+  .wire::before {
+    height:50%; border:1px dashed #d1e9ff91; border-top:0;
+    border-radius:0 0 50% 50% / 0 0 100% 100%;
+  }
+  .wire i {
+    inset:0 auto auto 0; width:0; height:0;
+    offset-path:ellipse(50% 50% at 50% 50%); offset-distance:50%;
+    animation:travel-curve 6s ease-in-out infinite;
+  }
+  .wire i::after { width:5px; height:5px; margin:-2.5px 0 0 -2.5px; box-shadow:0 0 8px 2px #aee4ff }
+  @keyframes travel-curve {
+    0%,8% { offset-distance:50%; opacity:0 }
+    16%,78% { opacity:1 }
+    86%,100% { offset-distance:0%; opacity:0 }
+  }
+  @media (prefers-reduced-motion:reduce) { .wire i { display:none } }
+  .event { max-width: 46%; position:relative }
   .event { padding: 8px 9px; gap: 6px; border-radius: 10px }
   .event small { margin-top: 2px }
   .event b { display: none }
@@ -694,7 +725,7 @@ form small a { text-decoration:underline }
 @media(max-width:540px) { .contact-fields { grid-template-columns:1fr } }
 .tool-band { margin-top:36px; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent) }
 .tool-band:not(.visible) .rail { animation-play-state:paused }
-.rail { width:max-content; display:flex; animation:marquee 68s linear infinite }
+.rail { width:max-content; display:flex; animation:marquee 84s linear infinite }
 @keyframes marquee { to { transform:translateX(-50%) } }
 @media(hover:hover) { .tool-band:hover .rail { animation-play-state:paused } }
 .tool-band:has(:focus-visible) .rail { animation-play-state:paused }
@@ -719,10 +750,10 @@ form small a { text-decoration:underline }
 .tools p { max-width:100%; min-height:3.2em; font-size:1.02rem; margin:16px auto 0; text-wrap:balance }
 .tools strong { color:#0756ce; margin-right:6px }
 @media (max-width:760px) {
-  .method .duo { grid-template-columns:1fr; gap:12px; margin-top:38px }
+  .method .duo { grid-template-columns:1fr; gap:12px; margin-top:56px }
   .pin { padding-block:73px 32px }
   .method h2 { font-size:clamp(1.95rem,7.8vw,3rem) }
-  .steps .call { margin-top:14px }
+  .steps .call { display:flex; width:max-content; margin:18px auto 0 }
   .steps p { font-size:.94rem; line-height:1.45 }
   .blueprint { min-height:clamp(162px,26svh,260px) }
   .stack { width:min(42%,16svh,160px) }
@@ -730,7 +761,7 @@ form small a { text-decoration:underline }
   .steps { min-height:0 }
   .steps summary { gap:8px; line-height:1.25 }
   .tools { padding-top:36px }
-  .rail { animation-duration:52s }
+  .rail { animation-duration:70s }
   .dock button { font-size:12px; width:114px }
   .dock img { width:56px }
   .tools p { min-height:5em; font-size:1rem }
@@ -738,7 +769,7 @@ form small a { text-decoration:underline }
 }
 @media (max-width:760px) and (max-height:750px) {
   .pin { top:0; padding-block:74px 14px }
-  .method .duo { margin-top:24px; gap:7px }
+  .method .duo { margin-top:42px; gap:7px }
   .blueprint { min-height:20svh }
   .stack { width:min(38%,13svh) }
   .steps details { padding-block:10px }
