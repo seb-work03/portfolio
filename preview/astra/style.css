@@ -69,7 +69,8 @@ nav a { position: relative; transition: color .2s }
 nav a:hover,footer a:hover,.email a:hover { color: var(--ice) }
 
 #menu { display: none }
-.hero { padding-top: 84px; text-align: center; background: radial-gradient(ellipse 66% 53% at 50% 77%,#12357577,transparent 95%),#090a0d }
+/* Leave room for the shoulders without scaling the face or the wave. */
+.hero { --portrait-tail:clamp(145px,30svh,370px); padding-bottom:var(--portrait-tail); padding-top:84px; text-align: center; background: radial-gradient(ellipse 66% 53% at 50% 77%,#12357577,transparent 95%),#090a0d }
 .pitch { position: relative; z-index: 2; padding: clamp(46px,6.6vh,86px) 16px 0 }
 h1,h2,h3 { font-weight: 715; letter-spacing: -.065em; line-height: 1.03; text-wrap: balance }
 h1 { font-size: clamp(2.8rem,5.65vw,5.7rem); line-height: 1.025 }
@@ -122,15 +123,15 @@ a:hover .down { translate: 0 3px }
 .stage { height: clamp(370px,46vh,550px); margin-top: 18px; position: relative; isolation: isolate }
 .stage::before {
   position: absolute; content: ""; inset: -15% 0 0;
+  mask-image:linear-gradient(#000 74%,transparent);
   background: radial-gradient(ellipse 44% 55% at 50% 58%,#7bc6ff 0%,#146efeac 34%,#08377755 68%,transparent 100%);
 }
 .stage canvas { position: absolute; inset: -25% 0 0; width: max(1440px,200%); height: 125%; mask-image: linear-gradient(transparent,black 28%,black 79%,transparent) }
 .portrait { position: absolute; inset: 0; z-index: 1; pointer-events: none }
 .portrait img {
-  height: 148%; width: auto; max-width: min(100%, 84vw); object-fit: contain; object-position: center top; position: relative; left: 1%;
-  mask-image: linear-gradient(#000 56%,transparent 66%);
+  height:min(148%,84vw); width:auto; object-fit: contain; object-position: center top; position: relative; left: 1%;
+  mask-image:linear-gradient(#000 75%,#000e 81%,#0006 93%,transparent 100%);
 }
-.stage::after { content: ""; position: absolute; inset: 76% 0 -14px; background: linear-gradient(transparent,#090a0d 82%); z-index: 2 }
 .pathways {
   position: absolute; inset: 49% 0 auto; margin: auto; width: min(80vw,1150px);
   display: flex; align-items: center; justify-content: space-between; font-size: clamp(13px,1.1vw,17px);
@@ -179,7 +180,7 @@ a:hover .down { translate: 0 3px }
   @media (prefers-reduced-motion:no-preference) {
     .portrait { animation: rise linear both; animation-timeline: view(); animation-range: exit 0% exit 100% }
     .chrome-art { animation: swivel linear both; animation-timeline: view(); animation-range: entry 0% exit 100% }
-    @keyframes rise { to { transform: translateY(9%) } }
+    @keyframes rise { to { transform: translateY(4%) } }
     @keyframes swivel { from { transform: perspective(950px) rotateY(-18deg) translateY(30px) } to { transform: perspective(950px) rotateY(16deg) translateY(-30px) } }
   }
 }
@@ -189,14 +190,20 @@ a:hover .down { translate: 0 3px }
 h2 { font-size: clamp(2.75rem,min(5.1vw,8.4svh),4.6rem) }
 h2 em { font-style: normal; color: #0759d4 }
 
+/* One continuous gradient avoids a seam at fractional viewport sizes. */
 .work.paper::after { mask-image:linear-gradient(transparent,#000 var(--fade)) }
 .work.paper {
-  --overlap:clamp(60px,10svh,110px);
-  --fade:clamp(240px,36svh,390px);
-  margin-top:calc(-1 * var(--overlap)); padding-top:var(--fade); scroll-margin-top:calc(105px - var(--fade));
-  background:
-    linear-gradient(180deg,transparent 0%,#132e5a1a 13%,#416dae6b 32%,#8bb5f7c7 52%,#d1e4ff 70%,#edf3fc 87%,#f5f6f9 100%) top / 100% var(--fade) no-repeat,
-    linear-gradient(transparent var(--fade),#f5f6f9 var(--fade),#f5f6f9 72%,#e0eeff);
+  --fade:clamp(326px,50svh,585px);
+  margin-top:calc(-.5 * var(--fade)); padding-top:var(--fade); scroll-margin-top:calc(105px - var(--fade));
+  background:linear-gradient(180deg,
+    transparent, #1d42710a calc(var(--fade) * .10), #254b8338 calc(var(--fade) * .22),
+    #3d659793 calc(var(--fade) * .34), #648ab9ef calc(var(--fade) * .46),
+    #799ed0 calc(var(--fade) * .51), #b1cbed calc(var(--fade) * .65),
+    #dae8f9 calc(var(--fade) * .78), #f0f4fa calc(var(--fade) * .92),
+    #f5f6f9 var(--fade), #f5f6f9 72%, #e0eeff);
+}
+@media (max-width:760px) {
+  .work.paper { --fade:clamp(260px,34svh,340px) }
 }
 .questions details p a { color:var(--ice); text-decoration:underline; text-underline-offset:.2em }
 .work-head,.case,.duo,.grid { display: grid; align-items: center }
@@ -514,7 +521,7 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   header .bar { padding: 5px 8px 5px 10px }
   header .brand { gap: 8px; font-size: .9rem }
   .brand img { width: 29px; height: 29px }
-  .hero { padding-top: 74px }
+  .hero { --portrait-tail:clamp(144px,30vw,180px); padding-top:74px }
   .cases a[data-place="-1"] { transform: translateX(-88%) rotateY(25deg) scale(.8) }
   .cases a[data-place="1"] { transform: translateX(88%) rotateY(-25deg) scale(.8) }
   .case h3 { font-size: 1.65rem }
@@ -540,7 +547,7 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   .work-call { height:48px; gap:8px; padding-inline:17px; font-size:.9rem }
   .call.compact-call { height:39px; --knob:38px; padding-inline:49px 13px; font-size:.81rem }
   .stage { height: clamp(370px,76vw,445px); margin-top: 25px }
-  .portrait img { position:absolute; left:52%; translate:-50% 0; height:137%; max-width:138% }
+  .portrait img { position:absolute; left:52%; translate:-50% 0; height:min(137%,138vw) }
   .pathways { width: 96%; top: 72%; font-size: clamp(10px,2.7vw,12px); z-index: 3 }
   .event { max-width: 46% }
   .event { padding: 8px 9px; gap: 6px; border-radius: 10px }
@@ -595,7 +602,7 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
 .pin {
   display:grid; align-items:center;
   background: radial-gradient(ellipse at 18% 63%,#3184fc,transparent 58%),linear-gradient(130deg,#0557cb,#032268);
-  padding-block: 94px 50px;
+  padding-block:86px 92px;
 }
 .method h2 { text-align:center; font-size:clamp(2.4rem,6.6vh,4.35rem) }
 @media (prefers-reduced-motion:no-preference) {
@@ -713,7 +720,7 @@ form small a { text-decoration:underline }
 .tools strong { color:#0756ce; margin-right:6px }
 @media (max-width:760px) {
   .method .duo { grid-template-columns:1fr; gap:12px; margin-top:30px }
-  .pin { padding-block:79px 26px }
+  .pin { padding-block:73px 32px }
   .method h2 { font-size:clamp(1.95rem,7.8vw,3rem) }
   .steps .call { margin-top:14px }
   .steps p { font-size:.94rem; line-height:1.45 }
@@ -728,6 +735,13 @@ form small a { text-decoration:underline }
   .dock img { width:56px }
   .tools p { min-height:5em; font-size:1rem }
   .tools strong { display:block; margin:0 0 5px }
+}
+@media (max-width:760px) and (max-height:750px) {
+  .pin { top:0; padding-block:74px 14px }
+  .method .duo { margin-top:10px; gap:7px }
+  .blueprint { min-height:20svh }
+  .stack { width:min(38%,13svh) }
+  .steps details { padding-block:10px }
 }
 @container (max-width:320px) {
   .dashboard,.window { width:100% }
@@ -775,7 +789,7 @@ form small a { text-decoration:underline }
 
 /* Keep the portrait and both examples in the first screen on wide displays. */
 @media (min-width:761px) {
-  .hero { display:flex; flex-direction:column; min-height:min(100svh,1100px); padding-top:clamp(74px,10svh,90px) }
+  .hero { display:flex; flex-direction:column; min-height:calc(min(100svh,1100px) + var(--portrait-tail)); padding-top:clamp(74px,10svh,90px) }
   .pitch { padding-top:clamp(15px,calc(7svh - 30px),52px) }
   h1 { font-size:clamp(2.7rem,min(5.45vw,9.6svh),5.4rem) }
   .pitch p,.lead { font-size:clamp(1.05rem,min(1.35vw,2.4svh),1.24rem); margin-top:clamp(12px,2.1svh,22px) }
@@ -815,20 +829,24 @@ form small a { text-decoration:underline }
   .time label[for="task"] { margin-top:16px }
   .ticket { padding-block:38px 26px; margin-bottom:26px }
   .questions details { padding-block:18px }
-  .pin { padding-block:82px 26px; top:min(0px,100svh - 610px) }
+  .pin { padding-block:76px 60px; top:min(0px,100svh - 610px) }
   .method .duo { margin-top:18px }
   .chrome-art { height:365px; width:min(100%,410px); margin:auto }
   .tools { padding-top:24px }
   .dock img { width:62px }
 }
 
+@media (min-width:761px) and (max-aspect-ratio:1/1) {
+  .hero { min-height:auto; --portrait-tail:min(30svh,31vw) }
+  .stage { flex-basis:min(55svh,57vw) }
+  .work.paper { --fade:min(50svh,51vw) }
+}
 @media (min-width:761px) and (max-width:1250px) {
   .pathways { width:92% }
   .event { gap: .65em; padding: .8em }
   .event b { display:none }
 }
 @media (min-width:761px) and (max-width:920px) {
-  .portrait img { max-width:86% }
   .event { font-size:12px }
 }
 @media (max-width:760px) {
