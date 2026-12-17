@@ -86,7 +86,7 @@
   </script>
   <link rel="icon" href="./media/brand-96.webp" type="image/webp">
   <link rel="preload" as="font" href="/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=15">
+  <link rel="stylesheet" href="./style.css?v=16">
   <noscript><style>.work :is(.pager,.cases,.positions) { display:none }</style></noscript>
   <script defer src="./main.js?v=14"></script>
 </head>
@@ -145,7 +145,15 @@
         <div class="portrait"><img src="/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png" alt="Sebastian Marzola, sviluppatore web e AI specialist" width="1254" height="1254" fetchpriority="high"></div>
         <div class="pathways" aria-hidden="true">
           <div class="event order"><i><svg aria-hidden="true" class="icon"><use href="#bag"/></svg></i><div>Nuovo prodotto<small>Foto e specifiche</small></div></div>
-          <div class="wire"><i></i></div>
+          <div class="wire">
+            <i></i>
+            <svg class="wire-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path id="wire-route" d="M0 0 C19 0 17 94 50 94 S81 0 100 0"/>
+              <circle class="wire-signal" r="1.25">
+                <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.08;.86;1"><mpath href="#wire-route"/></animateMotion>
+              </circle>
+            </svg>
+          </div>
           <div class="event stock"><i><svg aria-hidden="true" class="icon box"><use href="#robot"/></svg></i><div>Bozza con AI<small>Titolo, descrizione, attributi e contenuti</small></div><b><svg aria-hidden="true" class="icon check"><use href="#check"/></svg></b></div>
         </div>
       </div>

@@ -147,6 +147,7 @@ a:hover .down { translate: 0 3px }
 .event i svg { width: 1.5em; height: 1.5em }
 .event b { border-radius: 50%; width: 1.3em; height: 1.3em; color: #92d3ff }
 .event b svg { width: .87em; height: .87em; stroke-width: 3 }
+.wire-curve { display:none }
 .wire { position: relative; flex: 1; height: 38px; overflow: hidden }
 .wire::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px dashed #e2f4ffce }
 .wire i { display: block; position: absolute; inset: 50% 0 auto; animation: travel 6s ease-in-out infinite }
@@ -567,25 +568,15 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   .pathways { width: 96%; top: 72%; font-size: clamp(10px,2.7vw,12px); z-index: 3 }
   .wire {
     position:absolute; inset:50% var(--wire-end,18%) auto var(--wire-start,18%);
-    height:56px; transform:translateY(-50%); overflow:visible; pointer-events:none;
+    height:70px; z-index:0; overflow:visible; pointer-events:none;
   }
-  .wire::before {
-    height:50%; border:1px dashed #cfe7ff8c; border-top:0;
-    border-radius:0 0 50% 50% / 0 0 100% 100%;
-  }
-  .wire i {
-    inset:0 auto auto 0; width:0; height:0;
-    offset-path:ellipse(50% 50% at 50% 50%); offset-distance:50%;
-    animation:travel-curve 6s ease-in-out infinite;
-  }
-  .wire i::after { width:5px; height:5px; margin:-2.5px 0 0 -2.5px; box-shadow:0 0 8px 2px #aee4ff }
-  @keyframes travel-curve {
-    0%,8% { offset-distance:50%; opacity:0 }
-    16%,78% { opacity:1 }
-    86%,100% { offset-distance:0%; opacity:0 }
-  }
-  @media (prefers-reduced-motion:reduce) { .wire i { display:none } }
-  .event { max-width: 46%; position:relative }
+  .wire::before,.wire i { display:none }
+  .wire-curve { display:block; width:100%; height:100%; overflow:visible }
+  .wire-curve path { fill:none; stroke:#d4ecffad; stroke-width:1; stroke-dasharray:2 4; vector-effect:non-scaling-stroke }
+  .wire-signal { fill:#edfaff; filter:drop-shadow(0 0 3px #79c7ff); animation:wire-signal 6s linear infinite }
+  @keyframes wire-signal { 0%,8%,86%,100% { opacity:0 } 16%,78% { opacity:1 } }
+  @media (prefers-reduced-motion:reduce) { .wire-signal { display:none } }
+  .event { max-width:46%; position:relative; z-index:1; background:linear-gradient(125deg,#203250,#0a1427) }
   .event { padding: 8px 9px; gap: 6px; border-radius: 10px }
   .event small { margin-top: 2px }
   .event b { display: none }
