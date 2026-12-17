@@ -154,27 +154,6 @@ const projects = [
     'Per la Polisportiva Stella di Rimini ho riunito iscritti, ordini e fatturato in un gestionale. La segreteria può consultare i dati per disciplina sportiva e categoria.', true],
 ];
 
-const pathways = $('.pathways');
-const eventCards = [...pathways.querySelectorAll('.event')];
-const wireRoute = $('#wire-route');
-const wireObserver = new ResizeObserver(() => {
-  const [first, second] = eventCards;
-  const left = first.offsetWidth / 2;
-  const right = second.offsetWidth / 2;
-  const width = pathways.clientWidth - left - right;
-  const firstBottom = first.offsetHeight / 2 - 1;
-  const secondBottom = second.offsetHeight / 2 - 1;
-  const depth = Math.max(firstBottom, secondBottom) + 52;
-  pathways.style.setProperty('--wire-start', left + 'px');
-  pathways.style.setProperty('--wire-end', right + 'px');
-  // Begin just behind each card's bottom edge and keep the two halves tangent at the midpoint.
-  wireRoute.setAttribute('d',
-    'M 0 ' + firstBottom +
-    ' C ' + width * .07 + ' ' + (firstBottom + 32) + ', ' + width * .25 + ' ' + depth + ', ' + width * .5 + ' ' + depth +
-    ' S ' + width * .93 + ' ' + (secondBottom + 32) + ', ' + width + ' ' + secondBottom);
-});
-[pathways, ...eventCards].forEach(element => wireObserver.observe(element));
-
 let selected = 0;
 const deck = $('.cases');
 const positions = $('.positions');
@@ -237,8 +216,10 @@ deck.onkeydown = event => {
   if (event.key === 'ArrowLeft') selectProject(selected - 1);
 };
 let drag;
+let suppressProjectClick = false;
 deck.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0) return;
+  suppressProjectClick = false;
   drag = { x:event.clientX, y:event.clientY, dx:0, started:performance.now() };
   event.target.setPointerCapture(event.pointerId);
 });
@@ -246,7 +227,7 @@ deck.addEventListener('dragstart', event => event.preventDefault());
 deck.addEventListener('pointermove', event => {
   if (!event.isPrimary || !drag) return;
   const dx = event.clientX - drag.x;
-  if (!drag.dx && (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(event.clientY - drag.y))) return;
+  if (!drag.dx && (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(event.clientY - drag.y))) return;
   drag.dx = dx;
   deck.classList.add('dragging');
   const limit = deck.clientWidth * .86;
@@ -258,15 +239,20 @@ function finishSwipe(event) {
   drag = undefined;
   deck.classList.remove('dragging');
   deck.style.removeProperty('--drag-x');
-  if (event.type === 'pointercancel' || Math.abs(dx) < 7) return;
-  const threshold = performance.now() - started < 260 ? 30 : deck.clientWidth * .17;
-  if (Math.abs(dx) >= threshold) selectProject(selected - Math.sign(dx));
-  const suppress = click => { click.preventDefault(); click.stopPropagation(); };
-  deck.addEventListener('click', suppress, { capture:true, once:true });
-  setTimeout(() => deck.removeEventListener('click', suppress, true), 350);
+  if (event.type === 'pointercancel' || Math.abs(dx) < 5) return;
+  const quick = performance.now() - started < 260;
+  const threshold = event.pointerType === 'touch' ? (quick ? 12 : 18) : (quick ? 30 : deck.clientWidth * .17);
+  if (Math.abs(dx) >= threshold) selectProject(selected + (dx < 0 ? 1 : -1));
+  suppressProjectClick = true;
 }
 deck.addEventListener('pointerup', finishSwipe);
 deck.addEventListener('pointercancel', finishSwipe);
+deck.addEventListener('click', event => {
+  if (!suppressProjectClick || !event.detail) return;
+  suppressProjectClick = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
 
 // The service examples use only local sample data.
 function replay(node) {
@@ -423,7 +409,8 @@ const uses = [...dock.children].map(button => button.dataset.description);
 const duplicate = dock.cloneNode(true);
 duplicate.setAttribute('aria-hidden', 'true');
 duplicate.querySelectorAll('button').forEach(button => button.tabIndex = -1);
-$('.rail').append(duplicate);
+const rail = $('.rail');
+rail.append(duplicate);
 const band = $('.tool-band');
 const toolButtons = [...band.querySelectorAll('button')];
 let shownTool = -1;
@@ -435,7 +422,7 @@ function selectTool(index) {
   toolButtons.forEach((item, i) => item.setAttribute('aria-pressed', i % uses.length === index));
   $('.tools strong').textContent = toolButtons[index].getAttribute('aria-label');
   $('.tools p span').textContent = uses[index];
-  replay($('.tools p'));
+  if (!mobileLayout.matches) replay($('.tools p'));
 }
 
 function followTools() {
@@ -452,6 +439,10 @@ function followTools() {
 new ResizeObserver(([entry]) => {
   centreObserver?.disconnect();
   band.style.setProperty('--band-width', entry.contentRect.width + 'px');
+  if (mobileLayout.matches) {
+    band.style.setProperty('--tool-lap', dock.offsetWidth + 'px');
+    band.style.setProperty('--tool-duration', dock.offsetWidth / 20 + 's');
+  }
   const edge = Math.max(0, entry.contentRect.width / 2 - 1);
   centreObserver = new IntersectionObserver(followTools, {
     root:band, rootMargin:'0px -' + edge + 'px'
@@ -459,30 +450,20 @@ new ResizeObserver(([entry]) => {
   toolButtons.forEach(button => centreObserver.observe(button));
   followTools();
 }).observe(band);
-let autoplayFrame;
-let autoplayTime;
-let autoplayPosition = 0;
-function moveTools(now) {
-  if (autoplayTime !== undefined && dock.offsetWidth) {
-    autoplayPosition = (autoplayPosition + Math.min(now - autoplayTime, 50) * .02) % dock.offsetWidth;
-    band.scrollLeft = autoplayPosition;
-  }
-  autoplayTime = now;
-  autoplayFrame = requestAnimationFrame(moveTools);
-}
+let toolsManuallyScrolled = false;
 function syncToolAutoplay() {
-  cancelAnimationFrame(autoplayFrame);
-  autoplayTime = undefined;
-  if (mobileLayout.matches && !reduced.matches && !document.hidden &&
-      band.classList.contains('visible') && !band.classList.contains('manual-scroll')) {
-    autoplayPosition = band.scrollLeft;
-    autoplayFrame = requestAnimationFrame(moveTools);
-  }
+  const enabled = mobileLayout.matches && !reduced.matches && !toolsManuallyScrolled;
+  band.classList.toggle('autoplay', enabled);
+  band.classList.toggle('playing', enabled && !document.hidden && band.classList.contains('visible'));
 }
 function pauseToolAutoplay() {
-  if (!mobileLayout.matches) return;
-  band.classList.add('manual-scroll');
+  if (!band.classList.contains('autoplay')) return;
+  // Transfer the visible CSS transform to native scrolling before the swipe starts.
+  const transform = getComputedStyle(rail).transform;
+  const offset = transform === 'none' ? 0 : -new DOMMatrixReadOnly(transform).m41;
+  toolsManuallyScrolled = true;
   syncToolAutoplay();
+  band.scrollLeft = offset;
 }
 band.addEventListener('pointerdown', pauseToolAutoplay, {passive:true});
 band.addEventListener('wheel', pauseToolAutoplay, {passive:true});

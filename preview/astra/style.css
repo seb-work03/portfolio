@@ -147,7 +147,6 @@ a:hover .down { translate: 0 3px }
 .event i svg { width: 1.5em; height: 1.5em }
 .event b { border-radius: 50%; width: 1.3em; height: 1.3em; color: #92d3ff }
 .event b svg { width: .87em; height: .87em; stroke-width: 3 }
-.wire-curve { display:none }
 .wire { position: relative; flex: 1; height: 38px; overflow: hidden }
 .wire::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px dashed #e2f4ffce }
 .wire i { display: block; position: absolute; inset: 50% 0 auto; animation: travel 6s ease-in-out infinite }
@@ -565,22 +564,7 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
   .call.compact-call { height:39px; --knob:38px; padding-inline:49px 13px; font-size:.81rem }
   .stage { height:clamp(320px,51svh,clamp(370px,76vw,445px)); margin-top:clamp(14px,calc(10svh - 59px),25px) }
   .portrait img { position:absolute; left:52%; translate:-50% 0; height:min(137%,138vw) }
-  .pathways { width: 96%; top: 72%; font-size: clamp(10px,2.7vw,12px); z-index: 3 }
-  .wire {
-    position:absolute; inset:50% var(--wire-end,18%) auto var(--wire-start,18%);
-    height:104px; z-index:0; overflow:visible; pointer-events:none;
-  }
-  .wire::before,.wire i { display:none }
-  .wire-curve { display:block; width:100%; height:100%; overflow:visible }
-  .wire-curve path { fill:none; stroke:#d4ecffad; stroke-width:1; stroke-dasharray:2 4; vector-effect:non-scaling-stroke }
-  .wire-signal { fill:#edfaff; filter:drop-shadow(0 0 3px #79c7ff); animation:wire-signal 6s linear infinite }
-  @keyframes wire-signal { 0%,8%,86%,100% { opacity:0 } 16%,78% { opacity:1 } }
-  @media (prefers-reduced-motion:reduce) { .wire-signal { display:none } }
-  .event { max-width:46%; position:relative; z-index:1; background:linear-gradient(125deg,#203250,#0a1427) }
-  .event { padding: 8px 9px; gap: 6px; border-radius: 10px }
-  .event small { margin-top: 2px }
-  .event b { display: none }
-  .event i { width: 2.2em; height: 2.2em }
+  .pathways { display:none }
 
   .stage::before { background: radial-gradient(ellipse 75% 55% at 50% 55%,#5fb0ff,#1161df9c 45%,transparent 100%) }
 
@@ -756,10 +740,18 @@ form small a { text-decoration:underline }
     --tool-slot:114px; overflow-x:auto; scrollbar-width:none; scroll-behavior:auto;
   }
   .tool-band::-webkit-scrollbar { display:none }
-  .tool-band .rail { animation:none; padding-inline:max(0px,calc((var(--band-width, 0px) - var(--tool-slot)) / 2)) }
-  .tool-band.manual-scroll { scroll-snap-type:x proximity }
-  .tool-band.manual-scroll .dock[aria-hidden] { display:none }
-  .tool-band .dock button { pointer-events:none; scroll-snap-align:center }
+  .tool-band { --tool-gutter:max(0px,calc((var(--band-width, 0px) - var(--tool-slot)) / 2)) }
+  .tool-band .rail { animation:none; padding-inline:var(--tool-gutter) }
+  .tool-band.autoplay .rail { animation:mobile-marquee var(--tool-duration) linear infinite; will-change:transform }
+  .tool-band.autoplay:not(.playing) .rail { animation-play-state:paused }
+  @keyframes mobile-marquee {
+    from { transform:translateX(calc(-1 * var(--tool-gutter))) }
+    to { transform:translateX(calc(-1 * (var(--tool-gutter) + var(--tool-lap)))) }
+  }
+  .tool-band .dock button { pointer-events:none }
+  .dock button[aria-pressed=true] img { transform:rotateX(15deg) rotateY(-17deg) rotate(-6deg); transition:none }
+  .dock button:nth-child(even)[aria-pressed=true] img { transform:rotateX(12deg) rotateY(17deg) rotate(6deg) }
+  .dock button[aria-pressed=true]::after { font-weight:550 }
   .dock button { font-size:12px; width:114px }
   .dock img { width:56px }
   .tools p { min-height:5em; font-size:1rem }
@@ -870,9 +862,6 @@ form small a { text-decoration:underline }
 }
 @media (min-width:761px) and (max-width:920px) {
   .event { font-size:12px }
-}
-@media (max-width:760px) {
-  body:has(#sm-consent:not([hidden])) .pathways { top:70% }
 }
 
 /* Keep decorative work inside its own paint region. */
