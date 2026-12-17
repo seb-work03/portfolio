@@ -11,14 +11,14 @@ function drawRelief() {
   canvas.height = height * ratio;
   context.scale(ratio, ratio);
   const density = width < 768 ? 32 : 58;
+  const ridge = (u, center, span) => Math.max(0, 1 - Math.abs(u - center) / span);
   for (let row = 0; row < density; row++) {
     const t = row / density;
     context.beginPath();
     for (let x = 0; x <= width; x += 2) {
       const u = x / width;
-      const ridge = (center, span) => Math.max(0, 1 - Math.abs(u - center) / span);
-      const peaks = .29 * ridge(.102 + t * .1, .19) + .21 * ridge(.24, .12)
-        + .2 * ridge(.76 - t * .07, .16) + .34 * ridge(.91 - t * .1, .18);
+      const peaks = .29 * ridge(u, .102 + t * .1, .19) + .21 * ridge(u, .24, .12)
+        + .2 * ridge(u, .76 - t * .07, .16) + .34 * ridge(u, .91 - t * .1, .18);
       const edge = .013 * Math.sin(121 * u + 2 * t) + .007 * Math.cos(202 * u - 3 * t)
         + .003 * Math.sin(530 * u + 12 * t);
       const y = .52 + .42 * t - (peaks + edge) * (1 - .63 * t) + .042 * Math.sin(17 * u + t * 5);
@@ -41,13 +41,15 @@ for (let i = 0; i < pixels.data.length; i += 4) {
 brush.putImageData(pixels,0,0);
 document.body.style.setProperty('--grain','url(' + grain.toDataURL() + ')');
 
-const observe = new IntersectionObserver(entries => {
+// Reveal the text once. Only run the diagram and scanner while visible.
+const reveal = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
-    target.classList.toggle('in-view', isIntersecting);
-    if (isIntersecting) target.classList.add('seen');
+    if (!isIntersecting) continue;
+    target.classList.add('seen');
+    reveal.unobserve(target);
   }
 });
-document.querySelectorAll('.story .wrap,.mapping,.growth .wrap,.results .wrap,.outro h2').forEach(el => observe.observe(el));
+document.querySelectorAll('.story .wrap,.growth .wrap,.results .wrap,.outro h2').forEach(el => reveal.observe(el));
 
 const links = [...document.querySelectorAll('.masthead nav a')];
 const sections = links.map(a => document.querySelector(a.hash));
@@ -58,24 +60,43 @@ const mapping = document.querySelector('.mapping');
 const visual = document.querySelector('.visual');
 const stages = [...document.querySelectorAll('.stages article')];
 const mobile = matchMedia('(max-width:760px) and (min-height:581px)');
+const nativeScroll = CSS.supports('animation-timeline: scroll(root)') && CSS.supports('view-timeline: --map block');
+const visibility = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    target.classList.toggle('in-view',isIntersecting);
+    if (isIntersecting && target === mapping) target.classList.add('entered');
+  }
+}, {rootMargin:'64px 0px'});
+visibility.observe(mapping);
+visibility.observe(visual);
+
 let currentSection = -1;
 let currentStage = -1;
 let queued = false;
+let layout;
 const clamp = n => Math.max(0, Math.min(n, 1));
 
-// Keep layout reads together. On phones the sticky product occupies the top of the reading area.
+// Use document coordinates so scrolling never has to force layout.
+function measure() {
+  const height = document.documentElement.clientHeight;
+  const top = el => el.getBoundingClientRect().top + scrollY;
+  const readingLine = mobile.matches ? (height + visual.offsetHeight + 57) / 2 : height * .54;
+  layout = {
+    sections: sections.map(el => top(el) - height * .32),
+    stages: stages.map(el => top(el) - readingLine),
+    heroEnd: top(showroom) + showroom.offsetHeight,
+    mapStart: top(mapping) - height,
+    mapRange: height + mapping.offsetHeight,
+    distance: Math.max(1, document.documentElement.scrollHeight - height),
+  };
+  schedule();
+}
+
 function render() {
   queued = false;
-  const height = document.documentElement.clientHeight;
-  const distance = document.documentElement.scrollHeight - height;
-  const section = sections.findLastIndex(el => el.getBoundingClientRect().top <= height * .32);
-  const readingLine = mobile.matches ? (height + visual.offsetHeight + 57) / 2 : height * .54;
-  const stage = Math.max(0, stages.findLastIndex(el => el.getBoundingClientRect().top <= readingLine));
-  const hero = showroom.getBoundingClientRect();
-  const layers = mapping.getBoundingClientRect();
-  const offset = clamp((height - layers.top) / (height + layers.height));
-  const shift = clamp(scrollY / (hero.bottom + scrollY));
-  progress.style.transform = 'scaleX(' + clamp(scrollY / distance) + ')';
+  const y = scrollY;
+  const section = layout.sections.findLastIndex(start => y >= start);
+  const stage = Math.max(0,layout.stages.findLastIndex(start => y >= start));
   if (section !== currentSection) {
     links.forEach((link,i) => {
       if (section === i) link.setAttribute('aria-current','location');
@@ -88,21 +109,30 @@ function render() {
     stages.forEach((el,i) => el.classList.toggle('active',i === stage));
     currentStage = stage;
   }
-  if (hero.bottom >= -50 || !motion.matches) {
-    showroom.style.setProperty('--shift',motion.matches ? shift.toFixed(4) : '0');
+  if (motion.matches && y < layout.heroEnd + 50) {
+    showroom.style.setProperty('--shift',clamp(y / layout.heroEnd).toFixed(4));
   }
-  if ((layers.bottom >= -50 && layers.top < height + 50) || !motion.matches) {
-    stack.style.rotate = motion.matches ? ((offset - .5) * 21).toFixed(2) + 'deg' : 'none';
+  if (!nativeScroll) {
+    progress.style.transform = 'scaleX(' + clamp(y / layout.distance) + ')';
+    const offset = (y - layout.mapStart) / layout.mapRange;
+    if (motion.matches && offset >= 0 && offset <= 1) {
+      stack.style.rotate = ((offset - .5) * 21).toFixed(2) + 'deg';
+    }
   }
 }
+
 function schedule() {
   if (queued) return;
   queued = true;
   requestAnimationFrame(render);
 }
-new IntersectionObserver(([entry]) => visual.classList.toggle('in-view',entry.isIntersecting)).observe(visual);
-new ResizeObserver(schedule).observe(document.body);
+new ResizeObserver(measure).observe(document.body);
 window.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',schedule);
-motion.addEventListener('change',schedule);
-render();
+window.addEventListener('resize',measure);
+motion.addEventListener('change',() => {
+  stack.style.removeProperty('rotate');
+  showroom.style.removeProperty('--shift');
+  schedule();
+});
+document.fonts.ready.then(measure);
+measure();

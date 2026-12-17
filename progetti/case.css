@@ -1,7 +1,7 @@
 :root { --ease:cubic-bezier(.22,.85,.25,1); --pad-y:clamp(74px,8.5vw,142px); scroll-padding-top:68px }
 .masthead {
-  position:sticky; top:0; z-index:5; isolation:isolate; background:#090c12ec;
-  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-bottom:1px solid #ffffff24;
+  position:sticky; top:0; z-index:5; isolation:isolate; background:#090c12f7;
+  border-bottom:1px solid #ffffff24;
 }
 .rail,.origin,.back,.masthead nav { display:flex; align-items:center }
 .rail { width:min(92%,1400px); height:68px; margin:auto; justify-content:space-between; font-size:.92rem }
@@ -119,7 +119,11 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   mask-image:radial-gradient(ellipse,#000 22%,transparent 71%);
 }
 .wires { position:absolute; left:23%; top:0; width:54%; height:100%; fill:none; stroke:#8abfff8c; stroke-width:1.3px }
-.wires use { stroke:#def5ff; stroke-dasharray:20 175; stroke-width:2px }
+.signal { position:absolute; inset:50% 23% auto; height:2px; pointer-events:none }
+.signal::before {
+  content:""; position:absolute; left:0; top:-1px; width:10%; height:100%; opacity:0;
+  background:linear-gradient(90deg,transparent,#dcf4ff); border-radius:4px;
+}
 .ports { display:flex; flex-direction:column; justify-content:space-between; height:100%; width:23%; z-index:1 }
 .ports span {
   display:flex; align-items:center; gap:1.05em; font-size:clamp(14px,1.94cqw,20px); font-weight:560; height:25%;
@@ -196,11 +200,14 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
 .growth { padding:0 0 var(--pad-y); background:white }
 .growth .wrap { padding-top:var(--pad-y); border-top:1px solid #c7d8f1 }
 .results { padding:var(--pad-y) 0; background:radial-gradient(ellipse at 50% 0%,#123e7e,transparent 75%),#090a0d }
-.outcomes { display:grid; grid-template-columns:1fr 1fr; gap:8%; margin:clamp(42px,5vw,72px) 0; text-align:left }
+.outcomes { display:grid; grid-template-columns:1fr 1fr; gap:8%; margin:clamp(42px,5vw,72px) 0; text-align:center }
 .outcomes article { border-top:1px solid #ffffff42; padding-top:32px }
+.outcomes article p { max-width:44ch; margin-inline:auto; text-wrap:balance }
 .outcomes svg { width:48px; height:48px; color:#80bdff; margin-bottom:20px }
 .outro { background:#090a0d; padding:clamp(20px,4vw,65px) 5% 38px }
-.outro p { margin:22px auto 30px; max-width:530px; text-wrap:balance }
+.outro h2 { font-size:clamp(2rem,4.35vw,4.15rem); max-width:1200px; margin:auto }
+.outro h2 em { display:block; text-wrap:balance }
+.outro p { margin:22px auto 30px; max-width:570px; text-wrap:balance }
 
 @media(max-width:900px) {
   .masthead nav { gap:16px; font-size:.84rem }
@@ -229,6 +236,7 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .ports { flex-direction:row; width:100%; height:22% }
   .ports span { flex-direction:column; gap:4px; padding:0; width:31.5%; justify-content:center; height:100%; font-size:clamp(11px,3.55cqw,15px) }
   .wires { left:26%; top:5%; width:48%; height:90%; transform:rotate(90deg) }
+  .signal { inset:50% 26% auto; transform:rotate(90deg) }
   .stack { width:31%; height:50%; top:24%; left:34.5% }
   .automation h2 { margin-bottom:18px }
   .visual { z-index:1; top:57px; background:white; padding:14px 0; box-shadow:0 10px 12px white }
@@ -250,10 +258,16 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .phone { animation:phone-in 1.05s .48s var(--ease) backwards }
   .hero-links { animation:arrive .8s .65s var(--ease) backwards }
   .seen { animation:arrive .85s var(--ease) backwards }
-  .in-view .wires use { animation:transfer 2s linear infinite }
+  .entered .ports { animation:arrive .5s var(--ease) backwards }
+  .entered .targets { animation-delay:.08s }
+  .in-view .signal::before { animation:transfer 2.4s .35s ease-in-out infinite }
   .in-view .stack img { animation:float 3s ease-in-out infinite alternate }
   .in-view[data-stage="2"] .photo i { animation:scan 3.2s ease-in-out infinite }
-  @keyframes transfer { to { stroke-dashoffset:-195 } }
+  @keyframes transfer {
+    0% { transform:translateX(0); opacity:0 }
+    12%,74% { opacity:1 }
+    88%,100% { transform:translateX(900%); opacity:0 }
+  }
   @keyframes float { to { translate:0 -8% } }
   @keyframes scan { 0% { opacity:0 } 15%,55% { opacity:1 } 70%,100% { transform:translateY(40cqw); opacity:0 } }
   @keyframes arrive { from { opacity:0; transform:translateY(22px) } }
@@ -261,7 +275,17 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   @keyframes open-lid { from { transform:rotateX(-72deg) } }
   @keyframes phone-in { from { opacity:0; transform:translate3d(35%,45%,-170px) rotateY(-55deg) rotateZ(13deg) } }
 }
+@supports (animation-timeline:scroll(root)) and (view-timeline:--map block) {
+  @media(prefers-reduced-motion:no-preference) {
+    .progress { animation:reading linear both; animation-timeline:scroll(root) }
+    .mapping { view-timeline:--map block }
+    .stack { animation:tilt linear both; animation-timeline:--map }
+    @keyframes reading { to { transform:scaleX(1) } }
+    @keyframes tilt { from { transform:rotate(-10.5deg) } to { transform:rotate(10.5deg) } }
+  }
+}
 @media(prefers-reduced-motion:reduce) {
+  .progress { display:none }
   :root { scroll-behavior:auto }
   *,*::before,*::after { animation:none !important; transition:none !important }
 }
