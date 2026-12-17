@@ -34,7 +34,9 @@ const stage = $('.stage');
 function drawField() {
   const width = Math.max(720, stage.clientWidth);
   const height = stage.clientHeight * 1.25;
-  const scale = Math.min(1.5, devicePixelRatio, 2200 / width);
+  if (drawField.size === width + ':' + height) return;
+  drawField.size = width + ':' + height;
+  const scale = Math.min(1.25, devicePixelRatio, 1400 / width);
   stage.querySelectorAll('canvas').forEach((canvas, layer) => {
     canvas.width = 2 * Math.round(width * scale);
     canvas.height = height * scale;
@@ -57,7 +59,8 @@ function drawField() {
     ctx.drawImage(canvas, 0, 0, period, canvas.height, period, 0, period, canvas.height);
   });
 }
-new ResizeObserver(drawField).observe(stage);
+let fieldFrame;
+new ResizeObserver(() => { cancelAnimationFrame(fieldFrame); fieldFrame = requestAnimationFrame(drawField); }).observe(stage);
 
 const examples = [
   [['bag', 'Nuovo prodotto', 'Foto e specifiche'], ['robot', 'Bozza con AI', 'Titolo, descrizione, attributi e contenuti']],
@@ -116,7 +119,10 @@ const headerObserver = new IntersectionObserver(([entry]) => header.classList.to
 headerObserver.observe($('.pitch'));
 
 const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);
+  for (const entry of entries) {
+    entry.target.classList.toggle('visible', entry.isIntersecting);
+    if (entry.isIntersecting) entry.target.classList.add('entered');
+  }
 });
 document.querySelectorAll('[data-motion]').forEach(element => observer.observe(element));
 
@@ -147,19 +153,19 @@ let selected = 0;
 const deck = $('.cases');
 const positions = $('.positions');
 const showcase = $('#showcase');
-const folder = '/preview/jack/images/portfolio/';
+const folder = './media/';
 const caseURL = slug => '/preview/jack/progetti/' + slug + '/';
 
 projects.forEach(([name, slug, photo], index) => {
   const number = String(photo).padStart(2, '0');
-  const extension = [1, 9, 10].includes(photo) ? 'png' : 'webp';
+
   const card = document.createElement('a');
   card.href = caseURL(slug);
   card.target = '_blank';
   card.rel = 'noopener';
   card.innerHTML = `
-    <img class="mockup" alt="" loading="lazy" decoding="async" width="1440" height="1080" src="${folder}project-${number}.webp">
-    <span><img src="${folder}logo-${number}.${extension}" alt="" width="32" height="32">${name}</span>`;
+    <img class="mockup" alt="" loading="lazy" decoding="async" width="1440" height="1080" data-src="${folder}project-${number}-640.webp" data-srcset="${folder}project-${number}-640.webp 640w, ${folder}project-${number}-960.webp 960w" sizes="(max-width:760px) 80vw, 40vw">
+    <span><img loading="lazy" decoding="async" data-src="${folder}logo-${number}-96.webp" alt="" width="32" height="32">${name}</span>`;
   card.addEventListener('click', event => {
     if (selected !== index) {
       event.preventDefault();
@@ -181,6 +187,10 @@ function selectProject(index) {
     const distance = (i - selected + count * 1.5) % count - count / 2;
     card.dataset.place = Math.max(-2, Math.min(2, distance));
     card.inert = Math.abs(distance) > 1;
+    if (Math.abs(distance) <= 1) card.querySelectorAll('img[data-src]').forEach(img => {
+      if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+      img.src = img.dataset.src; delete img.dataset.src;
+    });
     card.setAttribute('aria-label', (distance === 0 ? 'Apri in una nuova scheda ' : 'Mostra ') + projects[i][0]);
     positions.children[i].setAttribute('aria-pressed', distance === 0);
   });
@@ -310,8 +320,16 @@ function expand(item, open) {
     animations.delete(item);
   };
 }
-function activateStep(index) {
-  steps.forEach((step, i) => expand(step, i === index));
+function activateStep(index, fromScroll = false) {
+  steps.forEach((step, i) => {
+    if (!fromScroll) return expand(step, i === index);
+    animations.get(step)?.cancel();
+    animations.delete(step);
+    const open = i === index;
+    if (step.open === open) return;
+    step.open = open;
+    if (open) replay(step.querySelector('p'));
+  });
   document.querySelectorAll('.layer').forEach((layer, i) => layer.classList.toggle('selected', i === index));
   $('.stack').dataset.step = index;
 }
@@ -341,7 +359,7 @@ function followScroll() {
     const section = Math.round(progress * (steps.length - 1));
     if (lastSection !== section) {
       lastSection = section;
-      activateStep(section);
+      activateStep(section, true);
     }
   });
 }
@@ -372,7 +390,7 @@ function selectTool(index) {
 }
 
 function followTools() {
-  if (previewTimer || band.matches(':has(:focus-visible)') ||
+  if (!band.classList.contains('visible') || previewTimer || band.matches(':has(:focus-visible)') ||
       (matchMedia('(hover:hover)').matches && band.matches(':hover'))) return;
   const row = dock.getBoundingClientRect();
   const box = band.getBoundingClientRect();
@@ -527,3 +545,5 @@ $('#address-copy').onclick = async () => {
     $('#feedback').textContent = 'Indirizzo selezionato. Usa Copia per salvarlo.';
   }
 };
+
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-idle', document.hidden));

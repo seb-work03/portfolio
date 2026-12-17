@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const measure = document.currentScript.hasAttribute('data-measure');
+  const explicitChoice = document.currentScript.hasAttribute('data-explicit-choice');
   const id = 'G-9X2QGFKCHL';
   const key = 'sm-privacy';
   const version = 1;
@@ -108,6 +109,19 @@
     </div>
     <button type="button" class="sm-close" aria-label="Chiudi senza accettare">×</button>`;
   document.body.prepend(panel);
+  const stylesheet = document.querySelector('[data-consent-style]');
+  if (stylesheet) {
+    const applyStyle = () => {
+      stylesheet.media = 'all';
+      panel.style.visibility = '';
+    };
+    if (stylesheet.sheet) applyStyle();
+    else {
+      panel.style.visibility = 'hidden';
+      stylesheet.addEventListener('load', applyStyle, {once:true});
+      stylesheet.addEventListener('error', applyStyle, {once:true});
+    }
+  }
   const close = panel.querySelector('.sm-close');
   const status = panel.querySelector('#sm-state');
   const decline = panel.querySelector('[data-choice=no]');
@@ -124,6 +138,7 @@
     customize.hidden = accept.hidden = open;
     customize.setAttribute('aria-expanded', String(open));
     analytics.checked = choice?.analytics === true;
+    close.hidden = explicitChoice && !choice;
     if (open) analytics.focus({preventScroll:true});
   }
 
@@ -168,6 +183,7 @@
   }
 
   function dismiss() {
+    if (explicitChoice && !choice) return;
     if (choice) hide();
     else save(false);
   }
