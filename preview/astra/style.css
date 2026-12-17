@@ -884,3 +884,37 @@ form small a { text-decoration:underline }
 body.page-idle *,body.page-idle *::before,body.page-idle *::after { animation-play-state:paused !important }
 
 .about.visible .chrome-art img,.method.visible .stack { will-change:transform }
+
+/* The orbit floats above the existing sky. Only the foreground waits. */
+.arrival { display:none }
+.arriving .arrival {
+  display:grid; place-items:center; position:fixed; inset:0; z-index:20; pointer-events:none;
+}
+.arrival-mark {
+  width:clamp(82px,10vw,112px); aspect-ratio:1; position:relative; border-radius:50%;
+  background:linear-gradient(45deg,#060711 20%,#4288ff); box-shadow:0 0 0 1px #acd5ff70;
+}
+.arrival-mark img { width:100%; height:100%; display:block; border-radius:inherit }
+.arrival-mark::before {
+  content:""; position:absolute; inset:-105%; z-index:-1;
+  background:radial-gradient(circle,#126bff99,transparent 67%);
+  animation:breathe 1.5s ease-in-out infinite alternate;
+}
+@keyframes breathe { from { opacity:.45; transform:scale(.8) } to { opacity:1; transform:scale(1.12) } }
+.arrival-mark i {
+  position:absolute; inset:26% -42%; border-radius:50%; rotate:-24deg;
+  border:1px solid #99caff88; border-top-color:transparent;
+}
+.arrival-mark i+i { inset:34% -24%; rotate:19deg; opacity:.66 }
+.arrival-mark i::before {
+  content:""; position:absolute; width:6px; height:6px; background:white;
+  border-radius:50%; box-shadow:0 0 6px #fff,0 0 16px 3px #388aff;
+  offset-path:ellipse(50% 50% at 50% 50%); animation:satellite 1.5s linear infinite;
+}
+.arrival-mark i+i::before { animation-duration:2.1s; animation-delay:-.8s; scale:.7 }
+.arriving :where(.pitch,.portrait,.pathways,header), .arriving #sm-consent { visibility:hidden }
+.arriving .pathways * { animation-play-state:paused !important }
+.arriving.docking header { visibility:visible; animation:bar-in .48s ease both }
+.arriving.docking .brand { visibility:hidden }
+.arriving.docking .arrival-mark i { transition:opacity .28s; opacity:0 }
+@keyframes bar-in { from { opacity:0 } to { opacity:1 } }

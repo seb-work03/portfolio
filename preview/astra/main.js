@@ -547,3 +547,72 @@ $('#address-copy').onclick = async () => {
 };
 
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-idle', document.hidden));
+
+async function welcome() {
+  const root = document.documentElement;
+  const logo = $('.arrival-mark');
+  const target = $('.brand img');
+  const controller = new AbortController();
+  const options = { passive:true, signal:controller.signal };
+  function finish() {
+    controller.abort();
+    root.classList.remove('arriving', 'docking');
+  }
+  clearTimeout(window.introGuard);
+  if (!root.classList.contains('arriving') || scrollY > 0 || !logo.animate) return finish();
+
+  for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown', 'pagehide']) {
+    window.addEventListener(event, finish, options);
+  }
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const images = document.querySelectorAll('.portrait img, .arrival-mark img, .brand img, .cases a:not([inert]) img');
+  const ready = Promise.allSettled([document.fonts.ready, ...Array.from(images, img => {
+    img.loading = 'eager';
+    return img.decode();
+  })]);
+  try {
+    await Promise.race([Promise.all([ready, wait(700)]), wait(2300)]);
+    if (!root.classList.contains('arriving') || scrollY || reduced.matches) return;
+    window.addEventListener('resize', finish, options);
+    const start = logo.getBoundingClientRect();
+    const end = target.getBoundingClientRect();
+    const dx = end.left + end.width / 2 - start.left - start.width / 2;
+    const dy = end.top + end.height / 2 - start.top - start.height / 2;
+    root.classList.add('docking');
+    await logo.animate([
+      {transform:'translate(0,0) scale(1)'},
+      {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + end.width / start.width + ')'}
+    ], {duration:740, easing:'cubic-bezier(.68,0,.18,1)', fill:'forwards'}).finished;
+    if (!root.classList.contains('arriving') || reduced.matches) return;
+    const entrance = (selector, delay, distance) => {
+      const element = $(selector);
+      if (!element) return;
+      element.animate([
+        { opacity:0, transform:'translateY(' + distance + 'px)' },
+        { opacity:1, transform:'translateY(0)' }
+      ], {duration:640, delay, easing:'cubic-bezier(.18,.76,.22,1)', fill:'backwards'});
+    };
+    entrance('#headline', 0, 24);
+    entrance('.pitch p', 90, 16);
+    entrance('.buttons', 160, 12);
+    entrance('.portrait img', 180, 34);
+    entrance('.pathways', 330, 14);
+    entrance('#sm-consent', 360, 12);
+  } finally {
+    finish();
+  }
+}
+
+welcome().finally(() => {
+  // Prepare the floating illustrations and tool icons without competing with the portrait.
+  if (navigator.connection?.saveData) return;
+  const warm = () => {
+    for (const image of document.querySelectorAll('.chrome-art img, .dock:first-child img')) {
+      image.fetchPriority = 'low';
+      image.loading = 'eager';
+      image.decode().catch(() => {});
+    }
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(warm, {timeout:1400});
+  else setTimeout(warm, 300);
+});

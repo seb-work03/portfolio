@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://sebastian-chat.sebastianmarzola-work.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n65CmY9jVBQD4dlvJP4kQHLN5HPASDXr8HvV+rNlsRU=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://sebastian-chat.sebastianmarzola-work.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="preload" as="image" href="/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png" fetchpriority="high">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0d">
   <!-- Preview only. Set the production URL and enable indexing at launch. -->
@@ -18,7 +19,7 @@
   <meta property="og:url" content="https://sebastian-marzola.it/preview/astra/">
   <meta property="og:title" content="Sviluppatore web e AI specialist, Rimini | Sebastian Marzola">
   <meta property="og:description" content="Sviluppo siti custom, e-commerce Shopify, automazioni AI e gestionali. UI/UX e SEO per le aziende di Rimini e da remoto. Guarda i lavori di Sebastian Marzola.">
-  <meta property="og:image" content="https://sebastian-marzola.it/preview/astra/sebastian-marzola.webp">
+  <meta property="og:image" content="https://sebastian-marzola.it/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png">
   <meta property="og:image:alt" content="Sebastian Marzola">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -43,7 +44,7 @@
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://sebastian-marzola.it/preview/astra/sebastian-marzola.webp"
+          "url": "https://sebastian-marzola.it/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png"
         }
       },
       {
@@ -51,7 +52,7 @@
         "@id": "https://sebastian-marzola.it/#sebastian-marzola",
         "name": "Sebastian Marzola",
         "url": "https://sebastian-marzola.it/",
-        "image": "https://sebastian-marzola.it/preview/astra/sebastian-marzola.webp",
+        "image": "https://sebastian-marzola.it/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png",
         "jobTitle": "Sviluppatore web e AI specialist",
         "sameAs": [
           "https://www.linkedin.com/in/sebastian-marzola"
@@ -85,11 +86,17 @@
   </script>
   <link rel="icon" href="./media/brand-96.webp" type="image/webp">
   <link rel="preload" as="font" href="/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=11">
   <noscript><style>.work :is(.pager,.cases,.positions) { display:none }</style></noscript>
-  <script defer src="./main.js?v=9"></script>
+  <script defer src="./main.js?v=10"></script>
 </head>
 <body id="top">
+  <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('arriving');
+      const skip = () => document.documentElement.classList.remove('arriving');
+      window.introGuard = setTimeout(skip, 4200);
+      window.addEventListener('scroll', skip, {once:true, passive:true});
+    }</script>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="projects" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2M3 9h18a1 1 0 0 1 1 1l-1.6 8a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2L2 10a1 1 0 0 1 1-1Z"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 7.5h3V19H5ZM6.5 5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.6 4.5V19h3v-4.7c0-1.25.25-2.45 1.82-2.45 1.55 0 1.58 1.42 1.58 2.53V19h3v-5.22c0-2.57-.56-4.54-3.57-4.54-1.45 0-2.43.79-2.83 1.55h-.04V9.5Z"/></symbol>
@@ -102,6 +109,12 @@
     <symbol id="robot" viewBox="0 0 24 24"><path d="M12 7V4m-1 0h2M4 13H2v3h2m16-3h2v3h-2"/><rect x="4" y="7" width="16" height="13" rx="4.5"/><path d="M8.8 12v2m6.4-2v2m-5 2.6q1.8 1.1 3.6 0"/></symbol>
   </svg>
   <a class="skip" href="#progetti">Vai ai progetti</a>
+  <div class="arrival" aria-hidden="true">
+    <div class="arrival-mark">
+      <img src="/project/assets/favicon.png" width="112" height="112" alt="" fetchpriority="high">
+      <i></i><i></i>
+    </div>
+  </div>
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Sebastian Marzola, inizio"><img src="./media/brand-96.webp" alt="" width="34" height="34"></a>
@@ -127,7 +140,7 @@
       <div class="stage" data-motion>
         <canvas aria-hidden="true"></canvas>
         <canvas aria-hidden="true" class="echo"></canvas>
-        <div class="portrait"><img src="./media/portrait-960.webp" srcset="./media/portrait-480.webp 480w, ./media/portrait-720.webp 720w, ./media/portrait-960.webp 960w, ./media/portrait-1254.webp 1254w" sizes="(max-width:760px) 138vw, (max-aspect-ratio:1/1) 84vw, 82svh" alt="Sebastian Marzola, sviluppatore web e AI specialist" width="1254" height="1254" fetchpriority="high"></div>
+        <div class="portrait"><img src="/preview/jack/images/portfolio/sebastian-hero-smooth-v4.png" alt="Sebastian Marzola, sviluppatore web e AI specialist" width="1254" height="1254" fetchpriority="high"></div>
         <div class="pathways" aria-hidden="true">
           <div class="event order"><i><svg aria-hidden="true" class="icon"><use href="#bag"/></svg></i><div>Nuovo prodotto<small>Foto e specifiche</small></div></div>
           <div class="wire"><i></i></div>
