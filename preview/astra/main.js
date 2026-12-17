@@ -84,6 +84,11 @@ $('.order').addEventListener('animationiteration', event => {
 });
 
 const header = $('header');
+function reserveHeaderSpace() {
+  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+}
+reserveHeaderSpace();
+new ResizeObserver(reserveHeaderSpace).observe(header);
 // Highlight the section that crosses a single reading line below the header.
 const navLinks = Array.from(document.querySelectorAll('#nav a:not(.mobile-call)'));
 const nav = $('#nav');
