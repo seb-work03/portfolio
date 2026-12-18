@@ -188,6 +188,7 @@ h2 em { font-style: normal; color: #0759d4 }
 .cases a[data-place="2"] { transform: translateX(150%) scale(.6); opacity: 0 }
 .cases a:not([inert]):hover { opacity: 1 }
 .cases a[data-place="0"]:hover { transform: translateZ(24px) }
+.all-projects { display: flex; justify-content: center; margin-top: clamp(34px,4.4vw,56px) }
 .positions { display: flex; justify-content: center; margin-bottom: 20px }
 .positions button { padding: 12px 7px }
 .positions button::before { content: ""; display: block; width: 9px; height: 9px; border-radius: 9px; background: #777e88; transition: width .25s }
