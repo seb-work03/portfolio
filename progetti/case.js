@@ -2,7 +2,7 @@ const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const canvas = document.querySelector('.summit canvas');
 const context = canvas.getContext('2d');
 
-// A series of elevation profiles, drawn once at the size of the hero.
+// Draw the project’s background once per canvas size, outside the scroll loop.
 function drawRelief() {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -10,13 +10,30 @@ function drawRelief() {
   canvas.width = width * ratio;
   canvas.height = height * ratio;
   context.scale(ratio, ratio);
+  const pattern = document.body.dataset.wave || 'ridge';
   const density = width < 768 ? 32 : 58;
   const ridge = (u, center, span) => Math.max(0, 1 - Math.abs(u - center) / span);
   for (let row = 0; row < density; row++) {
     const t = row / density;
+    const phase = t * 4;
+    const profiles = {
+      pulse: (u, d) => Math.cos(41 * u + phase) * Math.exp(-65 * (d - .14) ** 2) * .17,
+      silk: (u, d) => Math.sin(10 * u + phase) * .14 + Math.cos(24 * u - phase) * .069,
+      pages: (u, d) => .16 * Math.cos(4 * Math.PI * u + t * 2) - .08 * t,
+      lens: (u, d) => Math.hypot((d - .18) * 2.2, .06 + t * .1) - .24,
+      type: (u, d) => Math.tanh(5 * Math.sin(24 * u)) * .09 + .05 * Math.sin(4 * u + phase),
+      tape: (u, d) => .09 * Math.sin(19 * u + phase) * Math.cos(117 * u)
+    };
+    const profile = profiles[pattern];
     context.beginPath();
     for (let x = 0; x <= width; x += 2) {
       const u = x / width;
+      if (profile) {
+        const d = Math.min(u, 1-u);
+        const baseline = .43 + .35 * t;
+        context.lineTo(x, (baseline + profile(u, d)) * height);
+        continue;
+      }
       const peaks = .29 * ridge(u, .102 + t * .1, .19) + .21 * ridge(u, .24, .12)
         + .2 * ridge(u, .76 - t * .07, .16) + .34 * ridge(u, .91 - t * .1, .18);
       const edge = .013 * Math.sin(121 * u + 2 * t) + .007 * Math.cos(202 * u - 3 * t)
@@ -136,3 +153,30 @@ motion.addEventListener('change',() => {
 });
 document.fonts.ready.then(measure);
 measure();
+
+// Each control swaps a complete, authored example. The diagram and text share one state.
+const switches = [...mapping.querySelectorAll('.switches button')];
+if (switches.length) {
+  const values = mapping.querySelectorAll('[data-field]');
+  const announcement = mapping.querySelector('.readout .sr');
+  function selectExample(index) {
+    const parts = switches[index].dataset.values.split('|');
+    const changed = mapping.dataset.option !== String(index);
+    mapping.dataset.option = index;
+    switches.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    for (const field of values) field.textContent = parts[field.dataset.field];
+    if (mapping.classList.contains('receipt')) {
+      announcement.textContent = 'Ingredienti ' + parts[0] + ', margine lordo ' + parts[1];
+    } else if (mapping.matches('.poster,.language')) {
+      announcement.textContent = parts.join(' ');
+    }
+    if (changed && motion.matches) {
+      stack.firstElementChild.animate(
+        [{opacity:.6,translate:'0 6px'},{opacity:1,translate:'0 0'}],
+        {duration:350,easing:'ease-out'}
+      );
+    }
+  }
+  switches.forEach((button,index) => button.addEventListener('click',() => selectExample(index)));
+  selectExample(0);
+}

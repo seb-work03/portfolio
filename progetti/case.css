@@ -119,11 +119,7 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   mask-image:radial-gradient(ellipse,#000 22%,transparent 71%);
 }
 .wires { position:absolute; left:23%; top:0; width:54%; height:100%; fill:none; stroke:#8abfff8c; stroke-width:1.3px }
-.signal { position:absolute; inset:50% 23% auto; height:2px; pointer-events:none }
-.signal::before {
-  content:""; position:absolute; left:0; top:-1px; width:10%; height:100%; opacity:0;
-  background:linear-gradient(90deg,transparent,#dcf4ff); border-radius:4px;
-}
+.wires use { stroke:#def5ff; stroke-dasharray:20 175; stroke-width:2px }
 .ports { display:flex; flex-direction:column; justify-content:space-between; height:100%; width:23%; z-index:1 }
 .ports span {
   display:flex; align-items:center; gap:1.05em; font-size:clamp(14px,1.94cqw,20px); font-weight:560; height:25%;
@@ -133,15 +129,15 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
 .ports svg { color:#9cccff }
 .targets .icon { border-radius:50%; background:#1665e8; color:white; padding:.22em; stroke-width:2.5 }
 .stack { position:absolute; left:39%; width:22%; height:100%; perspective:900px; transform-style:preserve-3d }
-.stack div {
+.stack > div {
   position:absolute; width:84%; left:8%; aspect-ratio:1; top:25%; transform:rotateX(58deg) rotateZ(-45deg);
   border-radius:17%; background:linear-gradient(45deg,#0853cdde,#90c6ffc9); border:2px solid #afe6ff;
   box-shadow:inset 0 0 2cqw #96d9ffad,0 .4cqw 0 #3585ff,0 0 2.5cqw #136fff;
 }
-.stack div:first-child { top:40%; opacity:.58 }
-.stack div:nth-child(2) { top:29%; opacity:.86 }
-.stack div:nth-child(3) { top:18%; background:linear-gradient(45deg,#f9fdff,#7dc0ff) }
-.stack img { position:absolute; width:57%; height:auto; top:5%; left:22%; transform:translateZ(56px); filter:drop-shadow(0 1cqw 1cqw #034fa44d) }
+.stack > div:first-child { top:40%; opacity:.58 }
+.stack > div:nth-child(2) { top:29%; opacity:.86 }
+.stack > div:nth-child(3) { top:18%; background:linear-gradient(45deg,#f9fdff,#7dc0ff) }
+.stack > img { position:absolute; width:57%; height:auto; top:5%; left:22%; transform:translateZ(56px); filter:drop-shadow(0 1cqw 1cqw #034fa44d) }
 .automation { background:#fff }
 .automation h2 { text-align:center; margin-bottom:clamp(46px,6vw,85px) }
 .workflow { align-items:start }
@@ -236,7 +232,6 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .ports { flex-direction:row; width:100%; height:22% }
   .ports span { flex-direction:column; gap:4px; padding:0; width:31.5%; justify-content:center; height:100%; font-size:clamp(11px,3.55cqw,15px) }
   .wires { left:26%; top:5%; width:48%; height:90%; transform:rotate(90deg) }
-  .signal { inset:50% 26% auto; transform:rotate(90deg) }
   .stack { width:31%; height:50%; top:24%; left:34.5% }
   .automation h2 { margin-bottom:18px }
   .visual { z-index:1; top:57px; background:white; padding:14px 0; box-shadow:0 10px 12px white }
@@ -260,14 +255,10 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .seen { animation:arrive .85s var(--ease) backwards }
   .entered .ports { animation:arrive .5s var(--ease) backwards }
   .entered .targets { animation-delay:.08s }
-  .in-view .signal::before { animation:transfer 2.4s .35s ease-in-out infinite }
-  .in-view .stack img { animation:float 3s ease-in-out infinite alternate }
+  .in-view .wires use { animation:transfer 2s .25s linear infinite }
+  .in-view .stack > img { animation:float 3s ease-in-out infinite alternate }
   .in-view[data-stage="2"] .photo i { animation:scan 3.2s ease-in-out infinite }
-  @keyframes transfer {
-    0% { transform:translateX(0); opacity:0 }
-    12%,74% { opacity:1 }
-    88%,100% { transform:translateX(900%); opacity:0 }
-  }
+  @keyframes transfer { to { stroke-dashoffset:-195 } }
   @keyframes float { to { translate:0 -8% } }
   @keyframes scan { 0% { opacity:0 } 15%,55% { opacity:1 } 70%,100% { transform:translateY(40cqw); opacity:0 } }
   @keyframes arrive { from { opacity:0; transform:translateY(22px) } }
