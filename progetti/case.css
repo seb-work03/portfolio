@@ -141,7 +141,7 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
 .automation { background:#fff }
 .automation h2 { text-align:center; margin-bottom:clamp(46px,6vw,85px) }
 .workflow { align-items:start }
-.visual { position:sticky; top:max(88px,calc(50svh - 217px)); perspective:1100px }
+.visual { position:sticky; top:max(86px,calc(50svh - min(20.7vw,262px) + 32px)); perspective:1100px }
 .studio {
   position:relative; isolation:isolate; aspect-ratio:1/1; border-radius:7%; overflow:hidden; container-type:inline-size;
   background:radial-gradient(ellipse at 50% 108%,#e0f6ff,#68b5ff 33%,#0855d8 75%,#052e8b);
@@ -196,7 +196,7 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
 .growth { padding:0 0 var(--pad-y); background:white }
 .growth .wrap { padding-top:var(--pad-y); border-top:1px solid #c7d8f1 }
 .results { padding:var(--pad-y) 0; background:radial-gradient(ellipse at 50% 0%,#123e7e,transparent 75%),#090a0d }
-.outcomes { display:grid; grid-template-columns:1fr 1fr; gap:8%; margin:clamp(42px,5vw,72px) 0; text-align:center }
+.outcomes { display:grid; grid-template-columns:1fr 1fr; column-gap:8%; row-gap:40px; margin:clamp(42px,5vw,72px) 0; text-align:center }
 .outcomes article { border-top:1px solid #ffffff42; padding-top:32px }
 .outcomes article p { max-width:44ch; margin-inline:auto; text-wrap:balance }
 .outcomes svg { width:48px; height:48px; color:#80bdff; margin-bottom:20px }
@@ -247,24 +247,25 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .studio { width:min(100%,330px) }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .intro { animation:arrive .85s var(--ease) both }
-  .laptop { animation:land 1.3s .12s var(--ease) backwards }
-  .display { animation:open-lid 1.35s .12s var(--ease) backwards }
-  .phone { animation:phone-in 1.05s .48s var(--ease) backwards }
-  .hero-links { animation:arrive .8s .65s var(--ease) backwards }
-  .seen { animation:arrive .85s var(--ease) backwards }
-  .entered .ports { animation:arrive .5s var(--ease) backwards }
-  .entered .targets { animation-delay:.08s }
-  .in-view .wires use { animation:transfer 2s .25s linear infinite }
-  .in-view .stack > img { animation:float 3s ease-in-out infinite alternate }
+  body:not(.restored) .intro { animation:arrive .85s var(--ease) both }
+  body:not(.restored) .laptop { animation:land 1.3s .12s var(--ease) backwards }
+  body:not(.restored) .display { animation:open-lid 1.35s .12s var(--ease) backwards }
+  body:not(.restored) .phone { animation:phone-in 1.05s .48s var(--ease) backwards }
+  body:not(.restored) .hero-links { animation:arrive .8s .65s var(--ease) backwards }
+  .rising:not(.mapping) { animation:rise .52s var(--ease) backwards }
+  .rising .ports { animation:rise .55s var(--ease) backwards }
+  @keyframes rise { from { translate:0 12px } }
+  .wires use { animation:transfer 2s .25s linear infinite paused }
+  .stack > img { animation:float 3s ease-in-out infinite alternate paused }
+  .in-view :is(.wires use,.stack > img) { animation-play-state:running }
   .in-view[data-stage="2"] .photo i { animation:scan 3.2s ease-in-out infinite }
   @keyframes transfer { to { stroke-dashoffset:-195 } }
   @keyframes float { to { translate:0 -8% } }
   @keyframes scan { 0% { opacity:0 } 15%,55% { opacity:1 } 70%,100% { transform:translateY(40cqw); opacity:0 } }
   @keyframes arrive { from { opacity:0; transform:translateY(22px) } }
-  @keyframes land { from { opacity:0; transform:translate3d(-9%,18%,-340px) rotateY(28deg) rotateX(18deg) } }
+  @keyframes land { from { opacity:0; translate:-9% 18% -340px; rotate:.65 1 0 27deg } }
   @keyframes open-lid { from { transform:rotateX(-72deg) } }
-  @keyframes phone-in { from { opacity:0; transform:translate3d(35%,45%,-170px) rotateY(-55deg) rotateZ(13deg) } }
+  @keyframes phone-in { from { opacity:0; translate:35% 45% -170px; rotate:0 -1 .24 54deg } }
 }
 @supports (animation-timeline:scroll(root)) and (view-timeline:--map block) {
   @media(prefers-reduced-motion:no-preference) {
@@ -279,4 +280,9 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .progress { display:none }
   :root { scroll-behavior:auto }
   *,*::before,*::after { animation:none !important; transition:none !important }
+}
+
+@media(max-width:760px) {
+  .hero-links { margin-top:clamp(44px,12vw,60px) }
+  .studio { width:min(84vw,340px,100%) }
 }

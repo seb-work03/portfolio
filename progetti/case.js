@@ -58,62 +58,83 @@ for (let i = 0; i < pixels.data.length; i += 4) {
 brush.putImageData(pixels,0,0);
 document.body.style.setProperty('--grain','url(' + grain.toDataURL() + ')');
 
-// Reveal the text once. Only run the diagram and scanner while visible.
-const reveal = new IntersectionObserver(entries => {
-  for (const {target, isIntersecting} of entries) {
-    if (!isIntersecting) continue;
-    target.classList.add('seen');
-    reveal.unobserve(target);
-  }
-});
-document.querySelectorAll('.story .wrap,.growth .wrap,.results .wrap,.outro h2').forEach(el => reveal.observe(el));
-
+// Entry motion is decorative. Never hide a section that has already been painted.
 const links = [...document.querySelectorAll('.masthead nav a')];
 const sections = links.map(a => document.querySelector(a.hash));
 const progress = document.querySelector('.progress');
 const showroom = document.querySelector('.showroom');
-const stack = document.querySelector('.stack');
-const mapping = document.querySelector('.mapping');
+const diagram = document.querySelector('.mapping');
+const stack = diagram?.querySelector('.stack');
 const visual = document.querySelector('.visual');
 const stages = [...document.querySelectorAll('.stages article')];
 const mobile = matchMedia('(max-width:760px) and (min-height:581px)');
 const nativeScroll = CSS.supports('animation-timeline: scroll(root)') && CSS.supports('view-timeline: --map block');
+if (scrollY || location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+  document.body.classList.add('restored');
+}
+
+const reveal = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting, boundingClientRect, rootBounds} of entries) {
+    if (!isIntersecting) continue;
+    reveal.unobserve(target);
+    // On a deep link or a fast jump, let text stay exactly where the reader landed.
+    if (!motion.matches || boundingClientRect.top < (rootBounds?.bottom ?? innerHeight) - 128) continue;
+    target.classList.add('rising');
+  }
+}, {rootMargin:'0px 0px 38px'});
+document.querySelectorAll('.story .wrap,.growth .wrap,.outcomes article,.outro h2,.mapping,[data-rise]').forEach(el => reveal.observe(el));
+
+// Start the short brand animation only once enough of the mark is actually visible.
+const stampMark = document.querySelector('.stamp');
+if (stampMark) {
+  const spotlight = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .42) return;
+    stampMark.classList.add('visited');
+    spotlight.disconnect();
+  }, {threshold:.42});
+  spotlight.observe(stampMark);
+}
 const visibility = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
     target.classList.toggle('in-view',isIntersecting);
-    if (isIntersecting && target === mapping) target.classList.add('entered');
+
   }
 }, {rootMargin:'64px 0px'});
-visibility.observe(mapping);
-visibility.observe(visual);
+document.querySelectorAll('.mapping,.visual,[data-motion]:not(.stamp)').forEach(el => visibility.observe(el));
 
+const clamp = n => Math.max(0, Math.min(n, 1));
 let currentSection = -1;
 let currentStage = -1;
 let queued = false;
 let layout;
-const clamp = n => Math.max(0, Math.min(n, 1));
+let lastShift = -1;
 
-// Use document coordinates so scrolling never has to force layout.
+// Read only after geometry changes. Do not recalculate thresholds from animated elements.
 function measure() {
   const height = document.documentElement.clientHeight;
   const top = el => el.getBoundingClientRect().top + scrollY;
-  const readingLine = mobile.matches ? (height + visual.offsetHeight + 57) / 2 : height * .54;
+  const readingLine = mobile.matches && visual ? (height + visual.offsetHeight + 57) / 2 : height * .54;
   layout = {
     sections: sections.map(el => top(el) - height * .32),
     stages: stages.map(el => top(el) - readingLine),
     heroEnd: top(showroom) + showroom.offsetHeight,
-    mapStart: top(mapping) - height,
-    mapRange: height + mapping.offsetHeight,
+    mapStart: diagram ? top(diagram) - height : 0,
+    mapRange: height + (diagram?.offsetHeight || 0),
     distance: Math.max(1, document.documentElement.scrollHeight - height),
   };
   schedule();
 }
 
+function locate(starts, y) {
+  let index = starts.length - 1;
+  while (index >= 0 && y < starts[index]) index--;
+  return index;
+}
+
 function render() {
   queued = false;
-  const y = scrollY;
-  const section = layout.sections.findLastIndex(start => y >= start);
-  const stage = Math.max(0,layout.stages.findLastIndex(start => y >= start));
+  const y = Math.max(0,scrollY);
+  const section = locate(layout.sections,y);
   if (section !== currentSection) {
     links.forEach((link,i) => {
       if (section === i) link.setAttribute('aria-current','location');
@@ -121,62 +142,44 @@ function render() {
     });
     currentSection = section;
   }
-  if (stage !== currentStage) {
-    visual.dataset.stage = stage;
-    stages.forEach((el,i) => el.classList.toggle('active',i === stage));
-    currentStage = stage;
+  if (visual && stages.length) {
+    // A small dead band prevents rapid reversal near a threshold on touch screens.
+    const delta = currentStage < 0 ? 0 : y >= layout.stages[currentStage] ? -7 : 7;
+    const stage = Math.max(0,locate(layout.stages,y + delta));
+    if (stage !== currentStage) {
+      visual.dataset.stage = stage;
+      stages.forEach((el,i) => el.classList.toggle('active',i === stage));
+      currentStage = stage;
+    }
   }
-  if (motion.matches && y < layout.heroEnd + 50) {
-    showroom.style.setProperty('--shift',clamp(y / layout.heroEnd).toFixed(4));
-  }
-  if (!nativeScroll) {
-    progress.style.transform = 'scaleX(' + clamp(y / layout.distance) + ')';
-    const offset = (y - layout.mapStart) / layout.mapRange;
-    if (motion.matches && offset >= 0 && offset <= 1) {
-      stack.style.rotate = ((offset - .5) * 21).toFixed(2) + 'deg';
+  if (motion.matches) {
+    const shift = y >= layout.heroEnd ? '1' : clamp(y / layout.heroEnd).toFixed(4);
+    if (shift !== lastShift) {
+      showroom.style.setProperty('--shift',shift);
+      lastShift = shift;
+    }
+    if (!nativeScroll) {
+      progress.style.transform = 'scaleX(' + clamp(y / layout.distance) + ')';
+      const offset = (y - layout.mapStart) / layout.mapRange;
+      if (stack && offset >= 0 && offset <= 1) stack.style.rotate = ((offset - .5) * 21).toFixed(2) + 'deg';
     }
   }
 }
-
 function schedule() {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(render);
+  if (!queued) {
+    queued = true;
+    requestAnimationFrame(render);
+  }
 }
 new ResizeObserver(measure).observe(document.body);
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',measure);
+window.addEventListener('pageshow',measure);
 motion.addEventListener('change',() => {
-  stack.style.removeProperty('rotate');
+  stack?.style.removeProperty('rotate');
   showroom.style.removeProperty('--shift');
+  lastShift = -1;
   schedule();
 });
 document.fonts.ready.then(measure);
 measure();
-
-// Each control swaps a complete, authored example. The diagram and text share one state.
-const switches = [...mapping.querySelectorAll('.switches button')];
-if (switches.length) {
-  const values = mapping.querySelectorAll('[data-field]');
-  const announcement = mapping.querySelector('.readout .sr');
-  function selectExample(index) {
-    const parts = switches[index].dataset.values.split('|');
-    const changed = mapping.dataset.option !== String(index);
-    mapping.dataset.option = index;
-    switches.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    for (const field of values) field.textContent = parts[field.dataset.field];
-    if (mapping.classList.contains('receipt')) {
-      announcement.textContent = 'Ingredienti ' + parts[0] + ', margine lordo ' + parts[1];
-    } else if (mapping.matches('.poster,.language')) {
-      announcement.textContent = parts.join(' ');
-    }
-    if (changed && motion.matches) {
-      stack.firstElementChild.animate(
-        [{opacity:.6,translate:'0 6px'},{opacity:1,translate:'0 0'}],
-        {duration:350,easing:'ease-out'}
-      );
-    }
-  }
-  switches.forEach((button,index) => button.addEventListener('click',() => selectExample(index)));
-  selectExample(0);
-}
