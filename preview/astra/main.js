@@ -84,11 +84,12 @@ $('.order').addEventListener('animationiteration', event => {
 });
 
 const header = $('header');
-function reserveHeaderSpace() {
-  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
-}
-reserveHeaderSpace();
-new ResizeObserver(reserveHeaderSpace).observe(header);
+// Read the height the observer already measured: asking the element forces a reflow.
+new ResizeObserver(([entry]) => {
+  const box = entry.borderBoxSize?.[0];
+  const height = box ? box.blockSize : entry.target.offsetHeight;
+  document.documentElement.style.setProperty('--header-height', height + 'px');
+}).observe(header);
 // Highlight the section that crosses a single reading line below the header.
 const navLinks = Array.from(document.querySelectorAll('#nav a:not(.mobile-call)'));
 const nav = $('#nav');
