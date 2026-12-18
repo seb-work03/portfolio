@@ -1,3 +1,4 @@
+.masthead { position:relative }
 .summit {
   padding:clamp(88px,8.7vw,154px) 0;
   background:radial-gradient(ellipse at 50% 120%,#105cc9 0%,#0a2856 27%,transparent 65%),#080b11;
@@ -19,10 +20,10 @@
 .intro strong { background:linear-gradient(112deg,#ade0ff,#4395ff 75%,#83caff); background-clip:text; color:transparent; font-weight:inherit }
 .intro p { margin:22px auto 0; font-size:clamp(17px,1.52vw,25px); letter-spacing:-.036em; line-height:1.42 }
 .gallery { background:#090a0d; padding-bottom:clamp(50px,7vw,94px) }
-.gallery .wrap { max-width:1250px; width:90%; scroll-margin-top:68px }
+.gallery .wrap { max-width:1250px; width:90%; scroll-margin-top:0 }
 .toolbar,.filters,.views,.project h2,.tags { display:flex; align-items:center }
 .toolbar {
-  justify-content:space-between; position:sticky; top:68px; z-index:3; gap:12px;
+  justify-content:space-between; position:sticky; top:0; z-index:3; gap:12px;
   padding:20px 0; margin-bottom:16px; background:#090a0df7;
   border-bottom:1px solid #ffffff20;
 }
@@ -44,29 +45,11 @@
 .project { display:block; border-radius:20px; min-width:0 }
 .project[hidden] { display:none }
 .project figure {
-  position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1.6;
-  border-radius:clamp(18px,2vw,30px); perspective:1100px;
-  background:radial-gradient(ellipse at 42% 102%,#fff9,transparent 58%),
-    linear-gradient(132deg,color-mix(in srgb,var(--tint) 48%,white),var(--tint) 54%,color-mix(in srgb,var(--tint) 50%,#132045));
+  overflow:hidden; aspect-ratio:4/3; border-radius:clamp(18px,2vw,30px);
 }
-.project figure::before {
-  content:""; position:absolute; inset:0; background:var(--grain); opacity:.19;
-}
-.project figure img {
-  position:absolute; display:block; object-fit:cover; object-position:top; background:#10121c;
-  box-shadow:0 1px 2px #0005,0 12px 25px #10192d44,0 32px 55px #12182738;
+.mockup {
+  display:block; width:100%; height:100%; object-fit:cover;
   transition:transform .75s var(--ease);
-}
-.wide {
-  width:78%; height:86%; top:13%; left:6%;
-  transform:rotateY(12deg) rotateZ(-5deg) translateY(3%);
-  border-radius:3% / 4%; border:3px solid #ffffff80;
-}
-.narrow {
-  width:23%; aspect-ratio:390/844; right:6%; bottom:6%;
-  transform:rotateY(-7deg) rotateZ(6deg);
-  border-radius:14% / 7%; border:clamp(3px,.39vw,6px) solid #10111a;
-  outline:1px solid #ffffff77;
 }
 .project-body { padding:24px 4px 0 }
 .project h2 { font-size:clamp(1.48rem,2.4vw,2.22rem); gap:.32em; letter-spacing:-.055em; font-weight:650; text-align:left }
@@ -84,13 +67,10 @@ main .project-body p { font-size:clamp(1rem,1.26vw,1.15rem); max-width:51ch; lin
 .list .project h2 { font-size:clamp(1.4rem,2.3vw,2rem) }
 .list .tags { margin-bottom:0 }
 .list .project p,.list .project small { display:none }
-.list .narrow { border-width:2px }
-.list .wide { border-width:1px }
 .outro h2 { font-size:clamp(2rem,4.6vw,4.75rem) }
 .outro p { text-wrap:balance }
 @media(hover:hover) {
-  .project:hover .wide { transform:rotateY(3deg) rotateZ(-1deg) translateY(-5%) }
-  .project:hover .narrow { transform:rotateY(0deg) rotateZ(1deg) translate(-4%,-5%) }
+  .project:hover .mockup { transform:scale(1.035) }
   .project:hover svg { translate:4px -4px }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -111,8 +91,7 @@ main .project-body p { font-size:clamp(1rem,1.26vw,1.15rem); max-width:51ch; lin
   .strip img { width:164px }
   .intro h1 { font-size:10.1vw }
   .intro p { font-size:clamp(14px,3.8vw,19px); margin-top:14px }
-  .toolbar { top:57px; padding:12px 0; gap:6px; margin-bottom:8px }
-  .gallery .wrap { scroll-margin-top:57px }
+  .toolbar { padding:12px 0; gap:6px; margin-bottom:8px }
   .filters { display:none }
   .service-picker { display:flex; align-items:center; position:relative; min-width:0 }
   .service-picker select {
@@ -130,8 +109,7 @@ main .project-body p { font-size:clamp(1rem,1.26vw,1.15rem); max-width:51ch; lin
   .list .project h2 { font-size:clamp(1.04rem,4.5vw,1.5rem) }
   .list .project h2 img,.list .tags li+li::before { display:none }
   .list .tags { font-size:.76rem; row-gap:1px; margin-top:6px; column-gap:9px }
-  .list figure { aspect-ratio:1.2; border-radius:12px }
-  .list .narrow { width:29% }
+  .list figure { border-radius:12px }
 }
-@media(max-height:460px) { .toolbar { position:relative; top:auto } }
+
 @media(prefers-reduced-motion:reduce) { .strip:nth-child(2) { margin-left:-12vw } }
