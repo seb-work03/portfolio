@@ -456,28 +456,23 @@
   .typewall { width:min(76vw,310px,100%) }
 }
 
-/* Animatrail: a single 3D phone replaces the laptop mockup. */
-[data-project="animatrail"] .showroom { width:min(310px,70vw,40svh); aspect-ratio:348/742; margin-top:clamp(36px,5svh,64px); perspective:1200px }
-[data-project="animatrail"] .showroom::before { bottom:-5%; left:-45%; width:190%; height:12% }
+/* Animatrail: 3D phone in the catalog section. */
+[data-project="animatrail"] .phone-stage { width:min(300px,64vw); aspect-ratio:348/742; margin:0 auto; perspective:1200px; position:relative; container-type:inline-size }
+[data-project="animatrail"] .phone-stage::before { content:""; position:absolute; inset:auto -25% -5%; height:10%; background:radial-gradient(ellipse,#0a2a6a40,transparent 70%) }
 [data-project="animatrail"] .handset { position:absolute; inset:0; transform-style:preserve-3d; animation:handset-sway 7s ease-in-out infinite alternate }
 [data-project="animatrail"] .body {
   position:absolute; inset:-3.2cqw; padding:3.2cqw; border-radius:15cqw; background:#090a0d; transform-style:preserve-3d;
-  transform:rotateY(calc(-20deg + var(--shift,0) * 34deg)) rotateX(calc(5deg - var(--shift,0) * 9deg)) rotateZ(calc(-2deg + var(--shift,0) * 3deg));
-  box-shadow:0 0 0 .5cqw #aab9cf,0 0 0 1cqw #2f3541,inset 0 0 0 .6cqw #3b4351,0 6cqw 9cqw #02061488;
+  transform:rotateY(-14deg) rotateX(3deg);
+  box-shadow:0 0 0 .5cqw #aab9cf,0 0 0 1cqw #2f3541,inset 0 0 0 .6cqw #3b4351,0 6cqw 9cqw #02061455;
 }
 [data-project="animatrail"] .body::before,[data-project="animatrail"] .body::after {
   content:""; position:absolute; inset:0; border-radius:inherit; background:#232a36; box-shadow:0 0 0 .5cqw #8f9db3;
 }
 [data-project="animatrail"] .body::before { transform:translateZ(-7px) }
 [data-project="animatrail"] .body::after { transform:translateZ(-14px); background:#10141b; box-shadow:0 0 0 .5cqw #5c6879 }
-[data-project="animatrail"] .showroom img { position:relative; border-radius:12cqw; width:100%; height:100%; object-fit:cover }
-@keyframes handset-sway { from { transform:rotateY(-9deg) rotateX(2deg) translateY(-1.5%) } to { transform:rotateY(9deg) rotateX(-2deg) translateY(1.5%) } }
-@media(prefers-reduced-motion:no-preference) {
-  body.case-study:not(.restored)[data-project="animatrail"] .body { animation:handset-in 1.2s .15s var(--ease) backwards }
-  @keyframes handset-in { from { opacity:0; translate:0 8% -260px; rotate:0 1 0 50deg } }
-}
+[data-project="animatrail"] .phone-stage img { position:relative; display:block; border-radius:12cqw; width:100%; height:100%; object-fit:cover }
+@keyframes handset-sway { from { transform:rotateY(-12deg) rotateX(2deg) translateY(-1.5%) } to { transform:rotateY(12deg) rotateX(-2deg) translateY(1.5%) } }
 
 /* Closing call to action on a light field. */
 .case-study .outro { background:#fff; color:#090a0d }
 .case-study .outro h2 em { color:#095de0 }
-.case-study .outro p { color:#3c4658 }
