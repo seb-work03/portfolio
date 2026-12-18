@@ -431,8 +431,9 @@ form small { display: block; margin-top: 12px; text-align: center; color: #fff }
 
   .work,.questions,.brief,.about,.services { padding-block: 70px }
   h2 { font-size: clamp(2.2rem,8.75vw,3.4rem) }
-  .pager { gap: 6px }
-  .pager button { width: 38px; height: 38px }
+  /* Lo swipe e i pallini bastano: via le frecce, titolo centrato. */
+  .work-head { grid-template-columns: 1fr; text-align: center }
+  .pager { display: none }
   .cases { width: 86%; margin: 48px auto 16px }
   .cases a span { top: 8px; left: 9px; font-size: 13px; padding: 4px 11px 4px 5px; gap: 5px }
   .cases a:not([data-place="0"]) span { visibility: hidden }
