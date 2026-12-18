@@ -1,55 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sebastian-marzola.it/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sebastian-marzola.it/progetti/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/progetti.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sebastian-marzola.it/progetti/vertical-sport/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/vertical-sport.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sebastian-marzola.it/progetti/rush-ai/</loc>
     <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://sebastian-marzola.it/progetti/henneha/</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://sebastian-marzola.it/progetti/animatrail/</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://sebastian-marzola.it/progetti/panozzo-editore/</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://sebastian-marzola.it/progetti/aletheia-marketing/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/rush-ai.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sebastian-marzola.it/progetti/vidi-creative-studios/</loc>
     <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://sebastian-marzola.it/progetti/sbam-studio/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/vidi-creative-studios.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sebastian-marzola.it/progetti/linea-video/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/linea-video.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sebastian-marzola.it/progetti/henneha/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/henneha.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sebastian-marzola.it/progetti/animatrail/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/animatrail.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sebastian-marzola.it/progetti/panozzo-editore/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/panozzo-editore.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sebastian-marzola.it/progetti/aletheia-marketing/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/aletheia-marketing.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sebastian-marzola.it/progetti/sbam-studio/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/sbam-studio.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sebastian-marzola.it/progetti/polisportiva-stella/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://sebastian-marzola.it/preview/astra/social/polisportiva-stella.jpg</image:loc></image:image>
   </url>
 </urlset>

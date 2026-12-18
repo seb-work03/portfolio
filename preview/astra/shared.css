@@ -48,10 +48,10 @@ button,summary { cursor: pointer }
 .slider svg { position:absolute; transition:opacity .32s,transform .48s cubic-bezier(.22,1,.36,1) }
 .slider svg + svg { opacity:0; transform:translateX(-22px) scale(.7) }
 .call-label { transition:opacity .26s,transform .45s }
-.call:is(:hover,:focus-visible) .slider { width:calc(100% - var(--pad) * 2) }
-.call:is(:hover,:focus-visible) svg:first-child { opacity:0; transform:translateX(26px) }
-.call:is(:hover,:focus-visible) svg + svg { opacity:1; transform:none }
-.call:is(:hover,:focus-visible) .call-label { opacity:0; transform:translateX(-15px) }
+.call:is(.opening,:focus-visible,:hover) .slider { width:calc(100% - var(--pad) * 2) }
+.call:is(.opening,:focus-visible,:hover) svg:first-child { opacity:0; transform:translateX(26px) }
+.call:is(.opening,:focus-visible,:hover) svg + svg { opacity:1; transform:none }
+.call:is(.opening,:focus-visible,:hover) .call-label { opacity:0; transform:translateX(-15px) }
 .call:active { transform:scale(.97) }
 .call.compact-call { height:43px; --knob:44px; --pad:3px; padding-inline:57px 18px }
 @media (max-width:760px) {
