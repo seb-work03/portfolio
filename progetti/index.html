@@ -52,11 +52,12 @@
   <link rel="preload" href="/fonts/inter.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="/preview/astra/shared.css?v=1">
   <link rel="stylesheet" href="/progetti/case.css?v=5">
-  <link rel="stylesheet" href="/progetti/archive.css?v=1">
+  <link rel="stylesheet" href="/progetti/archive.css?v=2">
   <link rel="stylesheet" href="/privacy/consent.css?v=3" media="print" data-consent-style>
   <noscript><style>.filters,.result-count { display:none }</style></noscript>
   <script defer src="/privacy/consent.js?v=4" data-measure data-explicit-choice></script>
-  <script defer src="/progetti/archive.js?v=1"></script>
+  <script defer src="/progetti/archive.js?v=2"></script>
+  <noscript><style>.toolbar { display:none }</style></noscript>
 </head>
 <body id="top" class="archive">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -80,14 +81,19 @@
   </header>
   <main>
     <section class="summit" aria-labelledby="title">
-      <canvas aria-hidden="true"></canvas>
+      <div class="wall" aria-hidden="true">
+        <div class="strip"><img alt="" decoding="async" fetchpriority="low" src="/progetti/animatrail/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/vidi-creative-studios/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/rush-ai/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/aletheia-marketing/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/preview/jack/images/screens/vertical-sport-desktop.jpg"><img alt="" decoding="async" fetchpriority="low" src="/progetti/animatrail/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/vidi-creative-studios/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/rush-ai/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/aletheia-marketing/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/preview/jack/images/screens/vertical-sport-desktop.jpg"></div>
+        <div class="strip"><img alt="" decoding="async" fetchpriority="low" src="/progetti/sbam-studio/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/linea-video/desktop.jpg"><img alt="" decoding="async" fetchpriority="low" src="/progetti/panozzo-editore/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/henneha/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/polisportiva-stella/desktop.jpg"><img alt="" decoding="async" fetchpriority="low" src="/progetti/sbam-studio/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/linea-video/desktop.jpg"><img alt="" decoding="async" fetchpriority="low" src="/progetti/panozzo-editore/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/henneha/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/polisportiva-stella/desktop.jpg"></div>
+        <div class="strip"><img alt="" decoding="async" fetchpriority="low" src="/progetti/aletheia-marketing/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/preview/jack/images/screens/vertical-sport-desktop.jpg"><img alt="" decoding="async" fetchpriority="low" src="/progetti/animatrail/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/vidi-creative-studios/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/rush-ai/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/aletheia-marketing/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/preview/jack/images/screens/vertical-sport-desktop.jpg"><img alt="" decoding="async" fetchpriority="low" src="/progetti/animatrail/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/vidi-creative-studios/desktop.webp"><img alt="" decoding="async" fetchpriority="low" src="/progetti/rush-ai/desktop.webp"></div>
+      </div>
       <div class="intro">
-        <h1 id="title">I progetti, <strong>da vicino.</strong></h1>
-        <p>Dieci lavori tra siti, e-commerce, gestionali e automazioni. Scegli il servizio che ti interessa e guarda come l’ho affrontato.</p>
+        <h1 id="title">Dentro i <strong>progetti.</strong></h1>
+        <p>Dal primo clic a quello che succede in azienda.<br>Entra nei lavori e prova quello che ho costruito.</p>
       </div>
     </section>
     <section class="gallery" id="lavori" aria-label="Tutti i progetti">
       <div class="wrap">
+        <div class="toolbar">
         <div class="filters" role="group" aria-label="Filtra i progetti per servizio">
           <button type="button" data-filter="tutti" aria-pressed="true">Tutti<b>10</b></button>
           <button type="button" data-filter="siti" aria-pressed="false">Siti web<b>5</b></button>
@@ -95,136 +101,135 @@
           <button type="button" data-filter="automazioni" aria-pressed="false">Automazioni e AI<b>3</b></button>
           <button type="button" data-filter="gestionali" aria-pressed="false">Gestionali<b>3</b></button>
         </div>
-        <p class="result-count" role="status">10 progetti</p>
+        <label class="service-picker">
+          <select aria-label="Filtra i progetti per servizio"></select>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+        </label>
+        <div class="views" role="group" aria-label="Visualizzazione">
+          <button type="button" aria-label="Griglia" aria-pressed="true" data-view="grid"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+          <button type="button" aria-label="Elenco" aria-pressed="false" data-view="list"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+        </div>
+        </div>
+        <p class="result-count sr" role="status">10 progetti</p>
         <div class="projects">
         <a class="project" href="/progetti/vertical-sport/" data-services="ecommerce automazioni" aria-label="Scopri il progetto Vertical Sport">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-02-640.webp" srcset="/preview/astra/media/project-02-640.webp 640w, /preview/astra/media/project-02-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-02-96.webp">Vertical Sport</span>
+          <figure style="--tint:#82bcfa" aria-hidden="true">
+            <img class="wide" decoding="async" src="/preview/jack/images/screens/vertical-sport-desktop.jpg" alt="">
+            <img class="narrow" decoding="async" src="/progetti/vertical-sport/dynafit-390.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-02-96.webp">Vertical Sport<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>E-commerce</li><li>Automazioni e AI</li></ul>
-            <h3>Da Magento a Shopify in un mese</h3>
-            <p>Ho ricostruito il catalogo da tre fonti e sviluppato un sistema che aggiorna le scorte, riconosce i colori dalle foto e pubblica i prodotti su Shopify.</p>
-            <small>In collaborazione per DT Ecommerce Consulting</small><span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Sei negozi, tre archivi e un mese per passare da Magento a Shopify. Ora ogni nuovo articolo va online appena entra in magazzino.</p>
+            <small>Progetto realizzato in collaborazione per DT Ecommerce Consulting</small>
           </div>
         </a>
         <a class="project" href="/progetti/rush-ai/" data-services="siti gestionali automazioni" aria-label="Scopri il progetto Rush Ristorazione">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-01-640.webp" srcset="/preview/astra/media/project-01-640.webp 640w, /preview/astra/media/project-01-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-01-96.webp">Rush Ristorazione</span>
+          <figure style="--tint:#ff7948" aria-hidden="true">
+            <img class="wide" decoding="async" src="/progetti/rush-ai/desktop.webp" alt="">
+            <img class="narrow" decoding="async" src="/progetti/rush-ai/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-01-96.webp">Rush Ristorazione<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>Siti web</li><li>Gestionali</li><li>Automazioni e AI</li></ul>
-            <h3>Il ristorante dopo l’ultima comanda</h3>
-            <p>Ho sviluppato la landing e il gestionale di Rush Ristorazione. Una vendita aggiorna le scorte, entra negli incassi e ti dice quanto rende quel piatto.</p>
-            <span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Quanto ti resta di un piatto quando cambia il prezzo degli ingredienti? Ho collegato cassa, ricette e fatture per dare una risposta a ogni vendita.</p>
+
           </div>
         </a>
         <a class="project" href="/progetti/vidi-creative-studios/" data-services="siti" aria-label="Scopri il progetto ViDi Creative Studios">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-07-640.webp" srcset="/preview/astra/media/project-07-640.webp 640w, /preview/astra/media/project-07-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-07-96.webp">ViDi Creative Studios</span>
+          <figure style="--tint:#ffcb67" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/vidi-creative-studios/desktop.webp" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/vidi-creative-studios/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-07-96.webp">ViDi Creative Studios<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>Siti web</li></ul>
-            <h3>Quattro modi per entrare nel lavoro di ViDi</h3>
-            <p>Ho dato a strategia, contenuti, campagne e automazioni uno spazio riconoscibile. Il sito adatta i testi alla lingua del browser.</p>
-            <span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Quattro aree da esplorare, dalla strategia alle automazioni. Il sito presenta il lavoro dello studio nella lingua di chi lo visita.</p>
+
           </div>
         </a>
         <a class="project" href="/progetti/linea-video/" data-services="gestionali" aria-label="Scopri il progetto Linea Video">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-08-640.webp" srcset="/preview/astra/media/project-08-640.webp 640w, /preview/astra/media/project-08-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-08-96.webp">Linea Video</span>
+          <figure style="--tint:#63b9fe" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/linea-video/desktop.jpg" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/linea-video/mobile.jpg" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-08-96.webp">Linea Video<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>Gestionali</li></ul>
-            <h3>Una bobina sul banco, un codice nel gestionale</h3>
-            <p>Ho seguito il lavoro di Linea Video con i fornitori. Il gestionale tiene insieme supporti, lavorazioni e report di fine mese.</p>
-            <span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Una bobina entra in laboratorio. Con un codice segui ogni lavorazione fino al rendiconto mensile per il fornitore.</p>
+
           </div>
         </a>
         <a class="project" href="/progetti/henneha/" data-services="ecommerce siti" aria-label="Scopri il progetto Henneha">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-03-640.webp" srcset="/preview/astra/media/project-03-640.webp 640w, /preview/astra/media/project-03-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-03-96.webp">Henneha</span>
+          <figure style="--tint:#cbadf9" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/henneha/desktop.webp" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/henneha/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-03-96.webp">Henneha<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>E-commerce</li><li>Siti web</li></ul>
-            <h3>Uno shop che parte dai tuoi capelli</h3>
-            <p>Ho curato la grafica, il blog e il catalogo Shopify di Henneha. Dall’annuncio si arriva ai trattamenti adatti e si può comporre il proprio kit.</p>
-            <small>In collaborazione per DT Ecommerce Consulting</small><span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Dall’annuncio al trattamento giusto per i tuoi capelli. Ho disegnato lo shop e organizzato il catalogo Shopify per comporre kit personalizzati.</p>
+            <small>Progetto realizzato in collaborazione per DT Ecommerce Consulting</small>
           </div>
         </a>
         <a class="project" href="/progetti/animatrail/" data-services="ecommerce" aria-label="Scopri il progetto Animatrail">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-04-640.webp" srcset="/preview/astra/media/project-04-640.webp 640w, /preview/astra/media/project-04-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-04-96.webp">Animatrail</span>
+          <figure style="--tint:#faab45" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/animatrail/desktop.webp" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/animatrail/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-04-96.webp">Animatrail<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>E-commerce</li></ul>
-            <h3>La scarpa giusta per il sentiero che hai in mente</h3>
-            <p>Ho trasformato i dati tecnici delle scarpe in filtri e schede a colpo d’occhio. Il team gestisce ogni caratteristica da un solo punto del catalogo.</p>
-            <small>In collaborazione per DT Ecommerce Consulting</small><span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Che scarpa scegli per correre sul fango? Ho trasformato i dati tecnici in filtri per confrontare i modelli in base al terreno e alla tenuta.</p>
+            <small>Progetto realizzato in collaborazione per DT Ecommerce Consulting</small>
           </div>
         </a>
         <a class="project" href="/progetti/panozzo-editore/" data-services="ecommerce" aria-label="Scopri il progetto Panozzo Editore">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-05-640.webp" srcset="/preview/astra/media/project-05-640.webp 640w, /preview/astra/media/project-05-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-05-96.webp">Panozzo Editore</span>
+          <figure style="--tint:#68d5de" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/panozzo-editore/desktop.webp" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/panozzo-editore/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-05-96.webp">Panozzo Editore<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>E-commerce</li></ul>
-            <h3>Da Rimini a chi studia italiano nel mondo</h3>
-            <p>Ho realizzato la libreria online di Panozzo Editore. Puoi sfogliare le prime pagine e scegliere tra ritiro in sede, spedizione ed ebook.</p>
-            <small>In collaborazione per DT Ecommerce Consulting</small><span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Da Rimini a chi studia italiano nel mondo. Una libreria dove sfogliare le prime pagine, ordinare il libro o scaricare l’ebook.</p>
+            <small>Progetto realizzato in collaborazione per DT Ecommerce Consulting</small>
           </div>
         </a>
         <a class="project" href="/progetti/aletheia-marketing/" data-services="siti" aria-label="Scopri il progetto Aletheia Marketing">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-06-640.webp" srcset="/preview/astra/media/project-06-640.webp 640w, /preview/astra/media/project-06-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-06-96.webp">Aletheia Marketing</span>
+          <figure style="--tint:#69a9aa" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/aletheia-marketing/desktop.webp" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/aletheia-marketing/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-06-96.webp">Aletheia Marketing<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>Siti web</li></ul>
-            <h3>Cosa c’è dietro uno scatto di Aletheia</h3>
-            <p>Ho disegnato il sito dell’agenzia per raccontare, insieme alle foto e ai video, cosa voleva comunicare ogni cliente e cosa è cambiato per lui.</p>
-            <span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Come si racconta un illusionista? Anche con gli occhi di chi lo guarda. Sul sito dell’agenzia, foto e video mostrano le scelte dietro ogni campagna.</p>
+
           </div>
         </a>
         <a class="project" href="/progetti/sbam-studio/" data-services="siti" aria-label="Scopri il progetto SBAM Studio">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-09-640.webp" srcset="/preview/astra/media/project-09-640.webp 640w, /preview/astra/media/project-09-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-09-96.webp">SBAM Studio</span>
+          <figure style="--tint:#b58aff" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/sbam-studio/desktop.webp" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/sbam-studio/mobile.webp" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-09-96.webp">SBAM Studio<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>Siti web</li></ul>
-            <h3>Come si fa a leggere SBAM in silenzio?</h3>
-            <p>Ho portato su WordPress lo stile che mi ha affidato lo studio. Il copy cambia ritmo mentre scorri e le parole chiave entrano in scena.</p>
-            <small>In collaborazione per DT Ecommerce Consulting</small><span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Ho dato ritmo alle parole dello studio. Mentre scorri, il testo cambia e le frasi più importanti prendono la scena.</p>
+            <small>Progetto realizzato in collaborazione per DT Ecommerce Consulting</small>
           </div>
         </a>
         <a class="project" href="/progetti/polisportiva-stella/" data-services="gestionali automazioni" aria-label="Scopri il progetto Polisportiva Stella">
-          <figure>
-            <img loading="lazy" decoding="async" width="1440" height="1080" alt=""
-              src="/preview/astra/media/project-10-640.webp" srcset="/preview/astra/media/project-10-640.webp 640w, /preview/astra/media/project-10-960.webp 960w" sizes="(max-width:760px) 86vw, (max-width:1100px) 44vw, 520px">
-            <span class="client"><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-10-96.webp">Polisportiva Stella</span>
+          <figure style="--tint:#719bff" aria-hidden="true">
+            <img class="wide" loading="lazy" decoding="async" src="/progetti/polisportiva-stella/desktop.jpg" alt="">
+            <img class="narrow" loading="lazy" decoding="async" src="/progetti/polisportiva-stella/mobile.jpg" alt="">
           </figure>
           <div class="project-body">
+            <h2><img loading="lazy" decoding="async" width="28" height="28" alt="" src="/preview/astra/media/logo-10-96.webp">Polisportiva Stella<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></h2>
             <ul class="tags"><li>Gestionali</li><li>Automazioni e AI</li></ul>
-            <h3>Chi deve rinnovare il certificato questo mese?</h3>
-            <p>Ho sviluppato un plugin WordPress per la Polisportiva Stella. La segreteria gestisce iscrizioni, categorie e avvisi automatici alle famiglie.</p>
-            <small>In collaborazione per DT Ecommerce Consulting</small><span class="text-link">Scopri il progetto <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></span>
+            <p>Chi deve rinnovare il certificato medico? Il plugin WordPress controlla le scadenze e avvisa l’atleta o il genitore.</p>
+            <small>Progetto realizzato in collaborazione per DT Ecommerce Consulting</small>
           </div>
         </a>
         </div>
@@ -232,8 +237,8 @@
       </div>
     </section>
     <section class="outro">
-      <h2>Il prossimo progetto <em>potrebbe essere il tuo.</em></h2>
-      <p>Raccontami cosa vuoi costruire e qual è il passaggio che ti porta via più tempo. Entro 24 ore ti rispondo con una prima analisi gratuita.</p>
+      <h2>Hai visto qualcosa <em>che servirebbe anche a te?</em></h2>
+      <p>Indicami il progetto che ti ha dato l’idea e raccontami come lavori oggi. Ti rispondo entro 24 ore con una prima analisi gratuita.</p>
       <a class="call" href="/#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
     </section>
   </main>
