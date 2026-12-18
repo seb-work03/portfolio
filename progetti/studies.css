@@ -472,7 +472,3 @@
 [data-project="animatrail"] .body::after { transform:translateZ(-14px); background:#10141b; box-shadow:0 0 0 .5cqw #5c6879 }
 [data-project="animatrail"] .phone-stage img { position:relative; display:block; border-radius:12cqw; width:100%; height:100%; object-fit:cover }
 @keyframes handset-sway { from { transform:rotateY(-12deg) rotateX(2deg) translateY(-1.5%) } to { transform:rotateY(12deg) rotateX(-2deg) translateY(1.5%) } }
-
-/* Closing call to action on a light field. */
-.case-study .outro { background:#fff; color:#090a0d }
-.case-study .outro h2 em { color:#095de0 }

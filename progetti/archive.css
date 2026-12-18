@@ -11,7 +11,7 @@
   opacity:.63;
 }
 .strip { display:flex; gap:12px; width:max-content; min-height:0; padding-right:12px }
-.strip img { width:max(22vw,220px); height:100%; min-height:0; object-fit:cover; object-position:top; border-radius:12px }
+.strip img { width:max(22vw,220px); height:100%; min-height:0; object-fit:cover; object-position:center; border-radius:12px }
 .strip:nth-child(2) { margin-left:-8vw }
 .strip:last-child { margin-left:-2vw }
 .intro { mix-blend-mode:normal }
@@ -86,7 +86,6 @@ main .project-body p { font-size:clamp(1rem,1.26vw,1.15rem); max-width:51ch; lin
 .list .project p,.list .project small { display:none }
 .list .narrow { border-width:2px }
 .list .wide { border-width:1px }
-.outro { background:radial-gradient(ellipse 53% 67% at center,#0a2c60,transparent),#090a0d; padding-block:clamp(64px,9vw,142px) }
 .outro h2 { font-size:clamp(2rem,4.6vw,4.75rem) }
 .outro p { text-wrap:balance }
 @media(hover:hover) {

@@ -200,9 +200,9 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
 .outcomes article { border-top:1px solid #ffffff42; padding-top:32px }
 .outcomes article p { max-width:44ch; margin-inline:auto; text-wrap:balance }
 .outcomes svg { width:48px; height:48px; color:#80bdff; margin-bottom:20px }
-.outro { background:#090a0d; padding:clamp(20px,4vw,65px) 5% 38px }
+.outro { background:#fff; color:#090a0d; padding:clamp(64px,7vw,112px) 5% }
 .outro h2 { font-size:clamp(2rem,4.35vw,4.15rem); max-width:1200px; margin:auto }
-.outro h2 em { display:block; text-wrap:balance }
+.outro h2 em { color:#095de0; display:block; text-wrap:balance }
 .outro p { margin:22px auto 30px; max-width:570px; text-wrap:balance }
 
 @media(max-width:900px) {
