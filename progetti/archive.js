@@ -81,3 +81,10 @@ const wall = document.querySelector('.wall');
 new IntersectionObserver(([entry]) => {
   wall.classList.toggle('moving',entry.isIntersecting);
 }).observe(wall);
+
+// Le animazioni del footer girerebbero anche a pagina in cima: il satellite in
+// orbita segue un offset-path, che il browser non puo` affidare al compositor.
+const motionBlocks = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) target.classList.toggle('in-view',isIntersecting);
+},{rootMargin:'64px 0px'});
+document.querySelectorAll('[data-motion]').forEach(el => motionBlocks.observe(el));
