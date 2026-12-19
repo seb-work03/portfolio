@@ -93,24 +93,47 @@ new ResizeObserver(([entry]) => {
 // Highlight the section that crosses a single reading line below the header.
 const navLinks = Array.from(document.querySelectorAll('#nav a:not(.mobile-call)'));
 const nav = $('#nav');
+// Le voci si spostano solo se cambia la larghezza o il font: misurale allora,
+// non a ogni scroll, dove leggere offsetLeft costringe a un nuovo layout.
+let linkBoxes = new Map();
+let linksStale = true;
+function measureLinks() {
+  linksStale = false;
+  linkBoxes = new Map(navLinks.map(link => [link, [link.offsetLeft, link.offsetWidth]]));
+  placeMarker();
+}
+// Al carico questa misura costringeva a un layout completo mentre la pagina
+// stava ancora arrivando: falla quando il browser non ha altro da fare.
+const whenIdle = job => window.requestIdleCallback
+  ? requestIdleCallback(job, {timeout: 1500})
+  : setTimeout(job, 300);
+function remeasureLinks() {
+  linksStale = true;
+  whenIdle(() => { if (linksStale) measureLinks(); });
+}
 function placeMarker() {
   const link = nav.querySelector('[aria-current]');
-  if (!link) return;
-  nav.style.setProperty('--start', link.offsetLeft + 'px');
-  nav.style.setProperty('--size', link.offsetWidth + 'px');
+  const box = link && linkBoxes.get(link);
+  if (!box) return;
+  nav.style.setProperty('--start', box[0] + 'px');
+  nav.style.setProperty('--size', box[1] + 'px');
 }
-new ResizeObserver(placeMarker).observe(nav);
-document.fonts.ready.then(placeMarker);
+new ResizeObserver(remeasureLinks).observe(nav);
+document.fonts.ready.then(remeasureLinks);
 let navObserver;
 function observeSections() {
   navObserver?.disconnect();
   const line = Math.round(innerHeight * .28);
   const sections = [...navLinks.map(link => $(link.hash)), $('.time')];
-  navObserver = new IntersectionObserver(() => {
-    const section = sections.find(item => {
-      const bounds = item.getBoundingClientRect();
-      return bounds.top <= line && line < bounds.bottom;
-    });
+  // La fascia osservata è alta un pixel: la sezione che la tocca è già
+  // nell'entry. Rimisurarla a ogni scroll forzava un layout per sezione.
+  const crossing = new Set();
+  navObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) crossing.add(entry.target);
+      else crossing.delete(entry.target);
+    }
+    const section = sections.find(item => crossing.has(item));
     const current = section && navLinks.find(link => link.hash === '#' + (section.id || 'servizi'));
     for (const link of navLinks) {
       if (link === current) link.setAttribute('aria-current', 'location');
@@ -356,14 +379,18 @@ const pin = $('.pin');
 let lastSection = 0;
 let frame = 0;
 let mobileMethodDistance = 0;
-new ResizeObserver(() => {
-  if (mobileLayout.matches) mobileMethodDistance = method.clientHeight - parseFloat(getComputedStyle(pin).minHeight);
-  followScroll();
-}).observe(method);
+let methodStale = true;
+new ResizeObserver(() => { methodStale = true; followScroll(); }).observe(method);
 function followScroll() {
   if (frame || reduced.matches || !method.classList.contains('visible')) return;
   frame = requestAnimationFrame(() => {
     frame = 0;
+    // Rimandata a qui: al carico costringeva a uno stile e un layout completi
+    // mentre la sezione era ancora lontana.
+    if (methodStale) {
+      methodStale = false;
+      if (mobileLayout.matches) mobileMethodDistance = method.clientHeight - parseFloat(getComputedStyle(pin).minHeight);
+    }
     const bounds = method.getBoundingClientRect();
     const distance = mobileLayout.matches ? mobileMethodDistance : bounds.height - pin.offsetHeight;
     if (distance < 10) return;
@@ -412,20 +439,56 @@ function drawToolFocus(position) {
   }
   for (let i = start; i <= end; i++) {
     const proximity = 1 - Math.abs(position - i) / radius;
-    const focus = proximity * proximity * (3 - 2 * proximity);
-    toolButtons[i].style.setProperty('--tool-focus', focus.toFixed(3));
+    // Due decimali: la terza cifra cambiava a ogni passo e rifaceva lo stile
+    // dell'icona senza alcuna differenza visibile.
+    const focus = (proximity * proximity * (3 - 2 * proximity)).toFixed(2);
+    if (toolButtons[i].style.getPropertyValue('--tool-focus') !== focus)
+      toolButtons[i].style.setProperty('--tool-focus', focus);
   }
   focusedStart = start;
   focusedEnd = end;
 }
 
+// Geometria del nastro: cambia solo quando cambia la larghezza, misurala li`.
+const bandGeometry = {half: 0, lap: 0, slot: 0, span: 0};
+let marqueeBase = null;
+function measureBand() {
+  bandGeometry.half = band.getBoundingClientRect().width / 2;
+  bandGeometry.lap = dock.offsetWidth;
+  bandGeometry.slot = bandGeometry.lap / uses.length;
+  bandGeometry.span = bandGeometry.lap / 20 * 1000;
+  marqueeBase = null;
+}
+// Avanzamento del nastro. Prima lo si ricavava dal rettangolo di `.dock`, che
+// pero` si muove, e chiederlo di continuo obbligava il browser a rifare stile e
+// layer. Anche interrogare l'animazione a ogni passo la riporta dal compositor
+// al thread principale: l'istante di partenza si legge una volta sola a ogni
+// ripresa e da li` basta l'orologio della pagina.
+function marqueeShift() {
+  if (marqueeBase === null) {
+    const marquee = rail.getAnimations().find(item => item.animationName === 'mobile-marquee');
+    if (!marquee || marquee.startTime == null) return null;
+    marqueeBase = Number(marquee.startTime);
+  }
+  const span = bandGeometry.span;
+  if (!span) return null;
+  const run = (Number(document.timeline.currentTime) - marqueeBase) % span;
+  return bandGeometry.lap * ((run + span) % span) / span;
+}
 function followTools() {
   if (!band.classList.contains('visible') || previewTimer || band.matches(':has(:focus-visible)') ||
       (!mobileLayout.matches && matchMedia('(hover:hover)').matches && band.matches(':hover'))) return;
-  const row = dock.getBoundingClientRect();
-  const box = band.getBoundingClientRect();
-  if (!row.width) return;
-  const relative = (box.left + box.width / 2 - row.left) / (row.width / uses.length);
+  let relative;
+  if (band.classList.contains('playing')) {
+    const shift = marqueeShift();
+    if (shift === null || !bandGeometry.slot) return;
+    relative = (bandGeometry.half + band.scrollLeft + shift) / bandGeometry.slot;
+  } else {
+    const row = dock.getBoundingClientRect();
+    const box = band.getBoundingClientRect();
+    if (!row.width) return;
+    relative = (box.left + box.width / 2 - row.left) / (row.width / uses.length);
+  }
   if (mobileLayout.matches) drawToolFocus(relative - .5);
   const slot = Math.floor(relative);
   selectTool(((slot % uses.length) + uses.length) % uses.length);
@@ -438,6 +501,7 @@ new ResizeObserver(([entry]) => {
   if (mobileLayout.matches) {
     band.style.setProperty('--tool-lap', dock.offsetWidth + 'px');
     band.style.setProperty('--tool-duration', dock.offsetWidth / 20 + 's');
+    measureBand();
   } else {
     const edge = Math.max(0, entry.contentRect.width / 2 - 1);
     centreObserver = new IntersectionObserver(followTools, {root:band, rootMargin:'0px -' + edge + 'px'});
@@ -446,18 +510,23 @@ new ResizeObserver(([entry]) => {
   followTools();
 }).observe(band);
 let toolsManuallyScrolled = false;
-let toolFocusFrame;
+let toolFocusTimer;
+// Un passo ogni 200ms invece che a ogni frame. Il nastro avanza 20px al secondo,
+// quindi fra un passo e l'altro l'icona si alza di 0,2px: non si vede. Un ciclo
+// a ogni frame, invece, obbligava il browser a costruire ogni frame dal thread
+// principale per tutto il tempo in cui il nastro restava a schermo.
 function trackToolFocus() {
   followTools();
-  toolFocusFrame = requestAnimationFrame(trackToolFocus);
+  toolFocusTimer = setTimeout(trackToolFocus, 200);
 }
 function syncToolAutoplay() {
   const enabled = mobileLayout.matches && !reduced.matches && !toolsManuallyScrolled;
   band.classList.toggle('autoplay', enabled);
   const playing = enabled && !document.hidden && band.classList.contains('visible');
   band.classList.toggle('playing', playing);
-  cancelAnimationFrame(toolFocusFrame);
-  if (playing) toolFocusFrame = requestAnimationFrame(trackToolFocus);
+  clearTimeout(toolFocusTimer);
+  marqueeBase = null;
+  if (playing) trackToolFocus();
 }
 let toolTouchActive = false;
 let toolSnapTimer;
