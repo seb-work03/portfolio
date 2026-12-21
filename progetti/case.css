@@ -10,13 +10,8 @@
 .back svg { transition:translate .35s var(--ease) }
 .back:hover svg { translate:-4px 0 }
 .masthead nav { gap:clamp(20px,3vw,44px); font-weight:520 }
-.masthead nav a { position:relative; padding:14px 0; transition:color .25s }
-.masthead nav a::after {
-  content:""; position:absolute; width:5px; height:5px; border-radius:50%; background:#7abfff; box-shadow:0 0 8px #2294ff;
-  left:50%; bottom:3px; transform:scale(0); transition:transform .35s var(--ease);
-}
-.masthead nav a:is(:hover,[aria-current]) { color:#8fc7ff }
-.masthead nav a[aria-current]::after { transform:scale(1) }
+.masthead nav a { padding:14px 0; transition:color .2s }
+.masthead nav a:is(:hover,[aria-current="location"]) { color:var(--ice) }
 .progress {
   position:absolute; bottom:-1px; height:2px; width:100%; transform-origin:left; transform:scaleX(0);
   background:linear-gradient(90deg,#1454d1,#74c6ff); box-shadow:0 0 10px #2084feaa;
@@ -286,3 +281,5 @@ main .wrap p,.outro p { font-size:clamp(1.05rem,1.36vw,1.22rem); line-height:1.5
   .hero-links { margin-top:clamp(44px,12vw,60px) }
   .studio { width:min(84vw,340px,100%) }
 }
+.outro .to-service { display:flex; align-items:center; gap:8px; width:fit-content; margin:18px auto 0; min-height:44px; color:#0956cc; font-weight:550 }
+.to-service .icon { transform:rotate(-45deg) }

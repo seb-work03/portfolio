@@ -1,0 +1,70 @@
+/* Riprende la gerarchia di preview/astra/style.css. */
+:root { --blue:#0759d4; --pad-y:clamp(64px,9svh,104px); --sky:linear-gradient(110deg,#b9dfff -5%,#6ab6ff 29%,#308aff 70%,#74bcff) }
+.service :is(h1,h2,h3) { font-weight:715; letter-spacing:-.065em; line-height:1.03; text-wrap:balance }
+.service h1 { display:block; font-size:clamp(3.2rem,6.25vw,6.4rem) }
+.service h2 { font-size:clamp(2.75rem,min(5.1vw,8.4svh),4.6rem) }
+.service h3 { font-size:clamp(1.65rem,2.4vw,2.1rem); letter-spacing:-.05em; line-height:1.1 }
+.service :is(h1,h2) em,.service .selection b { background:var(--sky); background-clip:text; color:transparent; font-weight:inherit }
+.service .paper :is(h1,h2) em,.service .outro h2 em { background:none; color:var(--blue) }
+.service main .wrap p,.service .outro p { font-size:clamp(1.05rem,1.35vw,1.24rem); line-height:1.48; letter-spacing:-.025em; text-wrap:pretty }
+.service .wrap>* { min-width:0 }
+.service .lead-in { max-width:67ch; text-align:center; margin:23px auto 0; text-wrap:balance }
+.introcopy { max-width:42ch; margin-top:24px }
+.center { text-align:center }
+.paper { background:radial-gradient(ellipse at 10% 110%,#c9e2ff,transparent 58%),#f5f6f9; color:#000 }
+.space { padding-block:var(--pad-y) }
+.texture { position:relative; isolation:isolate; overflow:clip }
+.texture::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--grain); opacity:.11; pointer-events:none }
+.service .details-link { display:inline-flex; align-items:center; gap:9px; padding-block:10px; margin-top:18px; font-weight:600; color:var(--ice); font-size:1.08rem }
+.paper .details-link { color:#0756cc }
+.details-link .icon,.related .icon { transform:rotate(-45deg); transition:transform .24s var(--ease) }
+.service .visit { min-height:48px; transition:transform .2s var(--ease) }
+.service .visit .icon,.service main a[href^="#"]>.icon { rotate:90deg; animation:none }
+.service button { touch-action:manipulation }
+.service button:active,.service .visit:active { transform:scale(.97) }
+.service [hidden] { display:none!important }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8%; align-items:start; text-align:left }
+.gap { margin-top:clamp(36px,5vw,68px) }
+.faq { background:radial-gradient(ellipse at 20% 75%,#132948,transparent 50%),#090a0d }
+.faq .wrap { display:grid; grid-template-columns:38% 1fr; gap:8%; align-items:start; overflow-anchor:none }
+.faq .wrap>div:first-child { position:sticky; top:105px }
+.faq details { border-top:1px solid #ffffff30; padding:19px 0 }
+.faq details:last-child { border-bottom:1px solid #ffffff30 }
+.faq summary { display:flex; justify-content:space-between; gap:15px; list-style:none; font-size:clamp(18px,1.52vw,22px); font-weight:580; letter-spacing:-.045em; line-height:1.35; scroll-margin-top:100px }
+summary::-webkit-details-marker { display:none }
+.faq summary::after { content:'+'; color:#8dc5ff }
+.faq details[open] summary::after { content:'−' }
+.service .faq .wrap p { margin-top:15px; font-size:clamp(1rem,1.2vw,1.12rem) }
+.service .outro { background:radial-gradient(ellipse at 50% 120%,#c9e2ff,transparent 59%),#f5f6f9; color:#000; padding-block:var(--pad-y) }
+.service .outro p { max-width:63ch }
+.related { background:#fff }
+.related .wrap { display:flex; justify-content:space-between; gap:16px; border-top:1px solid #c7d8f1; padding-block:30px }
+.related a { display:inline-flex; align-items:center; gap:.65em; color:#0956cc; font-weight:600; padding-block:10px }
+@media(hover:hover) and (pointer:fine) {
+  .details-link:hover svg,.related a:hover svg { transform:translate(3px,-3px) rotate(-45deg) }
+  .service button:hover { border-color:#82bfff }
+}
+@media(max-width:760px) {
+  .service h1 { font-size:clamp(2.65rem,11.8vw,5rem) }
+  .service h2 { font-size:clamp(2.2rem,8.75vw,3.4rem) }
+  .service main .wrap p,.service .outro p { font-size:1rem }
+  .service .lead-in { margin-top:18px }
+  .faq .wrap,.pair { grid-template-columns:1fr; gap:32px }
+  .faq .wrap>div:first-child { position:static }
+  .faq h2 br { display:none }
+  .faq h2 { font-size:clamp(1.7rem,7.8vw,2.4rem) }
+  .related .wrap { flex-direction:column; gap:2px }
+  .related a { justify-content:space-between }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rise { animation:surface-in .68s var(--ease) backwards }
+  @keyframes surface-in { from { opacity:0; transform:translateY(16px) } }
+  @supports (animation-timeline:view()) {
+    [data-reveal] { animation:enter-view linear both; animation-timeline:view(); animation-range:entry 0 entry 26% }
+    @keyframes enter-view { from { opacity:.3; transform:translateY(22px) } }
+  }
+}
+
+.faq p a { color:var(--ice); text-decoration:underline; text-underline-offset:.2em }
+.deeper { background:linear-gradient(white,#f5f6f9); padding-bottom:0 }
+.deeper .wrap { padding-bottom:var(--pad-y); border-bottom:1px solid #102f6326 }

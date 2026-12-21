@@ -151,3 +151,19 @@ footer a { display:flex; align-items:center }
   .foot-address a:first-child { font-size:clamp(15px,4.9vw,28px); gap:4px }
   .foot-address a+a { font-size:.93rem }
 }
+
+@media (min-width:761px) and (scripting:enabled) {
+  header[data-scroll-header] { transition:opacity .28s ease, transform .38s cubic-bezier(.22,1,.36,1), width .45s, top .35s, background-color .35s }
+  header[data-scroll-header]:not(.scrolled):not(:has(:focus-visible)) {
+    opacity:0;
+    transform:translateY(calc(-100% - 32px));
+    pointer-events:none;
+  }
+  header[data-scroll-header]:has(:focus-visible) { transition:none }
+  @media (prefers-reduced-motion:reduce) {
+    header[data-scroll-header] { transition:none }
+  }
+}
+
+@media(max-width:1090px) { .foot-map { column-gap:16px } }
+@media(max-width:430px) { .foot-map { font-size:.85rem; column-gap:8px } }

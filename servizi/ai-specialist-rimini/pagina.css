@@ -1,0 +1,49 @@
+.mind { background:radial-gradient(ellipse at 50% 49%,#0a265a,transparent 58%),#060b15; text-align:center; padding:clamp(50px,7svh,96px) 0 52px }
+.mind .wrap { position:relative }
+.intelligence { display:grid; place-items:center; position:relative; height:clamp(370px,46svh,625px) }
+.intelligence canvas { position:absolute; width:100vw; left:50%; transform:translateX(-50%); top:-12%; height:124%; pointer-events:none; mask-image:linear-gradient(transparent,black 10% 90%,transparent) }
+.oracle { position:relative; display:grid; justify-items:center; max-width:32ch; text-wrap:balance; text-shadow:0 2px 22px #041332 }
+.oracle strong { font-size:clamp(2.6rem,min(5.2vw,7.4svh),5rem); line-height:1.04; letter-spacing:-.08em; margin:.1em 0; background:linear-gradient(white 30%,#72b3ff); background-clip:text; color:transparent; text-shadow:none }
+.mind .oracle p { font-size:clamp(1.05rem,1.32vw,1.24rem); max-width:26ch; text-wrap:balance }
+.queries { display:flex; gap:9px; justify-content:center; flex-wrap:wrap; position:relative }
+.queries button { border:1px solid #6f9be275; padding:12px 20px; min-height:46px; background:#0b1528; border-radius:32px; font-weight:550; transition:background-color .2s,transform .15s var(--ease) }
+.queries [aria-pressed=true] { border-color:#64aaff; background:#0c62ee; box-shadow:inset 0 2px 6px #ffffff42,0 6px 32px #005ef838 }
+.queries button:active { transform:scale(.97) }
+.mind .lead-in { max-width:64ch }
+.oracle strong { font-size:clamp(2rem,4.2vw,4.2rem) }
+.workbench h3:not(:first-child) { margin-top:36px }
+.papers { container-type:inline-size; position:relative; isolation:isolate; padding:6%; width:96% }
+.doc,.page-back { border-radius:4cqw; box-shadow:0 6cqw 10cqw -5cqw #102e674d,inset 0 1px 3px #ffffff77 }
+.page-back { position:absolute; inset:6%; background:linear-gradient(125deg,#56aeff,#0759d4); transform:rotate(8deg) }
+.doc { position:relative; transform:rotate(-5deg); background:white; padding:8cqw; overflow:hidden; font-size:4.15cqw; font-weight:550 }
+.doc>.icon { font-size:8cqw; color:var(--blue) }
+.doc b { display:block; font-size:7cqw; letter-spacing:-.06em; margin-bottom:5cqw }
+.doc div:not(.scanner) { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #d5deeb; padding:3cqw 0 }
+.doc i { color:white; background:#0759d4; width:6cqw; height:6cqw; text-align:center; font-style:normal; border-radius:50% }
+.doc .mismatch { color:#a13907 }
+.doc .mismatch i { background:#bd430a }
+.answers { background:radial-gradient(ellipse at 86% 54%,#123b7f,transparent 58%),var(--ink) }
+.answers .introcopy { max-width:64ch }
+.conversation { display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center }
+.prompts { display:grid; gap:12px; justify-items:start }
+.prompts button { border-radius:30px 30px 30px 6px; border:1px solid #ffffff3d; padding:15px 20px; font-size:clamp(1rem,1.4vw,1.25rem); transition:background-color .2s,border-color .2s; text-align:left }
+.prompts button[aria-pressed=true] { background:linear-gradient(#2880ff,#0847c1); border-color:#81bdff }
+.service .reply p { font-size:clamp(1.45rem,2.4vw,2.1rem); line-height:1.26; letter-spacing:-.045em; font-weight:550 }
+.reply span { display:block; color:var(--ice); margin-top:18px }
+.answers .explain { margin-top:52px; border-top:1px solid var(--line); padding-top:32px; max-width:74ch }
+@media(prefers-reduced-motion:no-preference) {
+ .in-view .scanner { position:absolute; left:0; right:0; top:0; height:2px; background:#137aff; box-shadow:0 -8px 26px 6px #248aff75; animation:scan-doc 5s ease-in-out infinite }
+ @keyframes scan-doc { 0%,15% { opacity:0; transform:translateY(25cqw) } 22%,69% { opacity:1 } 76%,100% { opacity:0; transform:translateY(89cqw) } }
+}
+@media(max-width:760px) {
+ .mind .intelligence { height:clamp(296px,82vw,410px) }
+ .oracle { width:66% }
+ .oracle strong { font-size:8vw }
+ .mind .oracle p { font-size:.94rem }
+ .queries { gap:8px }
+ .queries button { font-size:.88rem; padding:9px 13px }
+ .papers { width:min(90%,400px); margin:auto }
+ .conversation { grid-template-columns:1fr; gap:30px }
+ .reply { min-height:11em }
+ .answers .explain { margin-top:10px }
+}

@@ -124,7 +124,8 @@ let navObserver;
 function observeSections() {
   navObserver?.disconnect();
   const line = Math.round(innerHeight * .28);
-  const sections = [...navLinks.map(link => $(link.hash)), $('.time')];
+  const sectionId = link => link.dataset.section || link.hash.slice(1);
+  const sections = [...navLinks.map(link => document.getElementById(sectionId(link))).filter(Boolean), $('.time')];
   // La fascia osservata è alta un pixel: la sezione che la tocca è già
   // nell'entry. Rimisurarla a ogni scroll forzava un layout per sezione.
   const crossing = new Set();
@@ -134,7 +135,7 @@ function observeSections() {
       else crossing.delete(entry.target);
     }
     const section = sections.find(item => crossing.has(item));
-    const current = section && navLinks.find(link => link.hash === '#' + (section.id || 'servizi'));
+    const current = section && navLinks.find(link => sectionId(link) === (section.id || 'servizi'));
     for (const link of navLinks) {
       if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -781,15 +782,20 @@ async function welcome() {
     await wait(180);
     if (!root.classList.contains('arriving') || scrollY || reduced.matches) return;
     window.addEventListener('resize', finish, options);
-    const start = logo.getBoundingClientRect();
-    const end = target.getBoundingClientRect();
-    const dx = end.left + end.width / 2 - start.left - start.width / 2;
-    const dy = end.top + end.height / 2 - start.top - start.height / 2;
-    root.classList.add('docking');
-    await logo.animate([
-      {transform:'translate(0,0) scale(1)'},
-      {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + end.width / start.width + ')'}
-    ], {duration:740, easing:'cubic-bezier(.68,0,.18,1)', fill:'forwards'}).finished;
+    if (mobileLayout.matches) {
+      const start = logo.getBoundingClientRect();
+      const end = target.getBoundingClientRect();
+      const dx = end.left + end.width / 2 - start.left - start.width / 2;
+      const dy = end.top + end.height / 2 - start.top - start.height / 2;
+      root.classList.add('docking');
+      await logo.animate([
+        {transform:'translate(0,0) scale(1)'},
+        {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + end.width / start.width + ')'}
+      ], {duration:740, easing:'cubic-bezier(.68,0,.18,1)', fill:'forwards'}).finished;
+    } else {
+      await logo.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.92)'}],
+        {duration:240,easing:'ease-out',fill:'forwards'}).finished;
+    }
     if (!root.classList.contains('arriving') || reduced.matches) return;
     const entrance = (selector, delay, distance) => {
       const element = $(selector);

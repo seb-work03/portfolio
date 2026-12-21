@@ -671,12 +671,12 @@ form small a { text-decoration:underline }
 
 /* Keep the portrait and both examples in the first screen on wide displays. */
 @media (min-width:761px) {
-  .hero { display:flex; flex-direction:column; min-height:calc(min(100svh,1100px) + var(--portrait-tail)); --hero-top:clamp(74px,10svh,90px) }
-  .pitch { padding-top:clamp(15px,calc(7svh - 30px),52px) }
+  .hero { display:flex; flex-direction:column; padding-top:0; --portrait-tail:clamp(146px,24svh,300px) }
+  .pitch { padding-top:clamp(32px,5.6svh,62px) }
   h1 { font-size:clamp(2.7rem,min(5.45vw,9.6svh),5.4rem) }
   .pitch p,.lead { font-size:clamp(1.05rem,min(1.35vw,2.4svh),1.24rem); margin-top:clamp(12px,2.1svh,22px) }
   .buttons { margin-top:clamp(16px,2.7svh,28px) }
-  .stage { flex:1 0 clamp(295px,55svh,675px); height:auto; margin-top:clamp(12px,2svh,20px) }
+  .stage { flex:1 0 clamp(295px,49svh,590px); height:auto; margin-top:clamp(12px,2svh,20px) }
   .pathways { top:38% }
   .cases { width:min(52%,57svh,540px); margin-block:clamp(52px,7.5svh,86px) 18px }
   .positions { margin-bottom:9px }
@@ -719,7 +719,7 @@ form small a { text-decoration:underline }
 
 @media (min-width:761px) and (max-aspect-ratio:1/1) {
   .hero { min-height:auto; --portrait-tail:min(30svh,31vw) }
-  .stage { flex-basis:min(55svh,57vw) }
+  .stage { flex-basis:min(49svh,57vw) }
   .work.paper { --fade:min(50svh,51vw) }
 }
 @media (min-width:761px) and (max-width:1250px) {
@@ -778,3 +778,15 @@ body.page-idle *,body.page-idle *::before,body.page-idle *::after { animation-pl
 .arriving.docking .arrival-progress { opacity:0 }
 .arriving.docking .arrival-mark i { transition:opacity .28s; opacity:0 }
 @keyframes bar-in { from { opacity:0 } to { opacity:1 } }
+
+/* Firma e accessi alle pagine di servizio */
+.grid h3 a { display:inline-block; padding-block:5px; margin-block:-5px }
+.grid h3 a svg { width:.85em; height:.85em; vertical-align:baseline; color:var(--ice); transform:rotate(-45deg); transition:transform .24s ease-out }
+.questions details a { text-decoration:underline; text-underline-offset:.18em }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .grid h3 a:hover svg { transform:translate(3px,-3px) rotate(-45deg) }
+}
+
+.more-about { display:flex; flex-wrap:wrap; gap:0 24px }
+.more-about .icon { rotate:-45deg; width:1.04em }
+.more-about .text-link:hover { color:#003588 }

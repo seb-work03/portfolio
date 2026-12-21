@@ -1,0 +1,83 @@
+.day { background:radial-gradient(ellipse at 82% 55%,#c2dbff,transparent 58%),linear-gradient(white,#eef4ff); padding:clamp(64px,10svh,125px) 0 }
+.day::after { position:absolute; inset:0; z-index:-1; content:""; background:linear-gradient(#2160b515 1px,transparent 1px),linear-gradient(90deg,#2160b515 1px,transparent 1px); background-size:32px 32px; mask-image:linear-gradient(-120deg,#000,transparent 68%) }
+.workspace { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; min-height:min(67svh,710px) }
+.day h1 { font-size:clamp(3.55rem,6.3vw,6.55rem) }
+.day .scope { max-width:42ch; margin:26px 0 30px }
+.organizer { position:relative; isolation:isolate; container-type:inline-size }
+.feeds { display:flex; justify-content:space-between }
+.feeds div { background:#fff; border:1px solid #fff; box-shadow:0 12px 30px #1358ba22,inset 0 -3px 4px #2584ff0d; padding:4% 0 3%; display:grid; justify-items:center; gap:.4em; width:27.5%; border-radius:4cqw; font-size:clamp(.79rem,3.55cqw,1.14rem); font-weight:580 }
+.feeds svg { width:7.7cqw; height:7.7cqw; color:var(--blue) }
+.paths { width:100%; display:block; height:23cqw }
+.one-file { position:relative; width:88%; margin:auto; border-radius:5cqw; padding:5cqw 6cqw 4cqw; color:white; background:linear-gradient(125deg,#243d65,#0b192e 64%,#0b1321); box-shadow:0 6px 0 #081127,0 6cqw 10cqw -2cqw #04449b70,inset 0 2px 2px #ffffff5e }
+.one-file::before,.one-file::after { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:#1061f9; transform:rotate(6deg) }
+.one-file::after { background:#579cff; transform:rotate(-5deg) }
+.customer,.todo { display:flex; align-items:center; gap:3cqw }
+.customer { padding:0 0 4cqw; font-size:5.2cqw; letter-spacing:-.05em }
+.customer small { font-size:2.6cqw; margin-left:auto; color:#a0ccff; letter-spacing:.06em }
+.customer span,.todo b { display:grid; place-items:center; border-radius:50%; background:linear-gradient(#479fff,#044add); width:10cqw; height:10cqw; box-shadow:inset 0 2px 2px #fff5 }
+.todo { font-size:clamp(.87rem,3.9cqw,1.26rem); padding:2.55cqw 0; border-top:1px solid #fff2 }
+.todo>.icon { color:var(--ice) }
+.todo b { width:5.8cqw; height:5.8cqw; margin-left:auto; font-size:3.4cqw }
+@media(prefers-reduced-motion:no-preference) {
+ .in-view .pulse { animation:flow 3.6s linear infinite }
+ .in-view .todo b { animation:confirm 6s var(--ease) infinite }
+ .in-view .todo:nth-child(3) b { animation-delay:.52s }
+ .in-view .todo:nth-child(4) b { animation-delay:1.04s }
+ @keyframes flow { to { stroke-dashoffset:-628 } }
+ @keyframes confirm { 0%,15% { opacity:.15; transform:scale(.85) } 22% { opacity:1; transform:scale(1.08) } 30%,88% { opacity:1; transform:none } 100% { opacity:.15; transform:scale(.85) } }
+}
+@media(max-width:760px) {
+ .workspace { grid-template-columns:1fr; gap:44px }
+ .day { padding:52px 0 80px }
+ .day h1 { font-size:11.5vw }
+ .day h1 br { display:none }
+ .day h1 em { display:block }
+ .organizer { width:min(95%,440px); margin:auto }
+}
+
+.clients { background:linear-gradient(white,#eff5ff) }
+.agreement,.breakdown { position:relative; isolation:isolate; font-variant-numeric:tabular-nums; background:white; border-radius:20px; box-shadow:0 12px 48px #09348624; margin:auto; padding:clamp(20px,3vw,48px); width:min(100%,520px); color:#10223e; letter-spacing:-.03em }
+.agreement { transform:rotate(3deg); width:92%; box-shadow:0 4px 0 #d9e7fc,0 8px 0 #fff,0 12px 0 #e1e9fa,0 28px 62px #13499f2e }
+.agreement figcaption,.breakdown figcaption { font-size:clamp(1.35rem,2.1vw,1.9rem); font-weight:680; letter-spacing:-.05em }
+.agreement figcaption,.agreement dl>div { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.agreement figcaption span { font-size:.85rem; color:#0756cc; letter-spacing:-.01em }
+.agreement dl { margin:24px 0 16px }
+.agreement dl>div { padding:18px 0; border-top:1px solid #dae2f0; font-size:clamp(.94rem,1.35vw,1.15rem) }
+.agreement dd { font-weight:640; margin:0; text-align:right }
+.agreement>span,.breakdown small { color:#41536d; font-size:.87rem; letter-spacing:-.012em; line-height:1.45 }
+.planning { background:radial-gradient(ellipse at 18% 68%,#073681,transparent 58%),var(--ink) }
+.review { display:grid; grid-template-columns:38% 1fr; gap:9%; align-items:center; margin-bottom:clamp(42px,5vw,68px) }
+.entries { display:grid; gap:12px }
+.entries button { color:#fff; padding:24px 6%; display:flex; align-items:baseline; gap:10px; justify-content:space-between; text-align:left; font-size:clamp(1rem,1.5vw,1.25rem); background:#07183291; border:1px solid #9ec5ff49; border-radius:14px; transition:background-color .2s,transform .24s }
+.entries strong { white-space:nowrap; font-variant-numeric:tabular-nums }
+.entries button:hover { background:#143567 }
+.entries button[aria-pressed=true] { background:linear-gradient(140deg,#368eff,#0557d6); box-shadow:inset 0 2px 3px #ffffff42,0 12px 28px #03102242 }
+.entries button:focus-visible { outline:2px solid white; outline-offset:3px }
+.resolution { display:grid; align-items:center }
+.resolution>div { grid-area:1/1 }
+.planning .resolution>div[hidden] { display:block!important; visibility:hidden }
+.margin { background:linear-gradient(#fff,#eaf3ff) }
+.breakdown table { width:100%; text-align:right; border-collapse:collapse; margin-block:18px; font-size:clamp(.88rem,1.32vw,1.1rem) }
+.breakdown th,.breakdown td { padding:15px 0; border-bottom:1px solid #cfdbef; vertical-align:middle }
+.breakdown td { white-space:nowrap }
+.breakdown tbody th,.breakdown tfoot th { text-align:left }
+.breakdown tbody th { font-weight:480 }
+.breakdown .change { color:#0756cc; font-weight:630 }
+.breakdown tfoot { font-weight:670 }
+.delta { font-size:clamp(2rem,4.2vw,3.8rem); font-weight:680; letter-spacing:-.07em; margin:25px 0 14px; color:#0759d4 }
+.delta span { display:block; font-size:1.05rem; font-weight:550; letter-spacing:-.02em }
+.delivery { background:white }
+@media(prefers-reduced-motion:no-preference) {
+ .agreement.in-view { animation:lift-offer 6s ease-in-out infinite alternate }
+ .resolution>div:not([hidden]) { animation:resolve .24s ease-out }
+ @keyframes lift-offer { to { translate:0 -3%; rotate:-2deg } }
+ @keyframes resolve { from { opacity:.4; transform:translateY(5px) } }
+}
+@media(max-width:760px) {
+ .clients .split,.review,.margin .split { grid-template-columns:1fr; gap:40px }
+ .review { gap:28px }
+ .entries { gap:7px }
+ .entries button { padding:14px 5% }
+ .agreement { width:min(96%,430px) }
+ .breakdown { padding:6% }
+}
