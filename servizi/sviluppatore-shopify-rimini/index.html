@@ -125,10 +125,10 @@
   <script defer src="/preview/astra/contact.js?v=1"></script>
   <link rel="stylesheet" href="/progetti/case.css?v=8">
   <link rel="stylesheet" href="/privacy/consent.css?v=3" media="print" data-consent-style>
-  <link rel="stylesheet" href="/servizi/servizi.css?v=7">
+  <link rel="stylesheet" href="/servizi/servizi.css?v=10">
   <link rel="stylesheet" href="pagina.css?v=9">
   <script defer src="/privacy/consent.js?v=4" data-measure data-explicit-choice></script>
-  <script defer src="/servizi/servizi.js?v=3"></script>
+  <script defer src="/servizi/servizi.js?v=4"></script>
   <script defer src="pagina.js?v=9"></script>
 </head>
 <body data-service="shop" id="top" class="service">
@@ -147,7 +147,7 @@
         <a class="brand" href="/" aria-label="Home di Sebastian Marzola"><img src="/preview/astra/media/brand-96.webp" width="32" height="32" alt=""></a>
         <a href="/#servizi" class="back"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg>Servizi</a>
       </div>
-      <nav aria-label="In questa pagina"><a href="#vendite">Negozio</a><a href="#catalogo">Catalogo</a><a href="#scelta">Prodotto</a><a href="#acquisto">Conversioni</a><a href="#domande">Domande</a></nav>
+      <nav aria-label="In questa pagina"><a href="#vendite">Negozio</a><a href="#catalogo">Catalogo</a><a href="#scelta">Prodotto</a><a href="#acquisto">Conversioni</a><a href="#progetti">Progetti</a><a href="#domande">Domande</a></nav>
       <a class="call compact-call" href="/#contatti"><span class="slider" aria-hidden="true"><svg class="icon"><use href="#arrow"/></svg><svg class="icon"><use href="#mail"/></svg></span><span class="call-label">Contattami</span></a>
     </div>
     <div class="progress"></div>
@@ -362,7 +362,58 @@
         <h2>Quali ordini <em>vale la pena recuperare?</em></h2>
         <p class="lead-in">Un cliente che si è fermato sul costo della spedizione ha un’esigenza diversa da chi ha avuto un errore al pagamento. Preparo email di recupero diverse per i due casi, quando i dati disponibili permettono di distinguerli.</p>
         <p class="lead-in">Se vuoi provare uno sconto, confronto il risultato con un gruppo di clienti che riceve il solo promemoria. Valutiamo il margine degli ordini recuperati, tenendo conto anche di spedizioni e resi.</p>
-        <a class="details-link" href="/progetti/?servizio=ecommerce">Vedi gli e-commerce che ho realizzato <svg aria-hidden="true" class="icon"><use href="#arrow"></use></svg></a>
+      </div>
+    </section>
+    <section class="service-work paper space" id="progetti" aria-labelledby="titolo-progetti" aria-roledescription="carosello">
+      <div class="wrap">
+        <h2 id="titolo-progetti">I miei <em>e-commerce.</em></h2>
+        <div class="work-controls" hidden>
+          <output aria-label="Progetti visibili" aria-atomic="true"></output>
+          <button type="button" aria-controls="lavori" aria-label="Progetto precedente"><svg class="icon left" aria-hidden="true"><use href="#arrow"></use></svg></button>
+          <button type="button" aria-controls="lavori" aria-label="Progetto successivo"><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></button>
+        </div>
+        <div class="work-track" id="lavori">
+          <a class="work-card" href="/progetti/vertical-sport/">
+            <div class="work-art">
+              <img src="/preview/astra/media/project-02-640.webp" srcset="/preview/astra/media/project-02-640.webp 640w, /preview/astra/media/project-02-960.webp 960w"
+                sizes="(max-width:760px) 90vw, (max-width:1267px) 44vw, 555px" width="960" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="work-caption">
+              <h3>Vertical Sport</h3>
+              <span>Vedi progetto <svg class="icon up" aria-hidden="true"><use href="#arrow"></use></svg></span>
+            </div>
+          </a>
+          <a class="work-card" href="/progetti/henneha/">
+            <div class="work-art">
+              <img src="/preview/astra/media/project-03-640.webp" srcset="/preview/astra/media/project-03-640.webp 640w, /preview/astra/media/project-03-960.webp 960w"
+                sizes="(max-width:760px) 90vw, (max-width:1267px) 44vw, 555px" width="960" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="work-caption">
+              <h3>Henneha</h3>
+              <span>Vedi progetto <svg class="icon up" aria-hidden="true"><use href="#arrow"></use></svg></span>
+            </div>
+          </a>
+          <a class="work-card" href="/progetti/animatrail/">
+            <div class="work-art">
+              <img src="/preview/astra/media/project-04-640.webp" srcset="/preview/astra/media/project-04-640.webp 640w, /preview/astra/media/project-04-960.webp 960w"
+                sizes="(max-width:760px) 90vw, (max-width:1267px) 44vw, 555px" width="960" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="work-caption">
+              <h3>Animatrail</h3>
+              <span>Vedi progetto <svg class="icon up" aria-hidden="true"><use href="#arrow"></use></svg></span>
+            </div>
+          </a>
+          <a class="work-card" href="/progetti/panozzo-editore/">
+            <div class="work-art">
+              <img src="/preview/astra/media/project-05-640.webp" srcset="/preview/astra/media/project-05-640.webp 640w, /preview/astra/media/project-05-960.webp 960w"
+                sizes="(max-width:760px) 90vw, (max-width:1267px) 44vw, 555px" width="960" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="work-caption">
+              <h3>Panozzo Editore</h3>
+              <span>Vedi progetto <svg class="icon up" aria-hidden="true"><use href="#arrow"></use></svg></span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
     <section class="faq space" id="domande">
