@@ -14,14 +14,12 @@
         border:1px solid #ffffff55; border-radius:99px;
         box-shadow:inset 0 1px 2px #ffffff55,0 8px 24px #0007;
         font:600 15px/1 Inter,Arial,sans-serif; letter-spacing:-.02em; text-decoration:none;
-        transition:opacity .25s,transform .25s,visibility .25s;
+        transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility .4s;
       }
-      /* Room under the last links, so the button never covers them. */
-      body > footer::after { content:""; display:block; width:100%; height:calc(74px + env(safe-area-inset-bottom,0px)) }
       .sticky-contact:active { transform:scale(.96) }
       .sticky-contact svg { width:20px; height:20px; flex:none }
       .arriving .sticky-contact, .sticky-contact.away, body:has(#sm-consent:not([hidden])) .sticky-contact {
-        opacity:0; visibility:hidden; transform:translateY(12px);
+        opacity:0; visibility:hidden; transform:translateY(24px) scale(.94);
       }
     }
     @media (prefers-reduced-motion:reduce) { .sticky-contact { transition:none } }
@@ -30,13 +28,24 @@
   document.head.append(style);
 
   const link = document.createElement('a');
-  link.className = 'sticky-contact';
+  link.className = 'sticky-contact away';
   link.href = form ? '#contatti' : '/#contatti';
   link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Contattami';
   document.body.append(link);
 
-  if (form) {
-    new IntersectionObserver(([entry]) => link.classList.toggle('away', entry.isIntersecting))
-      .observe(form);
+  // Shown from the middle of the page on, but never over the contact form or the footer.
+  const covering = new Set();
+  function update() {
+    const halfway = scrollY + innerHeight / 2 > document.documentElement.scrollHeight / 2;
+    link.classList.toggle('away', !halfway || covering.size > 0);
   }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) covering[entry.isIntersecting ? 'add' : 'delete'](entry.target);
+    update();
+  });
+  for (const area of [form, document.querySelector('body > footer')]) if (area) observer.observe(area);
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  addEventListener('pageshow', update);
+  update();
 })();
