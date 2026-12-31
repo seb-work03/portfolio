@@ -20,7 +20,7 @@
       body > footer::after { content:""; display:block; width:100%; height:calc(74px + env(safe-area-inset-bottom,0px)) }
       .sticky-contact:active { transform:scale(.96) }
       .sticky-contact svg { width:20px; height:20px; flex:none }
-      .sticky-contact.away, body:has(#sm-consent:not([hidden])) .sticky-contact {
+      .arriving .sticky-contact, .sticky-contact.away, body:has(#sm-consent:not([hidden])) .sticky-contact {
         opacity:0; visibility:hidden; transform:translateY(12px);
       }
     }
